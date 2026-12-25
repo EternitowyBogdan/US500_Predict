@@ -94,8 +94,11 @@ def report(lab,final):
         execute('us500.tracking',lab,*suffix)
     out=lab/('wynik' if final else 'rozwoj')
     if not (out/'audit.json').exists():execute('scripts.export_results',lab,out,*suffix)
+    if final and not (lab/'diagnosis/receipt.json').exists():
+        execute('scripts.diagnosis',lab,lab/'diagnosis')
     if not (out/'dashboard.html').exists():
-        execute('us500.viewdata',lab,out/'dashboard.html',*([] if final else ['--dev']))
+        if final:execute('scripts.presentation',lab,out/'dashboard.html')
+        else:execute('us500.viewdata',lab,out/'dashboard.html','--dev')
     print('Dashboard i tabele zapisane w',out,flush=True)
 
 def run(args):

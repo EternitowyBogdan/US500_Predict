@@ -330,6 +330,45 @@ function horizonView(){
  plot(curves,[{name:'US500',color:pal.line,a:ds.map(t=>t.c),width:1.55},{name:'Prognoza',color:pal.main,a:ds.map(t=>t.predicted),width:1.9}],{shade:false,format:v=>fmt(v),tipformat:v=>fmt(v,2),dayclick:true})+
  note('Przedział obejmował '+fmt(interval.contained)+' z '+fmt(interval.n)+' zamknięć. Średnia szerokość wyniosła '+fmt(interval.mean_width,2)+' pkt. Wynik jest empiryczny. Zależności czasowe wykluczają gwarancję przyszłego pokrycia.')));
 }
+const addenda=/*EXTRA_FIELDS*/{};
+function postRows(name){
+ return (addenda[name]||[]).filter(v=>v.phase===(isTest()?'test':'development'));
+}
+function scaleView(){
+ const a=postRows('diagnosis_weights'),t=postRows('tick_exits_sensitivity').find(z=>z.model===champion);
+ if(!a.length)return '';
+ const labelMap={SPY_exp21:'SPY · podobna ekspozycja',SPY_vol63:'SPY · podobna zmienność',SPY_NAV_TR:'SPY · 100%',UP:'Zawsze wzrost'};
+ const tbl=table(['Wariant','Udział¹','Zwrot','Zmienność²','Obsunięcie','Różnica³','95% CI³'],a.map(z=>{
+  const name=z.control===champion?'Model główny':esc(labelMap[z.control]||z.control);
+  const v=[name,pct(z.weight),plus(z.ret),pct(z.vol),pct(z.maxdd),z.control===champion?'—':fmt(z.mean_gap_bp,2),
+    z.control===champion?'—':fmt(z.low_bp,2)+' do '+fmt(z.high_bp,2)];
+  if(z.control===champion)v.cls='chosenrow';
+  return v;
+ }),'compact');
+ const sub='Analiza po teście · '+fmt(a[0].n)+' sesji · '+label(a[0].begin)+' – '+label(a[0].last);
+ const notes='¹ Średni udział SPY lub ekspozycja modelu ważona czasem w sesji. Udział SPY ustala średnia z 21 poprzednich ekspozycji albo stosunek zmienności portfela i SPY z 63 minionych sesji. Pozostałe środki w gotówce przy 0%. Bez kosztów zmiany wagi ETF. ² Zmienność roczna. ³ Model minus wskazany wariant, średnio w punktach bazowych na dzień. Przedział z par dni w blokach po pięć sesji.';
+ const spread=t?card(title('Stop na rzeczywistych kwotowaniach','Kontrola po teście · stała wielkość każdej pozycji')+
+ row('Sprawdzone wyjścia',fmt(t.fills))+row('Mniej korzystna cena',fmt(t.changed))+
+ row('Bazowy P&L',pln(t.baseline,2))+row('P&L po pierwszej widocznej cenie',pln(t.first_quote,2))+
+ row('Różnica',pln(t.delta,2))+note('Weryfikacja na tickach uwzględnia pierwszą cenę naruszającą stop. Kwotowanie nie gwarantuje wykonania. Wielkości pozycji po zmianie ceny pozostają takie jak w bazie.'),'c4'):'';
+ return card(title('Porównanie przy podobnym ryzyku',sub)+tbl+note(notes),t?'c8':'c12')+spread;
+}
+function sourcesAfter(){
+ const q=postRows('diagnosis_sensitivity')[0],fields=postRows('diagnosis_fields');
+ if(!q||!fields.length)return '';
+ return card(title('Skąd różne prognozy?',size(champion)+' · analiza po teście')+
+ row('Inne kierunki sesji',fmt(q.label_changed)+' / '+fmt(q.count))+
+ row('Inne prognozy',fmt(q.prediction_changed)+' / '+fmt(q.count))+
+ row('Po zmianie cech',fmt(q.input_only))+
+ row('Po zmianie dopasowania',fmt(q.fitted_only))+
+ row('Dwie zmiany znoszące się',fmt(q.cancelled))+
+ row('Trafne w obu źródłach',fmt(q.both_correct))+
+ row('Błędne w obu źródłach',fmt(q.both_wrong))+
+ note('Najpierw podstawiono cechy OANDA przy wagach z Dukascopy, potem wyniki osobnego uczenia OANDA. To podział zależny od kolejności. Nie służy do wyboru algorytmu.'),'c5')+
+ card(title('Zgodność danych wejściowych','Cechy modelu głównego · wspólne daty')+
+ '<div style="max-height:300px;overflow:auto">'+table(['Cecha','Pary','Brak po jednej stronie','Korelacja rang'],fields.map(f=>[esc(f.feature),fmt(f.complete),fmt(f.missing_diff),fmt(f.spearman,3)]),'compact')+'</div>'+
+ note('Korelacja Spearmana obejmuje pełne pary obserwacji przed uzupełnianiem cech. Wysoka korelacja poszczególnych zmiennych nie gwarantuje zgodności znaku prognozy.'),'c7');
+}
 function capital(){
  const rows=D.performance, perf=rows.filter(t=>t.case==='base'||t.case==='passive'),z=perf.find(t=>t.id===champion),bench=perf.find(t=>t.id==='SPY_NAV_TR');
  const scenarios=rows.filter(t=>t.id===champion),book=unpack(D.equity),dates=book.map(t=>t.date);
@@ -367,6 +406,7 @@ function capital(){
  card(title('Wrażliwość na koszty i opóźnienie','Te same znaki prognoz. Pozycja każdorazowo przechodzi kontrolę ryzyka.')+
  table(['Założenie','Pozycje','Stopa netto','Koszty','Obsunięcie','PF'],scenarios.map(t=>[names[t.case],fmt(t.trades),plus(t.ret),pln(t.costs),pct(t.maxdd),fmt(t.pf,2)]),'compact')+note('Wariant „bez poślizgu i prowizji” obejmuje spread i konwersję wyniku. W stresie oba koszty rynkowe są podwojone. Wejście i wyjście są wyłącznie symulowane.'),'c7')+
  card(title('Rachunek kosztów','Założenie bazowe')+row('Przed kosztami',pln(z.gross,2))+row('Spread',pln(z.spread,2))+row('Poślizg',pln(z.slippage,2))+row('Prowizje',pln(z.commission,2))+row('Konwersja FX',pln(z.fx_cost,2))+row('Wynik netto',pln(z.pnl,2),tone(z.pnl))+note('Wycena w PLN stosuje średnie kursy NBP z tabeli A. Firma brokerska nie potwierdziła stawek. Finansowania nocnego nie naliczano przy zamknięciu w dniu otwarcia.'),'c5')+
+ scaleView()+
  card(title('Porównanie portfeli','Roczna stopa składana i wskaźniki przy zerowej stopie wolnej od ryzyka')+
  `<div style="max-height:420px;overflow:auto">${table(['Portfel','Stopa','CAGR','Obsunięcie','Sharpe','Sortino','Calmar','Zmienność','Ekspozycja','Zablokowano'],perf.map(t=>{
  let r=[t.id===champion?'<b>'+esc(champion)+'</b>':esc(shorten(t.id)),plus(t.ret),plus(t.cagr),pct(t.maxdd),fmt(t.sharpe,2),fmt(t.sortino,2),fmt(t.calmar,2),pct(t.vol),t.id==='SPY_NAV_TR'?'100%':pct(t.exposure),fmt(t.days_blocked)];r.cls=t.id===champion?'chosenrow':'';return r
@@ -535,9 +575,47 @@ function extDetails(){
   if(key===id)r.cls='chosenrow';return r;
  }),'compact')+note('Dane z tych samych dni nie są niezależnymi powtórzeniami. Nie wybieramy ponownie lidera w 2026 r.'),'c7');
 }
+let crossFilter='all',crossPage=0,crossCache=null;
+function commonTable(){
+ if(crossCache)return crossCache;
+ if(!data.dev?.external||!data.test?.external)return [];
+ const sources=[data.dev,data.test,data.dev.external,data.test.external].map(x=>
+    Object.fromEntries(unpack(x.stat).map(t=>[t.id,t])));
+ const rows=[];
+ mrows.forEach((v,i)=>{
+  if(!sources.every(s=>s[v.id]))return;
+  const r=sources.map(s=>s[v.id]),a=r.map(x=>x.hits/x.n);
+  const win=(base,t)=>t.every(k=>r[k].hits>sources[k][base].hits&&r[k].n===sources[k][base].n);
+  rows.push({id:v.id,dev_rank:i+1,dukascopy_dev:a[0],dukascopy_test:a[1],oanda_dev:a[2],oanda_test:a[3],
+    a5_all:win('A5',[0,1,2,3]),up_all:win('UP',[0,1,2,3]),up_test:win('UP',[1,3]),
+    a5_test:win('A5',[1,3]),reached_75:a[1]>=.75&&a[3]>=.75});
+ });
+ return crossCache=rows;
+}
+function crossList(){
+ return commonTable().filter(r=>crossFilter==='all'||r[crossFilter]);
+}
+function crossPanel(){
+ const t=commonTable();
+ if(!t.length)return '';
+ const sizePage=10;
+ const chosen=crossList();
+ const controls=[['all','Wszystkie'],['a5_all','Lepsze od A5 · 4 z 4'],['up_all','Lepsze od wzrostu · 4 z 4'],['a5_test','Ponad A5 · oba testy'],['up_test','Ponad wzrost · oba testy'],['reached_75','Cel 75% · oba testy']];
+ const filters=controls.map(([k,n])=>btn('crossFilter',n+' ('+fmt(k==='all'?t.length:t.filter(r=>r[k]).length)+')',k,'btn small '+(k===crossFilter?'primary':''))).join('');
+ const rows=chosen.slice(sizePage*crossPage,sizePage*(crossPage+1)).map(x=>{
+  const v=[fmt(x.dev_rank),queryId(x.id),pct(x.dukascopy_dev),pct(x.dukascopy_test),pct(x.oanda_dev),pct(x.oanda_test)];
+  if(x.id===champion)v.cls='chosenrow';
+  return v;
+ });
+ const body=rows.length?table(['Poz.','Model','Dukascopy · rozwój','Dukascopy · test','OANDA · rozwój','OANDA · test'],rows,'compact')+pager('crossPage',crossPage,chosen.length,sizePage):
+ '<div class="cue warn" role="status">Żaden porównywalny wariant nie spełnia tego kryterium.</div>';
+ return card(title('Które modele pokonują kontrolę w obu źródłach?',fmt(t.length)+' wspólnych wariantów. Kolejność z rozwoju na Dukascopy.',chosen.length?btn('exportCross','Pobierz wybór CSV'):'')+
+ '<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:14px">'+filters+'</div>'+body+
+ note('Filtry są opisowe. Każdy warunek przewagi wymaga ściśle większej liczby trafień na tych samych dniach danego źródła. Cztery porównania obejmują rozwój 2023–2025 oraz test w 2026 r. na dwóch częściowo pokrywających się historiach. Wybór po obejrzeniu wyników wymaga nowej próby.'));
+}
 function sourceView(){
  const extra=data.extqc?.additional,tests=data.extqc?.parts.test;
- return currentBar()+grid(extDetails()+
+ return currentBar()+grid(extDetails()+crossPanel()+sourcesAfter()+
  byYear(data.years,qinfo.alt?'Dukascopy / Tickstory':'Własne dane US500')+
  (data.otherYears?byYear(data.otherYears,'OANDA · kontrola kierunku'):'')+
  (D.external?card(title('Zakres odtworzenia','Oddzielne arkusze i identyczny kalendarz giełdowy')+
@@ -608,6 +686,9 @@ document.addEventListener('click',e=>{
  if(key==='wp')state.weekPage=+v;
  if(key==='risk')state.risk=v;
  if(key==='source'){state.model=v;display();return}
+ if(key==='crossFilter'){crossFilter=v;crossPage=0;display();return}
+ if(key==='crossPage'){crossPage=+v;display();return}
+ if(key==='exportCross'){exportCsv('porownanie_'+crossFilter,crossList());return}
  if(key==='exportOther'){exportCsv('oanda',unpack(D.external.stat));return}
  if(key==='exportRolling'){exportCsv('168h',D.rolling7);return}
  if(key==='exportModels'){exportCsv('modele',filtered());return}
