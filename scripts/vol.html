@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<title>Alpha Foundry · US500 · Prognozy zmienności</title>
+<style>
+:root{--ink:#112b3d;--sub:#4c6575;--faint:#e4e9ec;--teal:#007666;--green:#006554;--mint:#e1f4ee;--bg:#f4f6f7;--nav:#112b3d;--blue:#355bd2;--yellow:#fff4db;--amber:#8b4a07;--red:#aa412f;--radius:15px;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.49 "Segoe UI",Inter,Arial,sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;max-width:100%}button,select,input:not([type=checkbox]){background:white;border:1px solid #cdd8dd;border-radius:8px;min-height:37px;padding:7px 12px}
+button{cursor:pointer;line-height:1.35;font-weight:600;transition:background .12s}
+button:hover,select:hover{background:#e8f4f1;border-color:#94bcb6}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #2699fc;outline-offset:2px}
+button:disabled{opacity:.43;cursor:default}select{cursor:pointer}input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;margin:0}
+input[type=range]{accent-color:var(--teal);width:100%;margin:0;padding:0;cursor:ew-resize}
+a{color:var(--teal)}strong,b{font-weight:680}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3vw,39px);line-height:1.16;letter-spacing:-1.45px;font-weight:700}
+h2{font-size:20px;line-height:1.24;letter-spacing:-.54px}h3{font-size:16px;line-height:1.3;letter-spacing:-.22px}
+p+p{margin-top:9px}
+small,.small{font-size:12px;color:var(--sub)}
+.sub{color:var(--sub);font-size:13px}.fine{color:var(--sub);font-size:12px;line-height:1.5}.bold{font-weight:700}
+.good{color:var(--green)}.bad{color:var(--red)}.blue{color:var(--blue)}
+.upper{letter-spacing:1.42px;font-weight:700;font-size:10.5px;text-transform:uppercase}
+.wrap{width:min(1360px,94%);margin:0 auto}
+.top{background:var(--nav);color:white}
+.top .wrap,.brand,.head,.row,.tools,.pager,.line,.legend,.keys,.filters,.switch,.flag{display:flex;align-items:center}
+.top .wrap,.head,.line,.pager,.between{justify-content:space-between}
+.top .wrap{min-height:62px;gap:12px}.brand{gap:11px;letter-spacing:2px;font-size:14px;font-weight:740}
+.brand svg{height:34px;width:34px}
+.top .note{border-left:1px solid #486072;padding-left:17px;margin-left:10px;font-weight:400;font-size:13px;letter-spacing:.25px;color:#c6d6df}
+.top .tools{color:#d7e3e7;font-size:12px;gap:18px}
+.pulse,.dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:#57deb9;margin-right:7px;vertical-align:1px}
+.head{gap:18px;margin:28px 0 20px;align-items:flex-end}.head h1 span{color:var(--teal)}
+.head p{margin-top:6px;color:var(--sub);font-size:14px}.head .upper{color:var(--teal);margin-bottom:5px}
+.row,.line,.tools,.keys,.filters,.legend,.pager{gap:10px;flex-wrap:wrap}
+.line{gap:8px}.tools,.legend{gap:14px}.switch{padding:3px;border-radius:9px;border:1px solid var(--faint);background:white;gap:2px;max-width:100%}
+.switch button{border:none;background:none;min-height:32px;padding:7px 13px;font-size:13px;color:var(--sub);white-space:nowrap;flex:1}
+.switch button:hover{background:#edf5f3}.switch button[aria-pressed=true],.solid{background:var(--ink);color:white}.solid .fine{color:white}.solid:hover{background:#22475a}
+.flag{gap:6px;width:fit-content;border-radius:6px;font-size:11.5px;padding:4px 8px;line-height:1.42;font-weight:650;letter-spacing:.05px;background:#edf1f3;color:#4b6170}
+.flag.y{background:var(--yellow);color:var(--amber)}.flag.g{background:var(--mint);color:var(--green)}.flag.b{background:#ecf0ff;color:#2d4eb8}
+.horizons,.grid,.kpis,.cols,.third,.chosen,.focus,.tiles{display:grid;min-width:0;gap:15px}
+.horizons,.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.horizons button{border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;text-align:left;padding:14px 17px;border-color:#dbe3e7;color:var(--ink)}
+.horizons b{font-size:16px}.horizons .rate{font-size:clamp(18px,1.63vw,25px);letter-spacing:-.68px;grid-row:span 2;font-weight:720}
+.horizons small{font-weight:450;line-height:1.35}.horizons button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white;box-shadow:0 3px 8px #0e4c4014}
+.horizons button[aria-pressed=true] small{color:#cef8e9}
+.context{margin:9px 0 0}.tabs{display:flex;border-bottom:1px solid #cedae0;overflow:auto;gap:21px;margin:10px 0 19px;scrollbar-width:thin}
+.tabs button{background:none;font-size:14px;border:none;border-bottom:3px solid transparent;color:var(--sub);padding:13px 3px 11px;border-radius:0;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+.tabs button:hover{color:var(--teal)}
+.card,.metric{min-width:0;border:1px solid #dfe6e9;border-radius:var(--radius);background:white;padding:21px;box-shadow:0 1px 3px #1f364404}
+.card .card{padding:13px;box-shadow:none;background:#fbfcfd}.metric{padding:16px 18px;position:relative}
+.metric .big{font-size:clamp(25px,2.25vw,35px);line-height:1.2;font-weight:690;letter-spacing:-.98px;margin:6px 0}
+.metric .label{font-size:12px;font-weight:650;color:var(--sub)}
+.metric .sub{font-size:12.5px}.metric .fine{margin-top:3px}.big em{font-size:16px;font-weight:500;letter-spacing:-.4px;color:var(--sub);font-style:normal}
+.grid{gap:16px;margin-bottom:16px}.cols,.chosen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.third{grid-template-columns:repeat(3,minmax(0,1fr))}
+.focus{grid-template-columns:minmax(0,2.09fr) minmax(310px,1fr)}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.filter-label{font-size:11px;display:block;font-weight:670;color:var(--sub);margin-bottom:4px}
+.filters{align-items:flex-end}.filters label{min-width:145px;max-width:100%}.filters select,.filters input{width:100%}
+.filters .grow{flex:1 1 270px}.filters .check{min-width:0;width:auto;margin-bottom:9px;display:flex;gap:7px;align-items:center}
+.filters .check input{width:17px}.filters .switch{flex-wrap:wrap}.check{display:flex;gap:6px;align-items:center;font-size:13px}
+.callout{border:1px solid #f3ddb5;background:#fff9ed;color:#6b461f;border-radius:11px;padding:13px 17px;line-height:1.55;font-size:13.5px}
+.callout.info{color:#184838;border-color:#c8e3d8;background:#ebf8f2}.callout.ink{color:var(--ink);border-color:#d9e3f7;background:#f0f5ff}
+.line+p,h2+p,h3+p{margin-top:6px}
+.topgap{margin-top:15px}.smallgap{margin-top:8px}.push{margin-left:auto}.hide,[hidden]{display:none!important}
+.chart{width:100%;min-height:180px}.chart svg,.plot svg{display:block;width:100%;overflow:visible}
+.chart svg{cursor:crosshair;touch-action:pan-y}.chart svg text,.plot svg text{font:11.5px "Segoe UI",Arial,sans-serif;fill:var(--sub)}
+.legend{font-size:12px;color:var(--sub);margin:13px 0 4px;gap:10px 16px}.legend>span{display:flex;align-items:center;gap:6px}
+.sample{width:17px;height:3px;display:inline-block;background:var(--ink);border-radius:3px}.sample.pred{background:var(--teal)}.sample.band{background:#bbdfd2;height:9px}
+.daycard{background:#f2f6f7;padding:11px 13px;border-radius:9px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.daycard small{display:block}.daycard b{font-weight:675}
+.bars{display:grid;gap:13px;margin:17px 0 12px}.bar{height:8px;background:#edf1f4;position:relative;border-radius:5px;margin-top:6px}
+.bar>i{display:block;height:100%;background:#7890a1;border-radius:5px}.bar>span{height:14px;top:-3px;border-left:2px dotted #8f6617;position:absolute}.bar.mine>i{background:var(--teal)}
+.bar.alt>i{background:#5b78d3}.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #ebeff1;padding:8px 0;font-size:13px}
+.kv span{color:var(--sub)}.kv:last-child{border:none}.kv b{text-align:right}
+.table{max-width:100%;overflow:auto;scrollbar-width:thin;border:1px solid #dfe6e9;border-radius:9px;margin-top:12px}
+table{width:100%;border-spacing:0;border-collapse:separate;text-align:right;font-size:13px;line-height:1.38;background:white}
+td,th{padding:10px 12px;border-bottom:1px solid #e8edef;white-space:nowrap;vertical-align:middle}
+th{font-size:12px;font-weight:670;background:#f2f5f7;color:#466071;z-index:2;position:sticky;top:0}
+td:first-child,th:first-child,.left{text-align:left}td:first-child,th:first-child{position:sticky;left:0;z-index:1;background:inherit}
+th:first-child{background:#f2f5f7;z-index:3}
+tbody tr{background:white}tbody tr:last-child td{border-bottom:none}tbody tr.sel{background:#eaf7f2}tbody tr:hover{background:#f1f7fa}
+table button,.link{background:none;text-align:inherit;border:none;border-radius:4px;min-height:23px;padding:1px 2px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+th button{color:inherit;text-decoration:none;padding:0;font-size:12px}
+td.wraptext,th.wraptext{white-space:normal;min-width:165px;max-width:340px;overflow-wrap:anywhere;line-height:1.38;text-align:left}
+td.wide{min-width:215px}.id{display:inline-block;font-family:Consolas,monospace;font-size:12px;font-weight:650}.pager{margin-top:12px}
+.pager button{min-height:31px;padding:5px 11px;font-size:13px}
+ol,ul{padding-left:20px;margin:7px 0 0}li{margin:6px 0}
+.details{font-size:14px;line-height:1.58}.details p{max-width:92ch}.mono{font-family:Consolas,monospace;overflow-wrap:anywhere}
+.matrix{display:grid;grid-template-columns:minmax(75px,1fr) 1fr 1fr;gap:6px;align-items:center;text-align:center;margin:15px 0}
+.matrix small{font-weight:600}.cell{border-radius:9px;padding:10px 4px;display:grid;gap:3px;background:#fff2e6;color:#813e0e;font-size:12px}.cell.ok{background:var(--mint);color:var(--green)}
+.cell b{font-size:24px;line-height:1.1}.stamp{font-size:12px;padding:16px 0 27px;color:var(--sub);border-top:1px solid var(--faint)}
+.nobreak{white-space:nowrap}.empty{padding:22px;text-align:center}.loader{max-width:560px;margin:60px auto;text-align:center}
+@media(min-width:1560px){.wrap{width:min(1480px,91%)}}
+@media(max-width:1110px){.kpis,.horizons{gap:9px}.horizons button{padding:13px}.horizons small{font-size:11px}.horizons b{font-size:14px}.focus{grid-template-columns:minmax(0,1.75fr) minmax(285px,1fr)}.metric{padding:14px}.card{padding:17px}.tabs{gap:17px}.horizons .rate{font-size:19px}}
+@media(max-width:940px){.head{flex-wrap:wrap;align-items:center}.top .note{display:none}.kpis,.horizons{grid-template-columns:repeat(2,minmax(0,1fr))}.horizons button{padding:13px 15px}.horizons .rate{font-size:23px}.horizons b{font-size:16px}.horizons small{font-size:12px}.focus,.third,.cols{grid-template-columns:minmax(0,1fr)}.tabs{gap:16px}.tabs button{font-size:13px}.head{margin:23px 0 15px}.wrap{width:94%}.flag{max-width:100%}.top .tools{gap:10px}}
+@media(max-width:630px){.wrap{width:93%}.brand{font-size:12px;gap:8px;letter-spacing:1.25px}.brand svg{width:30px}.top .wrap{min-height:53px}.top .tools span:nth-child(2){display:none}.top .tools{font-size:11px}.head{margin-top:19px;gap:13px}.head p{font-size:13px}.head .upper{font-size:10px}.head .switch{width:100%}.switch button{padding:7px 9px}.tabs{margin:6px 0 13px;gap:16px}.horizons button{display:flex;align-items:flex-start;flex-direction:column;gap:3px;padding:11px 12px}.horizons b{font-size:14px}.horizons .rate{font-size:22px}.horizons small{font-size:11.5px}.metric{padding:13px 12px}.metric .label{font-size:11.5px}.metric .big{font-size:25px}.metric .sub,.metric .fine{font-size:11.5px}.card{padding:15px}.daycard{gap:7px 13px}.daycard>*{min-width:42%}.filters label,.filters .grow{min-width:0;width:100%}.chosen{grid-template-columns:1fr}.grid{gap:12px}.filters .switch{width:100%}h2{font-size:18px}.tools{gap:9px}.callout{padding:12px 13px;font-size:13px}.big em{font-size:14px}td,th{padding:9px 10px}.table{border-radius:7px}.pager{font-size:12px}.legend{gap:7px 13px}.stamp{font-size:11px}.card .card{padding:11px}.bar{height:7px}}
+@media(max-width:365px){.brand{font-size:11px}.wrap{width:94%}.horizons .rate{font-size:20px}.horizons button,.metric{padding:10px}.metric .big{font-size:22px}.switch button{font-size:12px;padding:6px 7px}.big em{font-size:13px}.card{padding:12px}.top .tools{font-size:10.5px}.horizons b{font-size:13px}.horizons small{font-size:10.5px}.tabs button{font-size:12.5px}.head h1{font-size:27px}.horizons,.kpis{gap:7px}}
+@media(max-width:710px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px;padding:8px 0}.tabs button{white-space:normal;line-height:1.25;font-size:12px;padding:7px 3px;border-radius:6px;min-height:36px;border:none}.tabs button[aria-pressed=true]{background:var(--mint);color:var(--green)}}
+@media print{body{background:#fff;font-size:11px}.wrap{width:100%}.top,.tabs,button:not([aria-pressed=true]),.filters,.pager,input,.switch{display:none!important}.card,.metric{box-shadow:none;break-inside:avoid}.horizons{grid-template-columns:1fr}.horizons button[aria-pressed=true]{color:var(--ink);background:#fff}.table{overflow:visible}.chart{break-inside:avoid}.grid{display:block}.card{margin-bottom:10px}table{font-size:9px}td,th{white-space:normal;padding:5px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<div class="brand"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#204558"/><path d="M5 24 13 9 21 24M11 20h8M18 10H29M21 15H27" stroke="#76e8ca" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>ALPHA FOUNDRY <span class="note">Laboratorium prognoz</span></div>
+<div class="tools"><span><i class="pulse"></i>Analiza offline</span><span>Trening 2020–2024</span></div>
+</div></div>
+<main id="root" class="wrap">
+<div id="loading" class="loader card"><h2>Wczytywanie badania US500</h2><p class="sub">Wyniki są osadzone w pliku. Połączenie z internetem nie jest potrzebne.</p>
+<noscript>Włącz JavaScript w lokalnej przeglądarce lub otwórz plik RV_ranking.csv.</noscript></div>
+<div id="app" hidden>
+<header class="head"><div><div class="upper">USA500IDXUSD · CFD &nbsp;/&nbsp; BID i ASK · M5</div><h1>Zmienność <span>US500</span></h1><p>Czy zmienność wzrośnie względem poprzedniego okresu?</p></div>
+<div id="years" class="switch" aria-label="Rok prognozy"></div></header>
+<div id="horizons" class="horizons" aria-label="Horyzont prognozy"></div>
+<div class="context line"><span id="context" class="fine"></span><span class="flag y">HOLD · badanie historyczne</span></div>
+<nav id="tabs" class="tabs" aria-label="Sekcje raportu"></nav>
+<section id="view" aria-label="Wybrana sekcja"></section>
+<footer class="stamp line"><span>Alpha Foundry &nbsp;·&nbsp; 02.01.2025 – 01.12.2026 &nbsp;·&nbsp; Czas Nowego Jorku &nbsp;·&nbsp; CFD na S&amp;P 500</span><span>Prognozy zmienności · Bez zleceń i wyniku finansowego</span></footer>
+</div>
+</main>
+<script type="application/octet-stream" id="payload">__VOL_DATA__</script>
+<script>
+__VOL_JS__
+</script>
+</body></html>

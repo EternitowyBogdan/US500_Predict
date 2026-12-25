@@ -12,8 +12,8 @@ py -3.12 -m venv .venv || goto error
 ".venv\Scripts\python.exe" -c "import sys,struct; assert sys.version_info[:2]==(3,12) and struct.calcsize('P')==8" || goto error
 set "WHEELS="
 if exist "kola\*.whl" set "WHEELS=--no-index --find-links=kola"
-".venv\Scripts\python.exe" -m pip install %WHEELS% --only-binary=:all: --no-deps --require-hashes -r windows.lock -r windows-research.lock || goto error
-".venv\Scripts\python.exe" -c "import xgboost,catboost,hmmlearn,lightgbm,pywt; from us500.lock import env; print(env())" || goto error
+".venv\Scripts\python.exe" -m pip install %WHEELS% --only-binary=:all: --no-deps --require-hashes -r windows.lock -r windows-research.lock -r windows-rv.lock || goto error
+".venv\Scripts\python.exe" -c "import xgboost,catboost,hmmlearn,lightgbm,pywt,arch,statsmodels,patsy; from us500.lock import env; print(env())" || goto error
 ".venv\Scripts\python.exe" -m pytest -q -p no:cacheprovider || goto error
 echo Srodowisko gotowe.
 pause
