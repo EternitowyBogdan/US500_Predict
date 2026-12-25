@@ -80,7 +80,8 @@ def development(folder,meta,out,n=199):
     reg=read(meta/'specs.json')
     p=pd.read_parquet(meta/'OOF.parquet')
     table=pd.read_csv(meta/'leaderboard.csv',index_col=0)
-    key=table.index[0]
+    plan=folder.parent/'transfer.json'
+    key=read(plan)['primary'] if plan.exists() else table.index[0]
     focus=key if legal(reg,key) else 'C_16_magnitude_12'
     save(out/'plan.json',dict(utc=now(),source=code_hashes(),forecast=digest(meta/'OOF.parquet'),
             model=key,control_model=focus,reps=n,blocks=[5,10,20]))

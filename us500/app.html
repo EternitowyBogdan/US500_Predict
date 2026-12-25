@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>US500 · Alpha Foundry | Badanie dzienne</title>
+<style>
+:root{--ink:#172944;--quiet:#597087;--edge:#dce4ec;--paper:#f3f6f9;--brand:#067567;--soft:#e5f4ef;--up:#007263;--down:#bb3f4a;--blue:#4666b8;--gold:#a36408;--warm:#fff4d9;--tint:#eef1fc;--nav:#112640;--light:#a9bad1;--shadow:0 2px 3px #1c344509}
+*{box-sizing:border-box}html{font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}body,h1,h2,h3,p{margin:0}body{min-width:315px}button,input,select{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer}button:disabled{opacity:.42;cursor:default}input,select,button,.tip{font-family:inherit}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #2dad9c;outline-offset:3px}input,select,.btn{border:1px solid #cad6e0;min-height:37px;background:white;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:550;min-width:0;max-width:100%}.btn:hover,select:hover{border-color:var(--brand);color:var(--brand)}.btn.primary{background:var(--brand);color:white;border-color:transparent}.btn.small{font-size:12px;padding:4px 10px;min-height:30px}
+header{background:var(--nav);color:white}.wrap{max-width:1512px;padding:0 clamp(16px,3.8vw,60px);margin:auto}.flag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.03em;color:#cae2e8}.flag i,.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#56ddbe}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand strong{letter-spacing:.12em;font-size:14px}.brand em{display:block;color:#a6bad2;font-style:normal;font-size:11px;letter-spacing:.04em}.brand svg{width:37px;height:37px;flex-shrink:0}.topbar,.row,.spread,.legend,.flex,.opts,.filters,.nav{display:flex;align-items:center;gap:12px}.topbar,.spread{justify-content:space-between}.topbar{min-height:76px}.nav{gap:26px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#45617e transparent}.nav button{padding:10px 0 14px;color:#c0cfe1;white-space:nowrap;position:relative;font-size:14px;font-weight:550}.nav button:hover,.nav .chosen{color:#fff}.nav .chosen:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#51d9b7;border-radius:4px 4px 0 0}.divider{height:20px;width:1px;background:#49607a}.topnote{font-size:12px;color:#b8c8d9}.heading{padding:23px 0 19px;display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(23px,2.1vw,32px);line-height:1.2;letter-spacing:-.037em}h2{font-size:18px;line-height:1.28;letter-spacing:-.02em}h3{font-size:15px;letter-spacing:-.01em}p{line-height:1.53;font-size:14px}small,.sub,.tiny,.muted{color:var(--quiet)}.sub{font-size:13px;margin-top:5px}.tiny,small{font-size:12px}.kicker{color:var(--quiet);font-size:11px;font-weight:700;letter-spacing:.095em;text-transform:uppercase}.tabs{display:flex;align-items:center;background:#e2e9f0;padding:4px;border-radius:10px;gap:3px;max-width:100%}.tabs button{border-radius:7px;padding:8px 14px;font-size:13px;font-weight:650;white-space:nowrap;color:#52677e}.tabs .chosen{background:white;color:var(--ink);box-shadow:0 1px 5px #25436020}.tabs.slim{padding:3px}.tabs.slim button{font-size:12px;padding:5px 10px}.banner,.cue{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #d5e0e9;border-radius:11px;background:#edf3f9;color:#334c68;font-size:13px}.banner{margin-bottom:18px}.banner.warn,.cue.warn{color:#775021;background:#fff8e9;border-color:#efdeb8}.banner svg,.cue svg{width:19px;height:19px;flex-shrink:0}.banner b{font-weight:650}.note{font-size:12.5px;color:var(--quiet);line-height:1.5}.cue{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{grid-column:span 12;background:white;box-shadow:var(--shadow);border:1px solid var(--edge);border-radius:15px;min-width:0;overflow:hidden;padding:21px 23px}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}.c9{grid-column:span 9}.card>.spread,.card>.title{margin-bottom:15px}.card>.note{margin-top:12px}.card .cue{margin-top:12px}.card.pad0{padding:0}.card.pad0>.spread,.card.pad0>.title{margin:20px 21px 14px}.empty{padding:26px 8px;text-align:center;color:var(--quiet)}.line{height:1px;background:var(--edge);margin:14px 0}.break{overflow-wrap:anywhere}.number{font-size:clamp(24px,2.35vw,37px);letter-spacing:-.045em;line-height:1.16;font-weight:670;margin:9px 0 5px}.number small{font-weight:500;letter-spacing:normal}.good{color:var(--up)}.bad{color:var(--down)}.gold{color:var(--gold)}.thin{color:var(--quiet);font-weight:400}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:7px;font-size:11px;padding:4px 8px;font-weight:700;letter-spacing:.025em;white-space:nowrap;background:#ecf0f5;color:#4f627a}.pill.ok{background:var(--soft);color:var(--up)}.pill.no{background:#ffedf0;color:var(--down)}.pill.warn{background:var(--warm);color:var(--gold)}.pill.blue{background:var(--tint);color:var(--blue)}.caps{letter-spacing:.065em;text-transform:uppercase}.model{font:600 12.5px/1.3 "Consolas","Liberation Mono",monospace;overflow-wrap:anywhere}.hero{background:#fff;border-top:3px solid var(--brand);padding-top:18px}.hero .big{font-size:clamp(40px,4vw,60px);font-weight:700;letter-spacing:-.055em;line-height:1.09;margin:10px 0}.hero .model{color:var(--brand)}.pair{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.meter{height:9px;border-radius:6px;background:#e7edf3;position:relative;margin:16px 0 8px}.meter>.fill{border-radius:6px;height:100%;background:#098573}.meter>i{position:absolute;height:19px;top:-5px;width:2px;background:#b67d19}.meterLabel{font-size:12px;color:var(--quiet);display:flex;justify-content:space-between;gap:10px}.detail{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #edf1f5;font-size:13px}.detail:last-child{border:0}.detail span:first-child{color:var(--quiet)}.detail b{font-weight:620;text-align:right}.keyline{display:flex;align-items:center;gap:9px;min-width:0}.keyline .s{display:inline-block;width:9px;height:9px;border-radius:3px;flex-shrink:0}.legend{gap:17px;font-size:12px;color:var(--quiet);flex-wrap:wrap;margin:8px 0 4px}.legend i{width:16px;height:3px;border-radius:3px;display:inline-block}.legend span{display:inline-flex;gap:6px;align-items:center}.plot{width:100%;position:relative;margin:8px 0;min-height:160px}.plot svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}.tip{position:absolute;display:none;pointer-events:none;z-index:5;line-height:1.7;min-width:134px;padding:9px 12px;border:1px solid #e0e8f1;background:white;color:var(--ink);box-shadow:0 5px 22px #1a3c5820;border-radius:9px;font-size:12px}.tip b{display:block}.plot .cursor{stroke:#7088a0;stroke-width:1;stroke-dasharray:3 3;pointer-events:none}.plot text{fill:#667d92;font:11px "Segoe UI",Arial,sans-serif}.plot .gridline{stroke:#e5ebf1;stroke-width:1}.plot.nochart{background:#f4f7fb;display:flex;align-items:center;justify-content:center;color:#728196;font-size:13px;border-radius:10px}
+.tablewrap{overflow-x:auto;max-width:100%;scrollbar-width:thin}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:13px;line-height:1.35}td,th{padding:11px 12px;border-bottom:1px solid #e7edf4}th{font-size:11.5px;font-weight:600;color:#506981;background:#f6f8fb;letter-spacing:.01em}th:first-child,td:first-child,.left{text-align:left}.pad0 th:first-child,.pad0 td:first-child{padding-left:22px}.pad0 th:last-child,.pad0 td:last-child{padding-right:22px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f6f9fc}.chosenrow{background:#ecf8f4}.compact td,.compact th{padding:9px 8px}.link{padding:0;font:inherit;color:var(--brand);font-weight:620;text-decoration:underline;text-decoration-color:#a2d4c6;text-underline-offset:3px}.link:hover{color:#033d38}.sort{font:inherit;padding:0;font-weight:600}.filters{flex-wrap:wrap;gap:10px}.filters input[type=search]{flex:1;min-width:min(225px,100%)}.filters label{font-size:13px;display:flex;align-items:center;gap:8px;max-width:100%}.pager{margin-top:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.counts{display:grid;gap:9px;grid-template-columns:1fr 1fr}.counts div{background:#f4f7fa;border-radius:9px;padding:13px 15px;display:flex;flex-direction:column;justify-content:space-between}.counts .hit{background:#ebf7f3}.counts .miss{background:#fef0ef}.counts b{font-size:24px;letter-spacing:-.04em}.counts span{color:#4b6175;font-size:12px}.sublabel{display:block;color:var(--quiet);font-size:11px;white-space:normal;max-width:290px;line-height:1.3;margin-top:3px}.heat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}.heat button{font-size:12px;font-weight:550;border-radius:8px;min-width:0;padding:9px 0;display:grid;gap:3px;align-content:center;line-height:1.3}.heat b{font-size:15px}.heat button:hover{outline:2px solid #385180}.heat .na{opacity:1;color:#788797;background:#f0f3f6}.strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}.labels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.cell{display:grid;text-align:left;align-content:space-between;border-radius:8px;padding:9px 10px;gap:3px;line-height:1.3;min-height:63px;font-size:12px}.cell.hit{background:#dff3ea;color:#075e53}.cell.miss{background:#fce5e3;color:#973640}.cell.na{background:#edf1f6;color:#657b90}.cell.active{outline:2px solid var(--ink)}.brow{display:grid;grid-template-columns:minmax(83px,1.05fr) minmax(50px,2fr) minmax(61px,auto);gap:10px;font-size:13px;align-items:center;margin:15px 0}.brow .bar{background:#edf2f6;border-radius:5px;overflow:hidden;height:9px}.brow .bar i{display:block;height:100%;border-radius:5px}.brow .num{text-align:right;font-weight:600}.brow button{text-align:left;font-size:13px;padding:0}.inline{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap}.right{text-align:right}.box{padding:15px;background:#f4f7fb;border-radius:10px}.badbox{background:#fff3f1}.box strong{font-size:19px;letter-spacing:-.02em}.dayhero{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:12px}.dayhero b{font-size:29px;letter-spacing:-.035em}.riskstats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.flex{flex-wrap:wrap}.activeModel{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:16px;background:#e3f1ee;color:#10584e;border-radius:9px;flex-wrap:wrap;font-size:13px}details summary{font-weight:600;cursor:pointer;font-size:14px}details[open] summary{margin-bottom:14px}.foot{padding:24px 2px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--quiet)}.foot a{color:inherit}.mobile{display:none}.anchor{scroll-margin:20px}.fs{font-size:13px}.pill,.topnote{max-width:100%}
+@media(min-width:1450px){.hero .big{font-size:55px}.card{padding:23px 25px}.hero{padding-top:20px}}
+@media(max-width:1110px){.nav{gap:21px}.nav button{font-size:13px}.c3{grid-column:span 6}.hero .big{font-size:43px}.card{padding:17px}.grid{gap:13px}.c4 .brow{grid-template-columns:minmax(80px,1fr) 1fr 55px}.c4 .btn{font-size:12px}.counts div{padding:9px}.c9{grid-column:span 12}.heat{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:810px){.c4,.c5,.c6,.c7,.c8{grid-column:1/-1}.topnote,.divider{display:none}.spread{flex-wrap:wrap}.heading{padding:16px 0 14px}.nav{gap:18px}.nav button{padding-bottom:10px}.hero .big{font-size:44px}.tabs button{padding:8px 12px}.card{border-radius:12px}.kicker{font-size:10px}.wide{display:none}.mobile{display:inline}.card.grid{display:grid}.number{font-size:29px}.banner{margin-bottom:12px}.heat b{font-size:14px}.c3 .sub{font-size:12px}.wrap{padding:0 16px}.riskstats{gap:12px}}
+@media(max-width:500px){.wrap{padding:0 12px}.topbar{min-height:66px}.brand{gap:8px}.brand strong{font-size:12px}.flag{font-size:10px}.grid{gap:11px}.tabs{width:100%;justify-content:space-between}.tabs button{padding:8px 10px;flex:1;font-size:12px}.tabs.slim{width:auto}.hero .big{font-size:41px}.card{padding:16px}.c3{padding:14px}.c3 .number{font-size:23px}.sub{font-size:12px}.hero .pair{gap:8px}.filters, .legend{gap:9px}.banner{align-items:flex-start;padding:11px 12px;font-size:12px}.card>.spread{gap:10px}.tabs.slim button{font-size:11px;padding:5px 8px}.brow{font-size:12px;gap:8px}.heat{grid-template-columns:repeat(4,1fr)}.labels{gap:5px}.cell{padding:7px 5px;font-size:10px}.cell b{font-size:12px}.model{font-size:11.5px}.riskstats{display:block}.card .detail{font-size:12px}.detail{gap:10px}.pill{white-space:normal}.btn{line-height:1.3}.sidebox{min-width:0}.card.pad0>.spread,.card.pad0>.title{margin:16px}.pad0 th:first-child,.pad0 td:first-child{padding-left:15px}.brand em{font-size:10px}.foot{display:block}.foot span{display:block;margin-bottom:6px}h2{font-size:17px}}
+@media print{body{background:white}.card{break-inside:avoid}.nav,.btn,.tabs,.filters,.pager,.tip{display:none}.card{box-shadow:none}.wrap{padding:0 10px}.tablewrap{overflow:visible}table{font-size:10px}.card{grid-column:span 12}header{background:white;color:var(--ink)}.grid{gap:9px}.topnote,.flag{display:none}}
+</style></head>
+<body><header><div class="wrap"><div class="topbar"><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#204263"/><path d="M7 29 18 9h4l11 20h-6L20 16l-7 13z" fill="#70E6C7"/><path d="M15 29h10l-5-8z" fill="white"/></svg><div><strong>ALPHA FOUNDRY</strong><em>US500 · Prognoza dzienna</em></div></div><div class="row"><span class="topnote">Odczyt lokalny &nbsp; / &nbsp; Bez zleceń</span><span class="divider"></span><span class="flag"><i></i> BADANIE OFFLINE</span></div></div>
+<nav class="nav" id="nav" aria-label="Sekcje raportu"></nav></div></header>
+<main class="wrap"><div id="heading"></div><div id="notice"></div><div id="app"></div><footer class="foot"><span>Alpha Foundry · US500 CFD · Badanie historyczne</span><span>Brak zleceń i połączenia z brokerem &nbsp; · &nbsp; Wyłącznie do analizy</span></footer></main>
+<script type="application/json" id="payload">/*REPORT*/</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent);document.getElementById('payload').remove();
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const pages=['Wynik','Modele','Sesje','Selekcja dni','Horyzonty','Kapitał','Audyt','Metoda'];
+const titles=['Trafność prognoz US500','Porównanie modeli','Dziennik prognoz','Wybór dni prognozy','Horyzont i wielkość ruchu','Kapitał i koszty','Jakość danych i testy','Jak czytać wyniki'];
+if(data.years){pages.push('Źródła i lata');titles.push('Trafność według źródła i roku')}
+const signalKeys=['UP','HIST','ROLL','PREV','MOM','MR','A1','A2','A3','A4','A5','A6','A6_GB','A7','F501','F502','F502P','PD19','E11','S17','D22','S10','D16','S24','N_first_0_3_top7'];
+const pal={main:'#04776b',ref:'#516db3',target:'#ba801a',thin:'#8797ad',red:'#be5159',line:'#1c4166',sub:'#8883b8'};
+const months='sty lut mar kwi maj cze lip sie wrz paź lis gru'.split(' ');
+const esc=s=>String(s??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
+const valid=x=>x!==null&&x!==undefined&&Number.isFinite(x);
+const fmt=(x,n=0)=>valid(x)?x.toLocaleString('pl-PL',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
+const pct=(x,n=2)=>valid(x)?fmt(x*100,n)+'%':'—', dpp=(x,n=2)=>valid(x)?(x>0?'+':'')+fmt(x*100,n)+' pp':'—', pp=(x,n=2)=>valid(x)?fmt(x,n)+' pp':'—';
+const pln=(x,n=0)=>valid(x)?fmt(x,n)+' zł':'—', plus=(x,n=2)=>valid(x)?(x>0?'+':'')+pct(x,n):'—';
+const tone=x=>valid(x)?x>0?'good':x<0?'bad':'':'', abs=x=>Math.abs(x),rate=(a,b)=>b?a/b:null;
+const label=d=>d?d.slice(0,10).split('-').reverse().join('.'):'—',short=d=>String(d||'').slice(0,10);
+const btn=(a,t,v='',cl='btn')=>`<button class="${cl}" data-a="${esc(a)}" data-v="${esc(v)}">${t}</button>`;
+const tag=(t,c='')=>`<span class="pill ${c}">${t}</span>`;
+const pick=(v,k)=>String(v)===String(k)?' selected':'';
+const opt=(options,selected)=>options.map(v=>{let [k,t]=Array.isArray(v)?v:[v,v];return `<option value="${esc(k)}"${pick(k,selected)}>${esc(t)}</option>`}).join('');
+const tabs=(action,options,active,cl='')=>`<div class="tabs ${cl}">${options.map(([k,t])=>btn(action,t,k,k===active?'chosen':'')).join('')}</div>`;
+const table=(heads,rows,cl='')=>`<div class="tablewrap" tabindex="0"><table class="${cl}"><thead><tr>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(a=>`<tr class="${a.cls||''}">${a.map(v=>'<td>'+v+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
+const row=(k,t,cls='')=>`<div class="detail"><span>${k}</span><b class="${cls}">${t}</b></div>`;
+const title=(t,sub='',extra='')=>`<div class="spread"><div><h2>${t}</h2>${sub?`<div class="sub">${sub}</div>`:''}</div>${extra}</div>`;
+const card=(body,cl='')=>`<section class="card ${cl}">${body}</section>`;
+const stat=(head,v,sub,cl='')=>card(`<div class="kicker">${head}</div><div class="number ${cl}">${v}</div><div class="sub">${sub}</div>`,'c3');
+const size=v=>`<span class="model">${esc(v)}</span>`;
+const legend=rows=>`<div class="legend">${rows.map(a=>`<span><i style="background:${a[1]}"></i>${a[0]}</span>`).join('')}</div>`;
+const note=t=>`<div class="note">${t}</div>`,grid=t=>`<div class="grid">${t}</div>`;
+const unpack=x=>x.data.map(r=>Object.fromEntries(x.columns.map((k,j)=>[k,r[j]])));
+const options=(id,v,arr,aria)=>`<select id="${id}" aria-label="${aria}">${opt(arr,v)}</select>`;
+const uniq=a=>[...new Set(a)];
+const mrows=unpack(data.models),cols=Object.fromEntries(mrows.map((r,j)=>[r.id,j]));
+const champion=data.choices.primary;
+const state={page:0,tab:data.test?'test':'dev',model:champion,roll:63,sort:'devorder',desc:false,q:'',fam:'all',kind:'all',p:0,month:'',date:'',dayFilter:'all',daySort:'desc',dayPage:0,gate:'',sid:data.choices.selective.B,horizon:'oc',risk:'ret',weekPage:0,series:'all'};
+let D,days,board,lookup,bits,sc,derived,allForecasts=[],plotters=[];
+const qinfo=data.quality;
+const isTest=()=>state.tab==='test';
+function loadPeriod(){
+ D=data[state.tab];days=D.days;const stats=unpack(D.stat);bits=atob(D.P);
+ board=mrows.map((v,j)=>({...v,...stats[j],devorder:j+1}));lookup=Object.fromEntries(board.map(v=>[v.id,v]));sc=unpack(D.select);
+ let last=days.filter(d=>d.eligible).at(-1);state.date=last?.date||days.at(-1).date;state.month=state.date.slice(0,7);
+ state.p=state.dayPage=state.weekPage=0;derived={};allForecasts=[];
+}
+function series(id){
+ if(derived[id])return derived[id];
+ const start=cols[id]*days.length*2;
+ derived[id]=days.map((d,i)=>{const j=start+2*i,b=bits.charCodeAt(j)+256*bits.charCodeAt(j+1);const p=id===champion?d.p:(b===65535?null:b/65534);
+ const side=valid(p)?p>=.5?1:-1:0;return {...d,p,confidence:valid(p)?Math.max(p,1-p):null,side,correct:d.eligible?side===d.y&&d.y!==0:null}});
+ return derived[id];
+}
+const scoreText=z=>`${fmt(z.hits)} / ${fmt(z.n)} dni`;
+const shorten=id=>({UP:'Zawsze wzrost',HIST:'Większość historyczna',DOWN:'Zawsze spadek',MOM:'Momentum',MR:'Powrót do średniej',A5:'A5 · Zmienność',A6_GB:'A6 · Gradient Boosting',A4:'A4 · Markow',RANDOM:'Losowo',SPY_NAV_TR:'SPY z wypłatami',CASH:'Gotówka',US500_MID_GROSS:'US500 · zmiana ceny'})[id]||id;
+const queryId=id=>btn('openmodel',size(id),id,'link');
+const gap=x=>`<span class="${tone(x)}">${dpp(x)}</span>`;
+const box=(t,b,cl='')=>`<div class="box ${cl}"><div class="kicker">${t}</div><strong>${b}</strong></div>`;
+const logoInfo='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
+
+function plot(dates,lines,{format=v=>pct(v,0),tipformat=pct,height=252,ymin=null,ymax=null,zero=false,shade=true,dayclick=false}={}){
+ const id='plot'+plotters.length;
+ plotters.push(()=>{
+ let root=document.getElementById(id);if(!root)return;
+ let w=Math.max(230,root.clientWidth),h=w<430?218:height,ys=lines.flatMap(q=>q.a).filter(valid);if(!ys.length||!dates.length){root.classList.add('nochart');root.textContent="Brak wycen w tym przedziale.";return}
+ let bot=Math.min(...ys),top=Math.max(...ys);
+ if(zero){bot=Math.min(bot,0);top=Math.max(top,0)}
+ let pad=(top-bot||.1)*.1;bot=ymin??(bot-pad);top=ymax??(top+pad);if(top<=bot)top=bot+.1;
+ const L=Math.min(80,Math.max(34,Math.max(...[top,bot].map(t=>format(t).length))*6.2+13)),R=w-10,T=10,B=h-25;
+ const n=dates.length,X=i=>L+(R-L)*i/Math.max(1,n-1), Y=y=>B-(B-T)*(y-bot)/(top-bot), round=v=>Math.round(v*10)/10;
+ let html=`<svg role="img" aria-label="Wykres od ${label(dates[0])} do ${label(dates.at(-1))}" tabindex="0" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="grad${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lines[0].color}" stop-opacity=".14"/><stop offset="1" stop-color="${lines[0].color}" stop-opacity=".01"/></linearGradient></defs>`;
+ for(let j=0;j<=4;j++){let v=bot+(top-bot)*j/4;html+=`<path d="M${L} ${Y(v)}H${R}" class="gridline"/><text x="${L-9}" text-anchor="end" y="${Y(v)+4}">${format(v)}</text>`}
+ const ticks=Math.min(n,w<440?3:w<610?5:7);
+ for(let j=0;j<ticks;j++){let k=Math.round(j*(n-1)/Math.max(ticks-1,1)),v=dates[k];
+ html+=`<text x="${X(k)}" text-anchor="${j===0?'start':j===ticks-1?'end':'middle'}" y="${h-3}">${n>60?months[+v.slice(5,7)-1]+' '+v.slice(2,4):label(v).slice(0,5)}</text>`}
+ if(zero&&bot<0&&top>0)html+=`<path d="M${L} ${Y(0)}H${R}" stroke="#a3b2c4" stroke-width="1"/>`;
+ for(let j=lines.length-1;j>=0;j--){
+  const l=lines[j];let path='',previous=false,first=0,last=0;
+  l.a.forEach((v,i)=>{if(!valid(v)){previous=false;return}if(!path)first=i;last=i;path+=(previous?'L':'M')+round(X(i))+' '+round(Y(v));previous=true});
+  if(!path)continue;
+  if(shade&&j===0&&!path.slice(1).includes('M'))html+=`<path d="${path}L${X(last)} ${B}L${X(first)} ${B}Z" fill="url(#grad${id})"/>`;
+  html+=`<path d="${path}" fill="none" stroke="${l.color}" stroke-width="${l.width||2.1}" stroke-linejoin="round" stroke-linecap="round" ${l.dash?'stroke-dasharray="6 5"':''}/><circle cx="${X(last)}" cy="${Y(l.a[last])}" r="${l.dash?0:3.3}" fill="${l.color}"/>`;
+ }
+ root.innerHTML=html+`<path class="cursor" visibility="hidden"/></svg><div class="tip"></div>`;
+ const svg=root.querySelector('svg'),cursor=root.querySelector('.cursor'),tip=root.querySelector('.tip');let pos=n-1;
+ function show(i){
+  pos=Math.max(0,Math.min(n-1,i));let x=X(pos);cursor.setAttribute('d',`M${x} ${T}V${B}`);cursor.setAttribute('visibility','visible');
+  tip.innerHTML='<b>'+label(dates[pos])+'</b>'+lines.filter(v=>!v.noTip).map(l=>`<div><span style="color:${l.color}">●</span> ${esc(l.name)} &nbsp; ${tipformat(l.a[pos])}</div>`).join('');
+  tip.style.display='block';tip.style.top='12px';tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x>w*.54?x-tip.offsetWidth-12:x+10))+'px';
+ }
+ function hide(){tip.style.display='none';cursor.setAttribute('visibility','hidden')}
+ svg.onpointermove=e=>show(Math.round((e.clientX-svg.getBoundingClientRect().left-L)/(R-L)*(n-1)));svg.onpointerleave=hide;svg.onblur=hide;
+ svg.onfocus=()=>show(pos);svg.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}if(e.key==='Escape')hide();if(e.key==='Enter'&&dayclick)openDay(dates[pos])};
+ if(dayclick){svg.style.cursor='pointer';svg.onclick=e=>{if(e.detail>0)svg.onpointermove(e);openDay(dates[pos])}}
+ });return `<div class="plot" id="${id}"></div>`;
+}
+const draw=()=>plotters.forEach(f=>f());
+let sizeTimer;window.addEventListener('resize',()=>{clearTimeout(sizeTimer);sizeTimer=setTimeout(draw,120)});
+function bar(name,val,max=1,color=pal.main,f=pct){
+ return `<div class="brow"><span>${name}</span><div class="bar"><i style="background:${color};width:${Math.max(0,Math.min(100,val/max*100))}%"></i></div><div class="num">${f(val)}</div></div>`;
+}
+function rolling(id,n){
+ const s=series(id).filter(e=>e.eligible);let hit=0;
+ return s.map((t,i)=>{hit+=+t.correct;if(n&&i>=n)hit-=+s[i-n].correct;return n&&i<n-1?null:hit/(n?n:i+1)});
+}
+function rollingCard(id){
+ const n=state.roll;let dates=days.filter(e=>e.eligible).map(e=>e.date),a=rolling(id,n),b=rolling('UP',n);
+ return card(title('Trafność w czasie',n?'Ostatnie '+n+' ocenionych sesji w obrębie okresu':'Od początku wybranego okresu',tabs('roll',[[21,'21 dni'],[63,'63 dni'],[0,'Łącznie']],n,'slim'))+
+ legend([['Wybrany model',pal.main],['Zawsze wzrost',pal.ref],['Cel 75%',pal.target]])+
+ plot(dates,[{a,color:pal.main,name:'Model'},{a:b,color:pal.ref,width:1.75,name:'Wzrost'},{a:dates.map(()=>.75),color:pal.target,width:1.55,name:'Cel',dash:true}],{ymin:Math.min(.30,Math.floor(Math.min(...a.filter(valid),...b.filter(valid))*10)/10),ymax:Math.max(.80,Math.ceil(Math.max(...a.filter(valid),...b.filter(valid))*10)/10),dayclick:true})+note('Wybierz punkt na wykresie, aby sprawdzić konkretną sesję. Okna kroczące nakładają się.'),'c8');
+}
+function matrix(id){
+ let z=lookup[id];
+ return card(title('Które dni trafia?',`${fmt(z.n)} ocenionych sesji · ${pct(z.balanced)} po zrównaniu klas`)+
+ `<div class="counts"><div class="hit"><span>Trafione wzrosty</span><b class="good">${fmt(z.tp)}</b></div><div class="miss"><span>Przeoczone wzrosty</span><b class="bad">${fmt(z.fn)}</b></div><div class="miss"><span>Przeoczone spadki</span><b class="bad">${fmt(z.fp)}</b></div><div class="hit"><span>Trafione spadki</span><b class="good">${fmt(z.tn)}</b></div></div>`+bar('Wzrosty',z.recall_up)+bar('Spadki',z.recall_down,1,pal.ref)+note('Każdy pasek pokazuje odsetek poprawnych prognoz w danej klasie. Sesje bez zmiany dają zero trafień.'),'c4');
+}
+function currentBar(){
+ if(state.model===champion)return '';
+ return `<div class="activeModel">Analizujesz ${size(state.model)}<span>${esc(lookup[state.model].title)}</span>${btn('reset','Wróć do lidera','','btn small')}</div>`;
+}
+function hero(id){
+ const a=lookup[id],c=D.summary,hitTarget=Math.ceil(.75*a.n),shortBy=Math.max(0,hitTarget-a.hits),p=lookup.UP;
+ const ok=a.acc>=.75;
+ return card(`<div class="spread"><div class="kicker">${id===champion?'Wybrany model':'Wybrany wariant'}</div>${tag(ok?'PRÓG OSIĄGNIĘTY':'PONIŻEJ CELU',ok?'ok':'no')}</div>
+ <div class="model">${esc(id)}</div><div class="pair"><div class="big">${pct(a.acc)}</div><b class="thin">/ 75%</b></div>
+ <p>${fmt(a.hits)} trafień na ${fmt(a.n)} dni</p><div class="meter"><div class="fill" style="width:${a.acc*100}%"></div><i style="left:75%"></i></div>
+ <div class="meterLabel"><span>0%</span><span>Cel 75%</span><span>100%</span></div>
+ <div class="note">${shortBy?'Do celu zabrakło <b>'+fmt(shortBy)+'</b> trafień, czyli '+pp(75-a.acc*100)+'.':'Próg dzienny osiągnięty w tej próbie.'}</div>`,'hero c4')+
+ card(`<div class="kicker">Odniesienie · zawsze wzrost</div><div class="number">${pct(p.acc)}</div>${gap(a.delta_UP)} <span class="sub"> względem prostej reguły</span>${row('Różnica w trafieniach',(a.hits>p.hits?'+':'')+fmt(a.hits-p.hits))}${row('A5 · rozszerzenie zmienności',pct(lookup.A5.acc))}${row('Różnica względem A5',dpp(a.delta_A5),tone(a.delta_A5))}${row('Większość historyczna',pct(lookup.HIST.acc))}`,'c4')+
+ card(`<div class="kicker">Przedział ufności 95%</div><div class="number" style="font-size:clamp(23px,2.1vw,32px)">${pct(a.lo,1)} – ${pct(a.hi,1)}</div><div class="sub">Bootstrap w blokach po pięć sesji</div>${row('Pokrycie prognoz',pct(a.coverage,1))}${row('Dni z wyceną',fmt(a.n)+' / '+fmt(c.calendar))}${row('Wynik na całym kalendarzu¹',pct(a.hits/c.calendar))}${note('¹ W granicach historii źródła, z brakującymi końcami liczonymi jako chybienia.')}`,'c4');
+}
+
+
+function modelQuick(){
+ const opts=uniq([champion,'GPX_2_0001','MEM_01_3_2','N_first_0_3_top7','A5','UP','HIST','F502']);
+ return card(title('Modele i punkty odniesienia','Wspólne dni oceny',btn('go','Pełna tabela →',1,'btn small'))+
+ table(['Model','Trafienia','Trafność','Po zrównaniu klas','Względem wzrostu'],opts.map(id=>{const m=lookup[id];
+  let z=[queryId(id),fmt(m.hits),'<b>'+pct(m.acc)+'</b>',pct(m.balanced),gap(m.delta_UP)];z.cls=id===champion?'chosenrow':'';return z
+ }),'compact')+note('N_first_0_3_top7 co kwartał wybiera siedmiu kandydatów z pierwotnej puli, korzystając z dotychczas ocenionych prognoz.'),'c7')
+}
+function reasoning(){
+ const a=lookup[champion],v=D.ci.vs.UP;
+ const supported=isTest()?D.ci.supported:a.p_adjusted<.05;
+ const sensitive=data.maxTest.find(v=>v.control==='UP'&&v.block===5);
+ const ok=D.ci.observed,lb=D.ci.lower_bound;
+ return card(title('Ocena dowodów',size(champion))+
+ `<div class="cue ${!ok||!supported?'warn':''}"><b>${!ok?'Cel 75% nie został osiągnięty.':!lb?'Osiągnięty wynik wymaga potwierdzenia.':'Próg osiągnięty w tej próbie.'}</b> ${isTest()?'To odrębna ocena czasowa. Część dat występowała wcześniej w pracach nad innymi seriami.':'Te dni posłużyły do wyboru modelu. Wynik może zawyżać skuteczność poza badanym okresem.'}</div>`+
+ row('Trafność co najmniej 75%',tag(ok?'TAK':'NIE',ok?'ok':'no'))+
+ row('Przewaga nad trzema kontrolami',tag(supported?'POTWIERDZONA':'BRAK POTWIERDZENIA',supported?'ok':'warn'))+
+ row('Dolna granica 95% powyżej progu',tag(lb?'TAK':'NIE',lb?'ok':'no'))+
+ row('95% CI przewagi nad wzrostem',dpp(v.diffs['5'].lo,1)+' do '+dpp(v.diffs['5'].hi,1))+
+ note(isTest()?'Kontrole obejmują stały wzrost, historyczną większość i A5. Oceniana jest wyłącznie decyzja podjęta przed testem.':
+ 'Blokowy test maksimum dla całego zbioru dał p = '+fmt(sensitive.p_selected,3)+'. Nominalny przedział wybranego modelu pomija efekt szukania wśród wielu prób.')+
+ '<div class="strip" style="margin-top:14px">'+btn('go','Sprawdź audyt →',6,'link')+'</div>','c5')
+}
+function home(){
+ let id=state.model;
+ return currentBar()+grid(hero(id)+counterpart(id)+rollingCard(id)+matrix(id)+modelQuick()+reasoning()+
+ card(title('Jak często model miał rację?','Wynik wybranego modelu według roku i miesiąca')+heat(id)));
+}
+function heat(id){
+ const s=series(id).filter(e=>e.eligible),years=uniq(s.map(e=>e.date.slice(0,4)));
+ return years.map(yr=>{
+  const y=s.filter(v=>v.date.startsWith(yr));
+  return `<div class="strip"><b>${yr}</b> ${tag(pct(y.filter(v=>v.correct).length/y.length),'blue')} <span class="tiny">${fmt(y.length)} dni</span></div><div class="heat" style="margin-bottom:15px">${months.map((mo,j)=>{
+   const key=yr+'-'+String(j+1).padStart(2,'0');const q=y.filter(v=>v.date.startsWith(key));if(!q.length)return `<button disabled class="na">${mo}<b>—</b></button>`;
+   const h=q.filter(t=>t.correct).length,r=h/q.length,over=r>=.5;
+   return `<button data-a="month" data-v="${key}" aria-label="${key} · ${h} na ${q.length}" style="color:${over?'#09594e':'#923641'};background:rgba(${over?'21,164,132':'220,80,80'},${.075+Math.min(.29,abs(r-.5)*.81)})"><span>${mo}</span><b>${pct(r,0)}</b><span>${h}/${q.length}</span></button>`
+  }).join('')}</div>`;
+ }).join('')+note('Wybierz miesiąc, aby przejść do poszczególnych sesji. Kolor rozróżnia wyniki poniżej i od 50%. Cel badania wynosi 75%.');
+}
+const compHeaders=[['devorder','Poz.'],['id','Model'],['acc','Trafność'],['hits','Trafienia'],['balanced','Zrównoważona'],['recall_down','Spadki'],['delta_UP','Δ do UP'],['delta_A5','Δ do A5'],['brier','Brier'],['roc_auc','AUC'],['mcc','MCC'],['lo','95% CI'],['window','Okno']];
+const types=['all','original','higher','selected','top50'];
+function filtered(){
+ const q=state.q.toLowerCase().trim().split(/\s+/);
+ const rows=board.filter(z=>(state.fam==='all'||z.family===state.fam)&&(state.kind==='all'||(state.kind==='higher'&&z.acc>lookup.A5.acc)||(state.kind==='original'&&signalKeys.includes(z.id))||(state.kind==='selected'&&[...Object.values(data.choices),champion].includes(z.id))||(state.kind==='top50'&&z.devorder<=50))&&q.every(s=>[z.id,z.title,z.group,z.algo,z.family].join(' ').toLowerCase().includes(s)));
+ const k=state.sort;
+ return rows.sort((a,b)=>{if(a[k]===null)return 1;if(b[k]===null)return -1;let r=typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k];return (state.desc?-1:1)*r||a.devorder-b.devorder})
+}
+function pager(type,index,count,size){
+ return `<div class="pager"><span class="sub">${count?fmt(index*size+1)+'–'+fmt(Math.min((index+1)*size,count))+' z '+fmt(count):'Brak wyników'}</span><div class="row">${btn(type,'← Poprzednie',index-1,'btn small').replace('<button','<button '+(!index?'disabled':''))}${btn(type,'Następne →',index+1,'btn small').replace('<button','<button '+((index+1)*size>=count?'disabled':''))}</div></div>`
+}
+function modelTable(){
+ let all=filtered(),page=state.p,sz=15;
+ const heads=compHeaders.map(([k,t])=>btn('sort',t+(k===state.sort?(state.desc?' ↓':' ↑'):''),k,'sort'));
+ const rows=all.slice(page*sz,(page+1)*sz).map(z=>{
+  let r=[fmt(z.devorder),`<div class="left">${queryId(z.id)} ${z.id===champion?tag('WYBÓR','ok'):''}<div class="sublabel">${esc(z.title)} · ${esc(z.family)}</div></div>`,'<b>'+pct(z.acc)+'</b>',z.hits+'/'+z.n,pct(z.balanced),pct(z.recall_down),gap(z.delta_UP),gap(z.delta_A5),fmt(z.brier,4),fmt(z.roc_auc,3),fmt(z.mcc,3),pct(z.lo,1)+'–'+pct(z.hi,1),z.window?z.window+' mies.':'Pełne'];
+  r.cls=z.id===state.model?'chosenrow':'';return r;
+ });
+ return table(heads,rows,'compact')+pager('mp',page,all.length,sz);
+}
+function detailsModel(id){
+ let m=lookup[id];
+ return card(title('Profil modelu',size(id)+' · '+esc(m.title),btn('history','Zobacz sesje →',id,'btn primary'))+
+ `<div class="riskstats"><div>${row('Trafność',pct(m.acc))}${row('Trafienia i liczba prób',scoreText(m))}${row('Precyzja wzrost / spadek',pct(m.precision_up)+' / '+pct(m.precision_down))}${row('Czułość wzrost / spadek',pct(m.recall_up)+' / '+pct(m.recall_down))}${row('F1 wzrost / spadek',fmt(m.f1_up,3)+' / '+fmt(m.f1_down,3))}${row('Strata logarytmiczna',fmt(m.log_loss,4))}${row('Błąd kalibracji ECE',fmt(m.ece,4))}</div>
+ <div>${row('Rodzina',esc(m.family))}${row('Okno uczenia',m.window?m.window+' mies.':'Rosnące lub pełne')}${row('Odnowienie',m.step===3?'Kwartalne':'Miesięczne')}${row('Najgorszy rok rozwoju',pct(m.worst))}${row('p po korekcie prób',fmt(m.p_adjusted,4))}${row('Ziarno',m.plan)}${row('Czas przebiegu rozwojowego',valid(m.seconds)?fmt(m.seconds,3)+' s':'—')}</div></div>
+ <div class="box break"><div class="kicker">Skład i parametry</div><div class="model" style="margin-top:7px">${esc(m.group)} · ${esc(m.algo)} · ${esc(m.params)}</div></div>`+
+ note('Kliknij dowolny identyfikator w tabeli, żeby zmienić model w profilu, historii i na ekranie wyniku. Ranking i werdykt pozostają zamrożone.'));
+}
+function modelsView(){
+ return currentBar()+grid(card(title('Ranking z okresu rozwoju',`${fmt(board.length)} wariantów · ${fmt(D.summary.distinct_directions)} odrębnych sekwencji prognoz`,btn('exportModels','Pobierz tabelę CSV'))+
+ `<div class="filters" style="margin-bottom:16px"><input type="search" id="search" placeholder="Wyszukaj model lub cechę, np. A5, D22, Markow" value="${esc(state.q)}" aria-label="Szukaj modelu">
+ ${options('kind',state.kind,[['all','Wszystkie modele'],['original','Modele wcześniejsze'],['higher','Powyżej A5'],['selected','Wybrane według kryterium'],['top50','Pierwsze 50 w rozwoju']],'Filtr modeli')}
+ ${options('fam',state.fam,[['all','Wszystkie rodziny'],...uniq(board.map(t=>t.family)).sort()],'Rodzina modeli')}
+ ${btn('clear','Wyczyść','','btn small')}</div>`+
+ `<div id="mt">${modelTable()}</div>`+note('Pozycja pochodzi z rankingu 2023–2025. Wybierz nagłówek, aby posortować kolumnę. Porównanie pozostałych modeli na 2026 ma znaczenie opisowe. Zmiana sortowania nie wybiera nowego zwycięzcy.'))+detailsModel(state.model)+
+ card(title('Osobne kryteria wyboru','Zawsze wybrane w rozwoju')+
+ table(['Cel','Model','Trafność','Brier','Spadki'],Object.entries({primary:'Model główny',best_acc:'Trafność',balanced:'Równowaga klas',brier:'Brier',ece:'Kalibracja ECE',robustness:'Najsłabszy rok',economic:'Wynik netto w puli ekonomicznej',fast:'Szybkie dopasowanie'}).filter(([k])=>data.choices[k]).map(([k,v])=>{let m=lookup[data.choices[k]];return [v,queryId(m.id),pct(m.acc),fmt(m.brier,4),pct(m.recall_down)]}))+note('Wynik ekonomiczny liczono w ograniczonej puli z co najmniej 100 symulowanymi pozycjami i bez zatrzymania po obsunięciu. Czas przebiegu zależy od komputera.')));
+}
+
+
+let dayLimit=16;state.environment='all';state.from='';state.to='';
+function selectedDays(){
+ const subset=series(state.model).filter(e=>state.environment==='all'||e.regime===state.environment)
+ .filter(e=>(!state.from||e.date>=state.from)&&(!state.to||e.date<=state.to))
+ .filter(e=>({all:true,month:e.date.startsWith(state.month),miss:e.correct===false,hit:e.correct===true,high:e.correct===false&&e.confidence>=.6,na:!e.eligible,down:e.y<0,up:e.y>0})[state.dayFilter]);
+ return state.daySort==='desc'?subset.reverse():state.daySort==='confidence'?subset.sort((a,b)=>b.confidence-a.confidence):subset;
+}
+const arrow=x=>x>0?'↑ Wzrost':x<0?'↓ Spadek':x===0?'Bez zmiany':'—';
+const badge=v=>v===true?tag('TRAFIENIE','ok'):v===false?tag('BŁĄD','no'):tag('BRAK OCENY','warn');
+function diary(){
+ const p=selectedDays();
+ const subset=p.slice(state.dayPage*dayLimit,(state.dayPage+1)*dayLimit);
+ return table(['Data','Prognoza','P(wzrost)','US500 otw.','US500 zam.','Ruch','Ocena','Reżim'],subset.map(z=>{
+ let r=[btn('day',label(z.date),z.date,'link'),arrow(z.side),pct(z.p),fmt(z.o,2),fmt(z.c,2),`<span class="${tone(z.bps)}">${valid(z.bps)?plus(Math.expm1(z.bps/10000)):'—'}</span>`,badge(z.correct),esc(z.regime)];r.cls=z.date===state.date?'chosenrow':'';return r
+ })) + pager('dp',state.dayPage,p.length,dayLimit);
+}
+function dailyView(){
+ const id=state.model,current=series(id),e=current.find(v=>v.date===state.date),recent=current.filter(v=>v.date.startsWith(state.month));
+ const offset=(new Date(recent[0].date+'T12:00:00Z').getUTCDay()+6)%7;
+ let prev=0,daysMap=new Map(recent.map(q=>[q.date,q]));
+ const optionsMonth=uniq(days.map(v=>v.date.slice(0,7))).map(m=>[m,months[+m.slice(5,7)-1]+' '+m.slice(0,4)]);
+ let items='';
+ let [year,mo]=state.month.split('-').map(Number);
+ for(let i=1;i<=new Date(Date.UTC(year,mo,0)).getUTCDate();i++){
+    const date=new Date(Date.UTC(year,mo-1,i)),weekday=date.getUTCDay();
+    if(weekday===0||weekday===6)continue;
+    if(!prev){for(let j=1;j<weekday;j++)items+='<span></span>';prev=1}
+    const k=date.toISOString().slice(0,10),r=daysMap.get(k);
+    if(!r){items+=`<span class="cell na"><b>${i}</b>—</span>`;continue}
+    items+=`<button class="cell ${r.correct===null?'na':r.correct?'hit':'miss'} ${k===e.date?'active':''}" data-a="day" data-v="${k}" title="${label(k)} · ${arrow(r.side)}" aria-label="${label(k)} · ${arrow(r.side)}"><b>${i} ${r.correct===null?'':r.correct?'✓':'×'}</b><span>${r.side===1?'↑':'↓'} ${pct(r.confidence,0)}</span></button>`;
+ }
+ const act=recent.filter(q=>q.eligible);
+ const modelMain=id===champion;
+ const ledger=D.trades.find(t=>t.date===e.date);
+ let price=title('Prognoza szczegółowa',label(e.date)+' · '+size(id),badge(e.correct))+
+ `<div class="dayhero"><div><div class="kicker">Prognoza</div><b class="${tone(e.side)}">${arrow(e.side)}</b></div><div><div class="kicker">Wynik sesji</div><b>${arrow(e.y)}</b></div></div>`+
+ `<div class="meter" style="height:11px;background:#d8e1f4"><div class="fill" style="width:${e.p*100}%"></div></div><div class="meterLabel"><span>Wzrost ${pct(e.p)}</span><span>Spadek ${pct(1-e.p)}</span></div>`+
+ row('Moment decyzji','09:29:59,999 ET')+row('Koniec ostatniej świecy',e.cut+' UTC')+row('Sesja UTC',e.first+' – '+e.last)+row('Otwarcie → zamknięcie',fmt(e.o,2)+' → '+fmt(e.c,2))+
+ row('Zmiana US500',valid(e.bps)?plus(Math.expm1(e.bps/1e4)):'—',tone(e.bps))+row('Warunki przed startem',esc(e.regime))+row('Rozbieżność 14 głosów',pct(e.disagreement,1));
+ if(modelMain)price+=row('Prognoza zamknięcia',fmt(e.predicted,2))+row('Przedział 90% w punktach',fmt(e.q05,1)+' – '+fmt(e.q95,1))+row('Oczekiwany ruch / zakres',fmt(e.expected_bps,1)+' / '+fmt(e.range_mean,1)+' pb')+row('Informacje w modelu',e.missing_block)+row('Symulowane P&L w PLN',ledger?pln(ledger.net,2):'—');
+ else price+=note('Dla modeli bez kalibracji wartość P(wzrost) jest wynikiem liczbowym klasyfikatora. Reguły deterministyczne mogą zwracać 0 lub 1.');
+ return currentBar()+grid(card(title('Kalendarz sesji',scoreText({n:act.length,hits:act.filter(v=>v.correct).length}),options('monthPick',state.month,optionsMonth,'Miesiąc'))+
+ `<div class="labels">${['Pon','Wt','Śr','Czw','Pt'].map(t=>'<span class="tiny">'+t+'</span>').join('')}${items}</div>`+
+ legend([['Trafienie','#5ba98c'],['Błąd','#dd7378'],['Brak oceny','#b8c5d2']])+
+ note('Strzałka oznacza przewidywany kierunek. Liczba obok niej to ocena pewności modelu. Kolor pokazuje wynik po sesji.')+'<div class="line"></div>'+btn('filterMonth','Wyświetl ten miesiąc w tabeli','','btn small'),'c6')+card(price,'c6')+
+ card(title('Historia wszystkich dni',size(id),btn('exportDays','Pobierz wybrane dni CSV'))+
+ `<div class="filters" id="dayControls">
+ ${options('dayFilter',state.dayFilter,[['all','Każdy wynik'],['month','Wybrany miesiąc'],['miss','Błędy'],['hit','Trafienia'],['high','Błędy z pewnością ≥ 60%'],['down','Spadki'],['up','Wzrosty'],['na','Bez oceny']],'Filtr wyników')}
+ ${options('environment',state.environment,[['all','Wszystkie reżimy'],...uniq(days.map(d=>d.regime))],'Reżim')}
+ ${options('daySort',state.daySort,[['desc','Najnowsze'],['asc','Najstarsze'],['confidence','Według pewności']],'Kolejność dni')}
+ <label>Od<input type="date" id="from" value="${state.from}"></label><label>Do<input type="date" id="to" value="${state.to}"></label>${btn('clearDays','Wyczyść','','btn small')}</div>
+ <div id="dt" style="margin-top:15px">${diary()}</div>`)+
+ card(title('Wyniki miesięczne')+heat(id)));
+}
+const gateNames={strength:'Siła prognozy',agreement:'Zgodność zespołu',S10_S17:'S10 i S17',joint:'Siła i zgodność',past:'Wcześniejsza trafność',environment:'Warunki rynku'};
+function selectionView(){
+ const frozen=data.choices.selective;
+ const selected=sc.find(t=>t.sid===state.sid)||sc.find(t=>t.sid===frozen.A);
+ const ranks=uniq(sc.map(t=>t.id));
+ const gate=selected.gate;
+ const subset=sc.filter(t=>t.id===selected.id&&(t.gate===gate&&t.nominal!==100||t.nominal===100)).sort((a,b)=>b.nominal-a.nominal);
+ let target=Object.entries(frozen).map(([label,sid])=>{
+  let t=sc.find(z=>z.sid===sid),[a,m]=data.goals[label];
+  let met=t.selective>=a&&t.coverage>=m;
+  return [label+' · '+pct(a,0)+' / ≥ '+pct(m,0),btn('sid',size(t.id),sid,'link')+`<div class="sublabel">${gateNames[t.gate]} · cel ${t.nominal}%</div>`,fmt(t.hits)+' / '+fmt(t.emitted),pct(t.coverage),pct(t.selective),pct(t.up_cond),pct(t.acc),tag(met?'TAK':'NIE',met?'ok':'no')]
+ });
+ return grid(card(title('Sześć założeń sprawdzonych osobno','Pierwsza wartość to wymagana trafność, druga to minimalne pokrycie. Filtry wybrano wyłącznie w rozwoju.',btn('exportSelect','Pobierz filtry CSV'))+
+ table(['Cel','Model i filtr','Trafienia / prognozy','Pokrycie','Trafność wybranych','Wzrost w te dni','Trafienia / dni','Spełniony'],target)+
+ note('Każdy wariant wybrano na podstawie dolnej granicy przedziału w rozwoju, przy minimum 60 prognozach. Wiersze mogą wskazywać ten sam filtr. Rzeczywiste pokrycie zmienia się z miesiąca na miesiąc. Wstrzymanie prognozy daje zero trafień w wyniku dziennym.'))+
+ card(title('Trafność a liczba decyzji',fmt(sc.length)+' konfiguracji selektywnych')+
+ `<div class="filters">${options('gateModel',selected.id,ranks,'Model selektywny')}${options('gateType',gate,Object.entries(gateNames),'Sposób filtrowania')}</div>`+
+ legend([['Wybrane dni',pal.main],['Wszystkie dni',pal.ref],['Zawsze wzrost w wybrane dni',pal.gold||pal.target]])+
+ subset.map(t=>`<div class="brow" style="grid-template-columns:58px 1fr 54px;margin:12px 0"><div>${pct(t.coverage,0)}</div><div style="background:#edf1f6;border-radius:4px;position:relative;height:12px"><div style="height:12px;border-radius:4px;background:#73bbab;width:${(t.selective??0)*100}%"></div><div style="height:4px;position:absolute;bottom:0;background:${pal.ref};width:${(t.acc??0)*100}%"></div>${valid(t.up_cond)?`<div style="position:absolute;background:${pal.target};width:2px;height:18px;top:-3px;left:${t.up_cond*100}%"></div>`:''}</div><b class="right">${pct(t.selective,1)}</b></div>`).join('')+note('Po lewej rzeczywiste pokrycie. Po prawej trafność na wybranych dniach.'),'c5')+
+ card(title('Pełna ścieżka filtra',size(selected.id)+' · '+esc(gateNames[gate]))+
+ table(['Plan','Prognozy','Trafienia','Wybór','95% CI','Wszystkie','Δ do UP'],subset.map(t=>[t.nominal+'%',fmt(t.emitted),fmt(t.hits),'<b>'+pct(t.selective,1)+'</b>',pct(t.cond_lo,1)+'–'+pct(t.cond_hi,1),pct(t.acc,1),gap(t.delta_up)]),'compact')+
+ note('Próg pochodzi z ostatnich maksymalnie 252 znanych wcześniejszych prognoz. Wiersz 100% jest wspólny dla wszystkich filtrów danego modelu. Δ do UP mierzy różnicę w tych samych dniach.'),'c7'));
+}
+
+
+function horizonView(){
+ const ds=days.filter(z=>valid(z.predicted)&&z.eligible);
+ let curves=ds.map(z=>z.date),scores=D.prices,interval=D.interval;
+ const vars={actual_move:'Wielkość ruchu w pb',actual_range:'Zakres wahań w pb',actual_close:'Zamknięcie w pkt'};
+ const labels={mag_med:'Mediana modelu',mag_mean:'Średnia modelu',range_med:'Mediana modelu',range_mean:'Średnia modelu',mag_control:'Mediana 63 sesji',range_control:'Mediana 63 sesji',predicted:'Ważone scenariusze',directional:'Kierunek × mediana',level_control:'Ostatnia cena'};
+ const seriesH=unpack(D.horizons).filter(t=>t.horizon===state.horizon);
+ return grid(card(title('Punkt startu ma znaczenie','Modele wybrane w rozwoju spośród mniejszej, osobnej puli dla każdego horyzontu.',btn('exportHorizon','Pobierz CSV'))+
+ table(['Horyzont','Wybrany wariant','Trafienia','Trafność','Zawsze wzrost','Δ do UP','N bez nakładania','Trafność bez nakładania'],D.targets.map(t=>{
+  let r=[btn('hz',esc(t.label),t.horizon,'link'),size(t.id),scoreText(t),'<b>'+pct(t.acc)+'</b>',pct(t.up_rate),gap(t.delta_up),fmt(t.nonoverlap),pct(t.acc_nonoverlap)];
+  r.cls=t.horizon===state.horizon?'chosenrow':'';return r;
+ }))+
+ note('Kliknij horyzont, żeby porównać modele. Ostatnie kolumny biorą pierwszą możliwą prognozę po zakończeniu poprzedniej. Dla 24 h wymagany jest dokładny czas UTC. Przedział po pierwszych minutach sesji zaczyna się po zamknięciu wskazanej świecy. Dla zadań od wczorajszego zamknięcia dane nocne są wyłączone.'))+
+ card(title('Modele dla wybranego horyzontu',esc(seriesH[0].label))+
+ `<div style="max-height:335px;overflow:auto">${table(['Model','Trafność','Zrównoważona','Brier','95% CI','Liczba dni'],seriesH.map(t=>[size(t.id),pct(t.acc),pct(t.balanced),fmt(t.brier,4),pct(t.lo,1)+'–'+pct(t.hi,1),t.n]),'compact')}</div>`+
+ note('Modele są tu uczone na celu wskazanym w nagłówku. Wiersz otwarcie → zamknięcie również dotyczy tej ograniczonej puli.'),'c6')+
+ card(title('Błąd prognozy wielkości i poziomu','Od otwarcia do zamknięcia. Niższy błąd oznacza lepszą prognozę.')+
+ table(['Wielkość','Prognoza','MAE','RMSE'],scores.map(t=>[esc(vars[t.target]),esc(labels[t.key]),fmt(t.mae,2),fmt(t.rmse,2)]),'compact')+
+ note('MAE to średni błąd bezwzględny, RMSE to pierwiastek średniego błędu kwadratowego. Poziom zamknięcia pochodzi z ostatniej ceny znanej przed sesją i prognozy zmiany. Jeden punkt bazowy to 0,01%.'),'c6')+
+ card(title('Zamknięcia US500 i prognozy','Prognoza poziomu wykorzystuje obie strony rozkładu.',tag('PRZEDZIAŁ 90% · POKRYCIE '+pct(interval.rate,1),'blue'))+
+ legend([['Cena zamknięcia',pal.line],['Poziom prognozowany',pal.main]])+
+ plot(curves,[{name:'US500',color:pal.line,a:ds.map(t=>t.c),width:1.55},{name:'Prognoza',color:pal.main,a:ds.map(t=>t.predicted),width:1.9}],{shade:false,format:v=>fmt(v),tipformat:v=>fmt(v,2),dayclick:true})+
+ note('Przedział obejmował '+fmt(interval.contained)+' z '+fmt(interval.n)+' zamknięć. Średnia szerokość wyniosła '+fmt(interval.mean_width,2)+' pkt. Wynik jest empiryczny. Zależności czasowe wykluczają gwarancję przyszłego pokrycia.')));
+}
+function capital(){
+ const rows=D.performance, perf=rows.filter(t=>t.case==='base'||t.case==='passive'),z=perf.find(t=>t.id===champion),bench=perf.find(t=>t.id==='SPY_NAV_TR');
+ const scenarios=rows.filter(t=>t.id===champion),book=unpack(D.equity),dates=book.map(t=>t.date);
+ const names={base:'Scenariusz podstawowy',quotes:'Bez poślizgu i prowizji',stress:'Podwójny spread i poślizg',late:'Wejście po 5 min',instant:'Wejście na otwarciu'};
+ const tot=D.weeks.filter(t=>t.status!=='UNAVAILABLE'),target=tot.filter(t=>t.status==='TARGET_MET'),loss=tot.filter(t=>t.portfolio<0);
+ const exact=D.rolling7?.at(-1);
+ function weeks(n){
+  if(D.weeks.length<n)return '—';
+  const recent=D.weeks.slice(-n);if(recent.some(x=>x.status==='UNAVAILABLE'))return '—';
+  return dpp(recent.reduce((s,t)=>s*(1+t.portfolio),1)-recent.reduce((s,t)=>s*(1+t.reference),1));
+ }
+ const map=(k,tint)=>{
+    let peak=50000;
+    return {name:k===champion?'Model':shorten(k),a:book.map(r=>{let v=r[k];if(!valid(v))return null;peak=Math.max(v,peak);return state.risk==='dd'?v/peak-1:v}),color:tint}
+ };
+ const fmtPlot=state.risk==='dd'?v=>pct(v,1):v=>pln(v);
+ const tr=[map(champion,pal.main),map('SPY_NAV_TR',pal.ref),map('UP',pal.target)];
+ const dt=D.weeks.slice().reverse().slice(state.weekPage*10,(state.weekPage+1)*10);
+ return grid(card(`<div class="cue warn" style="margin:0">Symulacja pomocnicza dla ${size(champion)}. Start od 50 000 PLN na zamknięciu poprzedzającym okres. Kwotowania są historyczne. Przyjęte prowizje, poślizg, model kontraktu i możliwość wykonania pozostają założeniami.</div>`,'pad0')+
+ stat('Portfel symulowany',pln(z.balance),plus(z.ret)+' po założonych kosztach',tone(z.ret))+
+ stat('SPY z wypłatami',pln(bench.balance),plus(bench.ret)+' w PLN · przybliżenie S&P 500')+
+ stat('Różnica stóp zwrotu',valid(z.ret)?dpp(z.ret-bench.ret):'—','Ten sam okres i kapitał początkowy',valid(z.ret)?tone(z.ret-bench.ret):'')+
+ stat('Maks. obsunięcie',pct(z.maxdd),'Po dziennym rozliczeniu')+
+ card(title('Wartość portfela',label(dates[0])+' – '+label(dates.at(-1)),tabs('risk',[['ret','Kapitał'],['dd','Obsunięcie']],state.risk,'slim'))+
+ legend(tr.map(t=>[t.name,t.color]))+
+ plot(dates,tr,{format:fmtPlot,tipformat:fmtPlot,shade:false,height:297,zero:state.risk==='dd'})+
+ note('SPY NAV z reinwestycją na dzień bez prawa do wypłaty jest przybliżeniem S&P 500 Total Return. W SPY uwzględniono koszty funduszu. Brak danych o kosztach wykonania zakupu ETF i indywidualnych podatkach.'),'c8')+
+ card(title('Ryzyko i wykonanie','Księga zamrożonego modelu')+
+ row('Zamknięte pozycje',fmt(z.trades))+row('Średnia ekspozycja w sesji',pct(z.exposure))+
+ row('Maks. ryzyko planowane',pct(z.max_plan,3))+row('Oczekiwana wartość na pozycję',pln(z.expectancy,2))+
+ row('Profit factor',fmt(z.pf,2))+row('ES 5% · wynik dnia',pct(z.es05,2))+row('Najdłuższa seria strat',fmt(z.max_losses))+
+ row('Awaryjne wyjścia po luce',fmt(z.quote_breaks))+row('Przekroczenia planowanej straty',fmt(z.excess))+
+ row('Blokada po obsunięciu',z.status==='UNAVAILABLE'?'—':z.halted?'Tak':'Nie')+
+ note('Straty mogą przekroczyć plan. Średnia ekspozycja waży nominał czasem w pozycji w ramach sesji.'),'c4')+
+ card(title('Wrażliwość na koszty i opóźnienie','Te same znaki prognoz. Pozycja każdorazowo przechodzi kontrolę ryzyka.')+
+ table(['Założenie','Pozycje','Stopa netto','Koszty','Obsunięcie','PF'],scenarios.map(t=>[names[t.case],fmt(t.trades),plus(t.ret),pln(t.costs),pct(t.maxdd),fmt(t.pf,2)]),'compact')+note('Wariant „bez poślizgu i prowizji” obejmuje spread i konwersję wyniku. W stresie oba koszty rynkowe są podwojone. Wejście i wyjście są wyłącznie symulowane.'),'c7')+
+ card(title('Rachunek kosztów','Założenie bazowe')+row('Przed kosztami',pln(z.gross,2))+row('Spread',pln(z.spread,2))+row('Poślizg',pln(z.slippage,2))+row('Prowizje',pln(z.commission,2))+row('Konwersja FX',pln(z.fx_cost,2))+row('Wynik netto',pln(z.pnl,2),tone(z.pnl))+note('Wycena w PLN stosuje średnie kursy NBP z tabeli A. Firma brokerska nie potwierdziła stawek. Finansowania nocnego nie naliczano przy zamknięciu w dniu otwarcia.'),'c5')+
+ card(title('Porównanie portfeli','Roczna stopa składana i wskaźniki przy zerowej stopie wolnej od ryzyka')+
+ `<div style="max-height:420px;overflow:auto">${table(['Portfel','Stopa','CAGR','Obsunięcie','Sharpe','Sortino','Calmar','Zmienność','Ekspozycja','Zablokowano'],perf.map(t=>{
+ let r=[t.id===champion?'<b>'+esc(champion)+'</b>':esc(shorten(t.id)),plus(t.ret),plus(t.cagr),pct(t.maxdd),fmt(t.sharpe,2),fmt(t.sortino,2),fmt(t.calmar,2),pct(t.vol),t.id==='SPY_NAV_TR'?'100%':pct(t.exposure),fmt(t.days_blocked)];r.cls=t.id===champion?'chosenrow':'';return r
+ }),'compact')}</div>`+note('Dla 100 losowych strategii z identycznym harmonogramem i limitami mediana wyniosła '+plus(D.random[1]?.r)+'. Kwantyle 5% i 95% wyniosły '+plus(D.random[0]?.r)+' oraz '+plus(D.random[2]?.r)+'. Brak kompletnej wyceny daje kreskę. Stopa portfela z mniejszą ekspozycją nie jest miarą alfy.'))+
+ card(title('Tygodnie względem S&P 500','Zamknięcie ostatniej sesji tygodnia, odniesienie SPY NAV TR',btn('exportWeeks','Pobierz tygodnie CSV'))+
+ table(['Do dnia','Portfel','SPY w PLN','Nadwyżka','Do +5 pp','Cel'],dt.map(r=>[label(r.end),plus(r.portfolio),plus(r.reference),pp(r.edge_pp),pp(r.gap_pp),r.status==='TARGET_MET'?tag('TAK','ok'):r.status==='TARGET_MISSED'?tag('NIE','no'):tag('BRAK')]),'compact')+
+ pager('wp',state.weekPage,D.weeks.length,10),'c8')+
+ card(title('Cel badawczy +5 pp')+
+ row('Pełne tygodnie z wyceną',fmt(tot.length))+row('Zrealizowany cel',fmt(target.length)+' / '+fmt(tot.length))+
+ row('Udział sukcesów',pct(rate(target.length,tot.length)))+row('Tygodnie stratne',fmt(loss.length))+
+ (exact?row('Ostatnie 168 h',exact.status==='OK'?pp(exact.edge_pp):'N/D')+btn('exportRolling','Ruchome 7 dni · CSV','','link'):'')+
+ [4,13,52].map(n=>row('Przewaga za '+n+' tyg.',weeks(n))).join('')+
+ note('Miara 168 h wymaga dokładnego zamknięcia sprzed siedmiu dób UTC. Tygodnie korzystają z zamknięć według kalendarza USA. Cel jest wysoki względem dziennego budżetu ryzyka i krótkiej ekspozycji. Nie zmienia limitów pozycji.'),'c4'));
+}
+
+
+function auditView(){
+ const q=qinfo,parts=q.split,a=q.qa;
+ const f=parts[isTest()?'sealed':'development'];
+ const t=data.maxTest.find(v=>v.control==='UP'&&v.block===5),e=data.prefix;
+ const last=D.drift;
+ const cal=D.calibration.filter(t=>t.measure==='p_up');
+ const longest=D.streak[0];
+ const recent=series(champion).filter(t=>t.eligible).slice(-60);
+ const bs=recent.filter(v=>v.y!==0).map(v=>(v.p- +(v.y>0))**2);
+ const prev=D.serial[0];
+ return grid(stat('Sparowane M1',fmt(a.valid),'Po kontroli strukturalnej całego źródła')+
+ stat('Odrzucone M1',fmt(a.rejected),fmt(a.crossed_minutes)+' minut z odwróconymi stronami')+
+ stat('Luki w sesji',fmt(f.missing_rth),pct(f.missing_rth/f.scheduled_m1,3)+' oczekiwanych minut w tej części historii')+
+ stat('Brak końca lub początku',fmt(f.sessions_in_range-f.eligible),'Dni bez możliwości oceny kierunku')+
+ card(title('Zakres pozyskanej historii',esc(q.source),tag('UŻYTECZNE Z OGRANICZENIAMI','warn'))+
+ table(['Część','Od','Do','M1','Dni w źródle','Pełne końce','Oczekiwane dni','Krótsze sesje'],Object.entries(parts).map(([k,v])=>[k==='sealed'?'Test':'Historia z treningiem',label(v.first),label(v.last),fmt(v.n),v.sessions_in_range,v.eligible,v.sessions_full,v.early_closes]))+
+ note(q.alt?'Dane pomocnicze z Tickstory zebrane przez CarlosSilva1. Użyto '+fmt(q.tick_n)+' rekordów. Wyliczono osobno otwarcie, maksimum, minimum i zamknięcie BID oraz ASK. Brakująca historia poza zakresem pozostaje niedostępna.':'Historia z dostarczonych plików BID i ASK. Daty plików są weryfikowane według rzeczywistej zawartości. Notowania poza przedziałem badania nie są wykorzystywane.')+
+ note('Minuty w weekendy czasu Nowego Jorku oraz poza sesją USA są raportowane osobno. CFD może być kwotowany w innych godzinach niż akcje. Obserwacje w nocy służą wyłącznie cechom dostępnym przed prognozą. Nie potwierdzono indywidualnych czasów publikacji ani aktualizacji wstecznych.'))+
+ card(title('Świece w sesji',isTest()?'Test czasowy':'Historia do końca 2025 r. z treningiem')+
+ table(['Interwał','Możliwe','Pełne','Z brakami'],Object.entries(f.rth).map(([k,v])=>[k,fmt(v.grid),fmt(v.complete),fmt(v.rejected)]),'compact')+
+ note('Niepełna świeca nie otrzymuje sztucznej ceny. H4 jest dostępne tylko tam, gdzie w całości mieści się w sesji.'),'c5')+
+ card(title('Rejestr jakości')+
+ row('Dni bez ostatniej minuty przed prognozą',fmt(f.missing_pre))+
+ row('Poza sesją XNYS',fmt(f.off_session))+row('Weekend w Nowym Jorku',fmt(f.weekend_ny))+
+ row('Ciągi powtórzeń co najmniej 10 min',fmt(f.repeated10))+row('Skoki otwarcia M1 ponad 1%',fmt(f.jump1))+
+ row('Rozstęp M1 ponad 2%',fmt(f.range2))+
+ (f.gaps.length?table(['Dzień','Otwarcie','Zamknięcie','Minuty'],f.gaps.map(g=>[label(g.date),g.has_open?'OK':'Brak',g.has_close?'OK':'Brak',fmt(g.observed)+' / '+fmt(g.expected)]),'compact'):'<div class="cue">Wszystkie sesje w zakresie mają oba końce.</div>')+
+ note('Sygnalizowane skoki i powtórzenia pozostają w szeregu, o ile kwotowanie jest poprawne. Na podstawie świecy nie da się ustalić faktycznej kolejności ekstremów. Rozstęp oparty o średnie stron jest przybliżony.'),'c7')+
+ card(title('Czy wybór spośród wielu prób ma znaczenie?','Kontrole dotyczą okresu rozwoju.')+
+ `<div class="cue warn" style="margin-bottom:13px">W ${pct(t.p_selected,1)} prób testu blokowego maksimum wynik co najmniej jednego modelu dorównał zaobserwowanej przewadze lidera lub ją przekroczył. To ostrożna diagnoza ryzyka selekcji.</div>`+
+ table(['Kontrola','Powtórzenia','Średnia','Najwyższa'],data.tests.filter(t=>t.name!=='fixed').map(t=>[({older_inputs:'Starsze cechy',permute_1:'Losowe etykiety',permute_5:'Bloki po 5 sesji',permute_20:'Bloki po 20 sesji',random_features:'Losowe cechy',synthetic_null:'Dane bez sygnału'})[t.name],t.n,pct(t.mean),pct(t.highest)]),'compact')+
+ note('Losowane znaki przewag w pięciosesyjnych blokach dotyczą gotowej macierzy prognoz. Test nie odtwarza całej adaptacyjnej historii poszukiwań. Próby na losowych danych sprawdzają pojedynczą regułę, po jej wcześniejszym wybraniu.'),'c6')+
+ card(title('Odtwarzalność i kolejność czasu')+
+ row('Komplet przeliczonych ocen',fmt(D.proof.observations))+
+ row('Rekonstrukcja prognoz na 2025 r.',fmt(data.replay.observations))+
+ row('Inny kierunek po odtworzeniu',fmt(data.replay.directions_changed))+
+ row('Sesje w teście odcięcia przyszłości',fmt(e.n))+
+ row('Cechy sprawdzone po odcięciu',fmt(e.columns))+row('Rozbieżności brakujących wartości',fmt(e.missing_disagreements))+
+ row('Osobna rekonstrukcja M1',fmt(e.replay.columns)+' cech')+
+ row('Najdłuższa seria błędów',longest?fmt(longest.n)+' sesji':'—')+
+ note('Moment odcięcia dla próby technicznej to '+esc(e.cut)+'. Ocenę kierunku sprawdzono niezależnym przelicznikiem, a dane technicznego testu wybrano z rozwoju.')+
+ note('Wynik klasyfikatora może być dobry mimo zbyt wysokiej pewności. Kalibracja i odsetek trafień mierzą różne cechy modelu.'),'c6')+
+ card(title('Kalibracja prawdopodobieństwa',size(champion))+
+ table(['P(wzrost)','Dni','Średnia prognoza','Wzrosty faktyczne'],cal.map(t=>[t.bin*10+'–'+(t.bin+1)*10+'%',t.n,pct(t.predicted),pct(t.observed)]),'compact')+
+ row('Trafność ostatnich '+fmt(recent.length)+' dni',pct(recent.filter(t=>t.correct).length/recent.length))+
+ row('Brier ostatnich sesji',fmt(bs.reduce((a,b)=>a+b,0)/bs.length,4))+
+ row('Wzrost po wzroście',pct(prev.p_up_after_up))+
+ row('Wzrost po spadku',pct(prev.p_up_after_down))+
+ row('Autokorelacja znaków, 1 dzień',fmt(prev.direction_ac,3))+
+ row('Autokorelacja wielkości ruchu',fmt(prev.abs_ac,3)),'c6')+
+ card(title('Zmiany rozkładu cech','Ostatni miesiąc względem do 252 wcześniejszych dni')+
+ table(['Cecha','PSI','Braki wcześniej','Braki teraz'],last.slice(0,8).map(t=>[size(t.field),fmt(t.psi,3),pct(t.missing_before,1),pct(t.missing_now,1)]),'compact')+
+ note('PSI porównuje udziały w przedziałach ustalonych na wcześniejszych dniach. Krótki miesiąc może powodować duże wahania. To sygnał do przeglądu danych, bez automatycznego zwiększania ryzyka.'),'c6')+
+ card(title('Wpływ cech na trafność','Zmiana po zastąpieniu grupy odczytem wylosowanym wyłącznie z przeszłości')+
+ table(['Grupa lub cecha','Utrata trafności','Odchylenie w próbach','Przyrost Brier'],D.importance.map(t=>[size(t.feature),gap(t.loss_accuracy),pp(100*t.sd_accuracy),fmt(t.increase_brier,5)]),'compact')+
+ note('Dodatnia utrata trafności oznacza pogorszenie po zastąpieniu cechy. Korelacje między cechami nie pozwalają utożsamić tego eksperymentu z dowodem przyczynowości.')));
+}
+function method(){
+ const z=lookup[champion],pr=data.profile;
+ const a=D.ci.vs.UP;
+ return grid(card(title('Co dokładnie przewidujemy?')+`<p>Jedna prognoza na sesję dla kwotowania USA500.IDX/USD, kontraktu CFD na S&P 500. Oceniamy znak różnicy między średnią cen BID i ASK na zamknięciu a analogiczną ceną na otwarciu. Zmiana równa zero oraz brak decyzji nie dają trafienia.</p><div class="line"></div>`+
+ row('Kalendarz','XNYS · Nowy Jork')+row('Godziny standardowe','09.30–16.00 ET')+row('Ostatni początek minuty wejściowej','09.28 ET')+
+ row('Prognoza','1 ms przed otwarciem')+row('Granica wzrostu','Wynik ≥ 0,50')+
+ note('Prognoza korzysta z cen US500 oraz kalendarza. Ani VIX, ani benchmark, ani bieżące otwarcie nie wchodzą do modelu. GODZINY UTC przesuwają się wraz ze zmianami czasu. Harmonogram uwzględnia święta i skrócone sesje.'),'c6')+
+ card(title('Co podlegało wyborowi?')+`<p>${size(champion)} wykorzystuje ${esc(z.group)}. Model rozwoju wybrano według trafności, najgorszego roku, równowagi klas, błędu Brier oraz zmienności rocznej trafności. Pełne próby pomocnicze pozostają w tabelach.</p><div class="line"></div>`+
+ row('Początkowa nauka',short(qinfo.split.development.first)+' – 2022')+
+ row('Porównanie kroczące','2023 – 2025')+row('Test czasowy',short(qinfo.split.sealed.first)+' – '+short(qinfo.split.sealed.last))+
+ row('Odstęp w treningu','1 pełna sesja')+
+ row('Nowy wybór po teście','Wyłączony')+
+ note('Dane z 2026 r. występowały w innych eksperymentach Alpha Foundry na powiązanych instrumentach. Nie da się uznać tego roku za całkowicie niezależny dla projektu.'),'c6')+
+ card(title('Co mówią przedziały?','Dla pojedynczego modelu wybranego w rozwoju')+
+ table(['Blok sesji','Dolna granica','Górna granica','Δ do UP','Przedział dla Δ','N efektywne'],D.ci.ci.map(t=>{
+ let v=a.diffs[t.size];return [t.size,pct(t.lo),pct(t.hi),dpp(v.delta),dpp(v.lo)+' do '+dpp(v.hi),fmt(t.n_eff)]
+ }))+
+ row('Dodatkowe trafienia względem wzrostu',fmt(a.improved))+
+ row('Utracone trafienia względem wzrostu',fmt(a.damaged))+
+ row('Przybliżona próba dla różnicy 3 pp i mocy 80%',valid(a.power.fixed_n_approx)?fmt(a.power.fixed_n_approx)+' sesji':'—')+
+ note('Estymacja mocy wykorzystuje wariancję sparowanej różnicy trafień i pięciodniowe bloki. Dotyczy jednej z góry wskazanej reguły. Niestacjonarność, selekcja wielu wariantów i wspólne okresy rynkowe zwiększają niepewność. Samej liczby obserwacji nie traktujemy jako warunku wystarczającego.'))+
+ card(title('Limity symulacji')+row('Ryzyko pozycji',pct(pr.single_loss))+row('Dzień / tydzień',pct(pr.daily_loss)+' / '+pct(pr.weekly_loss))+row('Łącznie otwarte',pct(pr.open_risk))+row('Blokada przy obsunięciu',pct(pr.drawdown_halt))+
+ row('Stop / rezerwa na lukę',pct(pr.stop_fraction)+' / '+pct(pr.gap_fraction))+row('Nominał maksymalny',pct(pr.notional_cap,0))+
+ note('Jedna pozycja intraday, bez dźwigni i bez przenoszenia na kolejną sesję. Brak kwotowania blokuje wejście. Po przerwie przy otwartej pozycji księga uwzględnia pierwszą dostępną cenę. Dane M1 nie gwarantują wykonania.'),'c6')+
+ card(title('Założenia kosztowe')+row('Wartość jednego punktu','1 USD na jednostkę')+row('Minimum i krok wielkości','0,01 jednostki')+row('Poślizg na stronę','0,15 pkt')+row('Prowizja na stronę','0,10 USD na jednostkę')+
+ row('Koszt FX od przeliczonego wyniku',pct(pr.fx_cost_fraction))+row('Wejście modelowe','09.31 ET')+
+ row('Wyjście przed końcem sesji','5 min, w krótkiej 60 min')+
+ note('Dla wielkości pozycji użyto wcześniejszego fixingu NBP, a do rozliczenia ostatniego dostępnego fixingu na dzień sesji. Podatki pozostają nieustalone.'),'c6')+
+ card(title('Identyfikacja przebiegu')+row('Zamrożenie UTC',esc(data.stamp?.slice(0,19).replace('T',' ')||'W przygotowaniu'))+
+ row('Otwarcie testu UTC',esc(data.opening?.slice(0,19).replace('T',' ')||'Nie otwarto'))+`<div class="box break"><div class="kicker">SHA-256 manifestu</div><div class="model">${esc(data.checksum||'W przygotowaniu')}</div></div>`+
+ note('Pełna precyzja i definicje są w prywatnym rejestrze. W przeglądarce wyniki pozostałych modeli są zaokrąglone do 16 bitów z zachowaniem decyzji. Ocenę główną obliczono z oryginalnych wartości.')));
+}
+
+
+function counterpart(id){
+ if(!D.external)return '';
+ const ext=unpack(D.external.stat),v=ext.find(q=>q.id===id);
+ return card(title('Kontrola na drugiej serii US500','OANDA · US SPX 500 CFD · osobne uczenie według ustalonych reguł',btn('go','Porównaj źródła →',8,'btn small'))+
+ (v?`<div class="strip">${size(id)} <b>${pct(v.acc)}</b> <span>${fmt(v.hits)} / ${fmt(v.n)} sesji</span> <span>·</span> <span>Zawsze wzrost <b>${pct(ext.find(q=>q.id==='UP').acc)}</b></span> <span>·</span> <span>A5 <b>${pct(ext.find(q=>q.id==='A5').acc)}</b></span></div>`:note('Brak zgodnego zestawu cech dla tego wariantu.'))+
+ note('Cena OHLC pochodzi z innego kontraktu. Dane nie mają osobnych kwotowań BID i ASK. Terminy pokrywają się częściowo, więc wyników obu badań nie sumujemy.'));
+}
+function byYear(list,source){
+ const relevant=list.filter(r=>r.id===champion);
+ const tr=relevant.map(r=>{
+   const lbl=({ALL_AVAILABLE:'Cała historia źródła','2023_PLUS':'Od 2023 łącznie',DEV:'Rozwój',TEST:'Test'})[r.period]||r.period;
+   const bench=list.find(u=>u.id==='UP'&&u.period===r.period);
+   const v=[lbl,fmt(r.in_source),fmt(r.eligible),fmt(r.issued),fmt(r.hits),'<b>'+pct(r.total)+'</b>',pct(bench.total),pct(r.full_calendar)];
+   if(['TEST','DEV'].includes(r.period))v.cls='chosenrow';
+   return v;
+ });
+ return card(title(source+' · lata i pokrycie',size(champion)+' · nauka początkowa do końca 2022 r.')+
+ table(['Okres','W zakresie','Ocenialne','Prognozy','Trafienia','Wszystkie ocenialne','Zawsze wzrost','Cały kalendarz¹'],tr,'compact')+
+ note('¹ W granicach dat źródła. Za każdy brak wyceny lub prognozy liczba trafień wynosi zero. Pierwsze miesiące pokazują ograniczenia przy starcie bez historii. Reguła została wybrana później, więc to zestawienie opisowe. Nie dodawaj wierszy zbiorczych do wyników rocznych.'));
+}
+function extDetails(){
+ if(!D.external)return '';
+ const all=unpack(D.external.stat),map=Object.fromEntries(all.map(u=>[u.id,u]));
+ const key=map[state.model]?state.model:champion,a=map[key],m=lookup[key],status=isTest()?'test':'development';
+ const bits2=atob(D.external.P),offset=all.findIndex(r=>r.id===key)*D.external.days.length*2;
+ const list=D.external.days.map((row,i)=>{
+  const v=bits2.charCodeAt(offset+2*i)+256*bits2.charCodeAt(offset+2*i+1);
+  const pred=v===65535?0:v>=32767?1:-1;
+  return {...row,pred,hit:row.eligible?+(pred===row.y&&pred!==0):null};
+ }).filter(r=>r.eligible);
+ const first=Object.fromEntries(series(key).filter(r=>r.eligible).map(r=>[r.date,r]));
+ const common=list.filter(r=>first[r.date]),other=list.filter(r=>!first[r.date]);
+ const avg=(arr,get)=>arr.length?arr.reduce((s,r)=>s+Number(get(r)),0)/arr.length:null;
+ const over=common.filter(t=>first[t.date].side===t.pred);
+ const labs=common.filter(t=>first[t.date].y===t.y);
+ const z=[['Dukascopy · para BID/ASK',m.n,m.hits,m.acc,m.balanced,lookup.UP.acc,lookup.A5.acc,m.lo,m.hi],
+   ['OANDA · pojedyncza cena',a.n,a.hits,a.acc,a.balanced,map.UP.acc,map.A5.acc,a.lo,a.hi]];
+ const t=uniq([champion,'UP','HIST','A1','A2','A3','A4','A5','A6','A6_GB','A7','F501','F502','F502P','PD19','E11','S17','MEM_01_3_2','GPX_2_0001',key]).filter(v=>map[v]);
+ const names=all.map(v=>[v.id,v.id+' · '+v.n+' sesji']);
+ const cohort=uniq(list.map(r=>r.date.slice(0,7)));
+ return card(title('Trafność na dwóch historiach','Ten sam cel dzienny. Parametry i harmonogram są wspólne. Każde źródło ma własne ceny i wagi.',
+ options('sourceModel',key,names,'Model porównania'))+
+ (key!==state.model?note('Brak pełnego zestawu cech dla '+size(state.model)+'. Pokazano wybrany model główny.'):'')+
+ table(['Źródło','Sesje','Trafienia','Trafność','Po zrównaniu klas','Zawsze wzrost','A5','95% CI'],z.map(([s,n,h,v,b,u,f,l,j])=>[s,fmt(n),fmt(h),'<b>'+pct(v)+'</b>',pct(b),pct(u),pct(f),pct(l,1)+' – '+pct(j,1)]))+
+ note('OANDA SPX500USD to druga historia CFD na ten sam rynek. Dostępne są ceny OHLC z nierozpoznaną stroną kwotowania. Używamy ich wyłącznie do badania kierunku. Nie uzupełniają serii Dukascopy.'))+
+ stat('Wspólne sesje',fmt(common.length),pct(rate(labs.length,common.length))+' zgodnych znaków rzeczywistej zmiany')+
+ stat('Zgodność prognoz',pct(rate(over.length,common.length)),fmt(over.length)+' zgodnych kierunków')+
+ stat('Dukascopy · wspólne dni',pct(avg(common,r=>first[r.date].correct)),size(key))+
+ stat('OANDA · wspólne dni',pct(avg(common,r=>r.hit)),size(key))+
+ card(title('Trafienia na OANDA według miesięcy',label(list[0].date)+' – '+label(list.at(-1).date)+' · '+size(key))+
+ table(['Miesiąc','Sesje','Trafienia','Trafność','Zawsze wzrost'],cohort.map(tag=>{
+   const g=list.filter(r=>r.date.startsWith(tag)),h=g.filter(t=>t.hit===1);
+   return [esc(tag),fmt(g.length),fmt(h.length),pct(rate(h.length,g.length)),pct(avg(g,t=>t.y>0))];
+ }),'compact')+
+ note('Na '+fmt(other.length)+' dodatkowych sesjach z wyceną tylko w OANDA trafność wyniosła '+pct(avg(other,r=>r.hit))+' przy '+pct(avg(other,r=>r.y>0))+' dla wzrostu.'),'c5')+
+ card(title('Wcześniejsze modele i kontrole',fmt(all.length)+' wariantów z dostępnymi cechami. Tabela CSV zawiera pełny zestaw.',btn('exportOther','Pobierz CSV'))+
+ table(['Model','Dukascopy','OANDA','OANDA · wzrosty','OANDA · spadki'],t.map(id=>{
+  const v=map[id],r=[btn('source',size(id),id,'link'),pct(lookup[id].acc),'<b>'+pct(v.acc)+'</b>',pct(v.recall_up),pct(v.recall_down)];
+  if(key===id)r.cls='chosenrow';return r;
+ }),'compact')+note('Dane z tych samych dni nie są niezależnymi powtórzeniami. Nie wybieramy ponownie lidera w 2026 r.'),'c7');
+}
+function sourceView(){
+ const extra=data.extqc?.additional,tests=data.extqc?.parts.test;
+ return currentBar()+grid(extDetails()+
+ byYear(data.years,qinfo.alt?'Dukascopy / Tickstory':'Własne dane US500')+
+ (data.otherYears?byYear(data.otherYears,'OANDA · kontrola kierunku'):'')+
+ (D.external?card(title('Zakres odtworzenia','Oddzielne arkusze i identyczny kalendarz giełdowy')+
+ '<p>Dla '+label(extra.date)+' wykorzystano wyłącznie minuty składające się z dwunastu odczytów pięciosekundowych tego samego dostawcy. Zgodność OHLC sprawdzono na '+fmt(extra.common)+' minutach wspólnych. W 2026 r. do 1 grudnia dostępne są oba końce dla '+fmt(tests.eligible)+' sesji. Liczba luk w trakcie sesji to '+fmt(tests.missing_rth)+'.</p>'+note('Wynik ogólny uwzględnia późniejszy wybór modelu na danych z lat 2023–2025. Niezależny dowód wymaga obserwacji w nowych datach.')):''));
+}
+
+function shell(){
+ if(state.tab==='paper'){
+  $('#heading').innerHTML=`<div class="heading"><h1>Obserwacja paper</h1>${periods()}</div>`;
+  $('#notice').innerHTML='';$('#app').innerHTML=grid(card(title('Nie zapisano jeszcze prognoz przed sesją','Odtworzenia historyczne są rozliczane oddzielnie.',tag('BRAK PRÓBY','warn'))+
+  '<p>W raporcie nie ma przyszłych decyzji. Prognozy z dziennika wymagają świeżych danych US500. Minimalna obserwacja to 60 dni i 30 zamkniętych przypadków, a następnie ocena mocy, rozbieżności kwotowań i jakości wykonania.</p><div class="line"></div>'+
+  btn('period','Wróć do badań',data.test?'test':'dev','btn primary')));
+  return;
+ }
+ const status=isTest()?'Test czasowy zamrożonej reguły':'Rozwój i wybór modelu';
+ $('#heading').innerHTML=`<div class="heading"><div><h1>${titles[state.page]}</h1><div class="sub">${status} &nbsp; · &nbsp; ${label(days[0].date)} – ${label(days.at(-1).date)} &nbsp; · &nbsp; ${fmt(D.summary.n)} ocenionych sesji</div></div>${periods()}</div>`;
+ if(state.page===8)$('#heading').querySelector('.sub').textContent=(D.external?'Oddzielne szeregi CFD · ':'')+status+' · tabela roczna obejmuje pełną historię';
+ const seal=qinfo.split.sealed;
+ let msg=qinfo.alt?`<b>Oddzielna historia Dukascopy / Tickstory.</b> Brak odczytu pełnych załączników. Źródło obejmuje ${label(qinfo.split.development.first)} – ${label(seal.last)}. W 2026 r. dostępnych jest ${seal.eligible} z ${seal.sessions_full} sesji do 1 grudnia.`:
+ `<b>USA500IDXUSD · własne pliki BID i ASK.</b> Średnia BID i ASK na obu końcach sesji XNYS. ${data.transfer?'Model główny wybrano wcześniej na innej kopii historii. Pozycja w tabeli opisuje aktualny zbiór.':''} ${isTest()?'Test wybranej reguły po zamrożeniu.':'Wynik rozwojowy podlega efektowi wyboru.'}`;
+ $('#notice').innerHTML=`<div class="banner ${qinfo.alt?'warn':''}">${logoInfo}<div>${msg}</div></div>`;
+ $('#app').innerHTML=[home,modelsView,dailyView,selectionView,horizonView,capital,auditView,method,sourceView][state.page]();
+}
+function periods(){
+ return tabs('period',[['dev','2023–25 · rozwój'],...(data.test?[['test','2026 · test']]:[]),['paper','Paper']],state.tab);
+}
+function display(top=false){
+ const into=$('#nav');let left=into.scrollLeft;
+ into.innerHTML=pages.map((t,i)=>btn('go',t,i,state.page===i&&state.tab!=='paper'?'chosen':'')).join('');
+ into.scrollLeft=left;
+ const here=into.querySelector('.chosen');
+ if(here){if(here.offsetLeft+here.offsetWidth>into.scrollLeft+into.offsetWidth-15)into.scrollLeft=here.offsetLeft+here.offsetWidth-into.offsetWidth+15;else if(here.offsetLeft<into.scrollLeft+16)into.scrollLeft=here.offsetLeft-16}
+ plotters=[];shell();if(top)window.scrollTo(0,0);draw();
+}
+function openDay(day){state.page=2;state.date=day;state.month=day.slice(0,7);state.dayPage=0;display(true)}
+function pickMonth(mo){
+ state.month=mo;state.date=days.filter(e=>e.date.startsWith(mo)).at(-1).date;state.dayPage=0;
+}
+function clearDates(){
+ state.dayFilter='all';state.environment='all';state.from='';state.to='';state.dayPage=0;
+}
+function exportCsv(name,records){
+ if(!records.length)return;
+ const keys=Object.keys(records[0]);const show=v=>{if(v===null||v===undefined)return '';if(typeof v==='number')return String(v).replace('.',',');
+ let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ let csv=[keys.map(show).join(';'),...records.map(r=>keys.map(k=>show(r[k])).join(';'))].join('\r\n');
+ let href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));let link=document.createElement('a');link.href=href;link.download='US500_'+name+'_'+state.tab+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(href),2000);
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-a]');if(!button||button.disabled)return;
+ const key=button.dataset.a,v=button.dataset.v;
+ let top=false;
+ if(key==='go'){state.page=+v;if(state.tab==='paper'){state.tab=data.test?'test':'dev';loadPeriod()}top=true}
+ if(key==='period'){if(v===state.tab)return;state.tab=v;if(v!=='paper'){loadPeriod();clearDates()}top=true}
+ if(key==='openmodel'||key==='history'){state.page=key==='history'?2:1;state.model=v;clearDates();top=true}
+ if(key==='reset'){state.model=champion;top=true}
+ if(key==='day'){state.date=v;state.month=v.slice(0,7);top=true}
+ if(key==='month'){state.page=2;clearDates();pickMonth(v);state.dayFilter='month';top=true}
+ if(key==='filterMonth'){clearDates();state.dayFilter='month';display();$('#dayControls').scrollIntoView();return}
+ if(key==='roll')state.roll=+v;
+ if(key==='sort'){state.desc=state.sort===v?!state.desc:!['brier','id','devorder'].includes(v);state.sort=v;state.p=0;$('#mt').innerHTML=modelTable();return}
+ if(key==='clear'){state.q='';state.fam='all';state.kind='all';state.p=0;state.sort='devorder';state.desc=false}
+ if(key==='clearDays')clearDates();
+ if(key==='mp'){state.p=+v;$('#mt').innerHTML=modelTable();$('#mt').scrollIntoView({block:'start'});return}
+ if(key==='dp'){state.dayPage=+v;$('#dt').innerHTML=diary();$('#dayControls').scrollIntoView({block:'start'});return}
+ if(key==='sid'){state.sid=v;display();$('#gateModel').scrollIntoView({block:'center'});return}
+ if(key==='hz'){state.horizon=v;display();return}
+ if(key==='wp')state.weekPage=+v;
+ if(key==='risk')state.risk=v;
+ if(key==='source'){state.model=v;display();return}
+ if(key==='exportOther'){exportCsv('oanda',unpack(D.external.stat));return}
+ if(key==='exportRolling'){exportCsv('168h',D.rolling7);return}
+ if(key==='exportModels'){exportCsv('modele',filtered());return}
+ if(key==='exportDays'){exportCsv('dni_'+state.model,selectedDays().map(e=>({date:e.date,model:state.model,p_up:e.p,forecast:e.side,actual:e.y,correct:e.correct,eligible:e.eligible,mid_open:e.o,mid_close:e.c,regime:e.regime,cutoff_utc:e.cut})));return}
+ if(key==='exportWeeks'){exportCsv('tygodnie',D.weeks);return}
+ if(key==='exportSelect'){exportCsv('selekcja',sc);return}
+ if(key==='exportHorizon'){exportCsv('horyzonty',unpack(D.horizons));return}
+ display(top);
+});
+document.addEventListener('input',e=>{if(e.target.id==='search'){state.q=e.target.value;state.p=0;$('#mt').innerHTML=modelTable()}});
+document.addEventListener('change',e=>{
+ let v=e.target.value,k=e.target.id;
+ if(['fam','kind'].includes(k)){state[k]=v;state.p=0;$('#mt').innerHTML=modelTable();return}
+ if(['dayFilter','environment','from','to','daySort'].includes(k)){state[k]=v;state.dayPage=0;$('#dt').innerHTML=diary();return}
+ if(k==='sourceModel'){state.model=v;clearDates();display();return}
+ if(k==='monthPick')pickMonth(v);
+ if(k==='gateModel'||k==='gateType'){
+    const model=$('#gateModel').value,gate=$('#gateType').value;
+    state.sid=sc.find(t=>t.id===model&&t.gate===gate&&t.nominal===75).sid;
+ }
+ display();
+});
+loadPeriod();display();
+</script></body></html>

@@ -55,8 +55,12 @@ def prepare(lab,out):
     p=pd.read_parquet(meta/'OOF.parquet')
     rank=pd.read_csv(meta/'leaderboard.csv',index_col=0)
     picks=select(rank,risk,read(sel/'chosen.json'))
+    transfer=lab/'transfer.json'
+    if transfer.exists():
+        picks['local_rank_leader']=picks['primary']
+        picks['primary']=read(transfer)['primary']
     key=picks['primary']
-    require(key==rank.index[0],'TIE_REVIEW')
+    require(key in rank.index and (key==rank.index[0] or transfer.exists()),'TIE_REVIEW')
     # Serialization uses an independently implemented transparent readout.
     require(legal(registry,key),'ADD_INDEPENDENT_REPLAY_BEFORE_FINAL')
     out.mkdir(exist_ok=False,parents=True)
@@ -82,6 +86,9 @@ def dependencies(lab):
         'prefix.json','stage/provenance.json','research/development/receipt.json',
         'research/selective/plan.json','research/selective/chosen.json','research/selective/decisions.parquet',
         'research/selective/frontier.csv','risk/receipt.json','controls/receipt.json','horizons/receipt.json','rehearsal/receipt.json']
+    if (lab/'transfer.json').exists():files.append('transfer.json')
+    if (lab/'replication/design.json').is_file():
+        files+=['replication/design.json','replication/dev_precheck.parquet']
     for path in (lab/'locked').iterdir():
         if path.is_file():files.append(path.relative_to(lab).as_posix())
     for folder,field in [('stage','hashes'),('research/development','files'),('risk','hashes'),('controls','checks'),
@@ -119,7 +126,13 @@ def freeze(lab):
     n=len(recipe)
     require(n<=4096,'BUDGET')
     chosen=picks['primary']
-    require(chosen==pd.read_csv(meta/'leaderboard.csv',index_col=0).index[0],'FROZEN_RULE')
+    if (lab/'transfer.json').exists():
+        plan0=read(lab/'transfer.json')
+        require(plan0['code']==code_hashes() and chosen==plan0['primary'] and plan0['models']==n and
+            plan0['selective']==read(lab/'research/selective/chosen.json') and
+            plan0['horizons']==read(lab/'horizons/picks.json') and
+            plan0['risk']==read(lab/'risk/design.json')['models'],'TRANSFER_DECISIONS')
+    else:require(chosen==pd.read_csv(meta/'leaderboard.csv',index_col=0).index[0],'FROZEN_RULE')
     plan=dict(timestamp_utc=now(),protocol=PLAN,code=code_hashes(),environment=env(),evidence=recorded,
          models=n,champions=picks,primary_recipe=recipe[chosen],
          components=read(lab/'locked/champion.json')['registry'],

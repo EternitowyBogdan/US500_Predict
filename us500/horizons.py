@@ -173,7 +173,13 @@ def run(raw,d,out,prior=None):
     table.to_csv(out/'scores.csv',index=False)
     if not final:
         selected=table.sort_values(['acc','balanced','brier'],ascending=[False,False,True]).drop_duplicates('horizon')
-        save(out/'picks.json',dict(zip(selected.horizon,selected.id)))
+        picks=dict(zip(selected.horizon,selected.id))
+        prior_plan=out.parent/'transfer.json'
+        if prior_plan.exists():
+            save(out/'descriptive.json',picks)
+            picks=read(prior_plan)['horizons']
+            require(all(((table.horizon==h)&(table.id==i)).any() for h,i in picks.items()),'TRANSFER_HORIZON')
+        save(out/'picks.json',picks)
     save(out/'receipt.json',dict(utc=now(),checks={p.name:digest(p) for p in out.iterdir() if p.is_file()}))
 
 if __name__=='__main__':

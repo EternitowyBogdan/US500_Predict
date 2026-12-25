@@ -57,7 +57,9 @@ def catalogue():
             for m in read(ROOT/'us500/reps'/(group+'.json'))}
 
 def rth_legacy(d,s):
-    f=five(d,s)
+    return rth_readouts(five(d,s),s)
+
+def rth_readouts(f,s):
     loc=np.flatnonzero(f['last'])
     keys,logit,_=features(f)
     states=keys.iloc[loc].set_axis(s.index)
@@ -85,7 +87,9 @@ def overnight_legacy(d,s):
     """Last 129 fully observed five-minute blocks, 09:29 ET right edge. No empty bars."""
     from .ingest import panel
     # Anchor to UTC minute modulo 5 equal to 4, valid both sides of DST.
-    f=panel(d)
+    return night_readouts(panel(d),s)
+
+def night_readouts(f,s):
     f=f[f.index.hour.isin(list(range(0,15))+[21,22,23])]
     b=f.groupby((f.index+pd.Timedelta(minutes=1)).floor('5min'))
     q=b.agg(dict(open='first',high='max',low='min',close='last'))

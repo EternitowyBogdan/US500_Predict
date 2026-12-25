@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>US500 · Kalkulator z plików BID i ASK</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#142a45;font-variant-numeric:tabular-nums}header{background:#122842;color:white;letter-spacing:1.75px;font-size:13px;font-weight:700}
+main,.top{width:min(1110px,93%);margin:0 auto}.top{padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.top span{color:#7bdfc9;letter-spacing:1px;font-size:11px}
+main{padding:30px 0 60px}h1{font-size:clamp(25px,3vw,34px);line-height:1.17;margin:0 0 12px;letter-spacing:-.7px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0;color:#516986;max-width:90ch}.kicker{color:#067367;font-weight:700;font-size:12px;letter-spacing:1px;margin-bottom:8px}
+.box,article{background:white;border:1px solid #dce5ed;border-radius:15px;padding:22px;box-shadow:0 1px 3px #142a4509;margin:18px 0}.files,.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.files label{padding:18px;border:1px dashed #9cb4bf;background:#f6fafb;border-radius:11px;font-weight:700}.files span{font-size:13px;color:#516986;font-weight:400}
+input{display:block;width:100%;margin-top:11px;font-size:14px}
+button,input::file-selector-button,select{padding:11px 16px;border:1px solid #ccd9e3;border-radius:9px;cursor:pointer;background:white;font:inherit;font-weight:650;color:#12304c}input::file-selector-button{margin-right:12px}button:hover,input::file-selector-button:hover{border-color:#137d71;color:#075e57}button:disabled{opacity:.55;cursor:default}
+.primary{background:#067668;color:white;border:1px solid #076458}.primary:hover{color:white;background:#096057}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+#progress{color:#516986;font-size:14px}[hidden]{display:none!important}.warning{background:#fff8e9;border:1px solid #f0daad;padding:13px 15px;border-radius:10px;font-size:14px;color:#864c0c}
+.cells{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}article{margin:0;min-width:0}article b{display:block;font-size:clamp(29px,3vw,40px);margin:2px 0;letter-spacing:-1px}
+.small,small{font-size:13px;color:#516986}.scroll{overflow:auto}table{width:100%;border-spacing:0;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{padding:12px 9px;border-bottom:1px solid #e8eff4;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#546a85;background:#f6f9fc}.selected{background:#e8f6f2;color:#016257;font-weight:700}.metric{display:flex;align-items:center;gap:12px;justify-content:end}.bar{height:8px;position:relative;background:#e7edf3;width:130px;border-radius:4px}.bar i{display:block;height:100%;border-radius:4px;background:#5684bb}.selected i{background:#008573}.bar:after{content:'';position:absolute;top:-3px;bottom:-3px;width:2px;background:#be790b;left:75%}a{color:#067569}.split{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:20px auto 6px}
+summary{font-weight:700;cursor:pointer}ul{color:#516986}li{margin:6px 0}.err{color:#a83443!important;font-weight:600}progress{width:100%;accent-color:#008573;margin-top:15px;height:7px}
+@media(max-width:720px){.files,.cells{grid-template-columns:1fr;gap:10px}.box,article{padding:15px}.top{font-size:12px}.top span{font-size:10px}.bar{display:none}main{padding-top:23px}.split h2{margin-bottom:0}}
+</style></head>
+<body><header><div class="top">ALPHA FOUNDRY <span>● &nbsp; OBLICZENIA LOKALNE</span></div></header>
+<main><div class="kicker">US500 &nbsp; / &nbsp; PROGNOZA PRZED OTWARCIEM</div>
+<h1>Przelicz historię BID i ASK na swoim komputerze</h1>
+<p>Wybierz dwa pełne pliki z minutowymi świecami. Kalkulator sprawdzi, jak często 14 metod i punktów odniesienia trafiało kierunek od otwarcia do zamknięcia sesji USA. Dane pozostaną w tej karcie.</p>
+<div class="box"><div class="files">
+<label>BID &nbsp; <span>cena sprzedaży</span><input type="file" id="bid" accept=".zip,.csv,.gz"></label>
+<label>ASK &nbsp; <span>cena kupna</span><input type="file" id="ask" accept=".zip,.csv,.gz"></label>
+</div>
+<div class="actions"><button id="run" class="primary" disabled>Przelicz obie serie</button><button id="stop" hidden>Przerwij</button><div id="progress" role="status">Oczekuję na dwa pliki ZIP, CSV lub GZ.</div></div>
+<progress id="busy" hidden></progress>
+<p class="small">Użyj bieżącego Chrome lub Edge. Każdy ZIP powinien zawierać CSV z nagłówkiem <b>timestamp,open,high,low,close</b>. Akceptowany jest początek minuty w UTC, zapisany jako czas Unix lub ISO 8601. Przecinek dziesiętny wymaga separatora „<b>;</b>”.</p></div>
+<div id="results" hidden>
+<div class="split"><h2>Wynik wybranej wcześniej reguły</h2><select id="when" aria-label="Okres testu"></select></div>
+<div id="stats"></div><div id="table" class="box"></div>
+<div class="box"><h2>Sprawdzenie w poszczególnych latach</h2><div id="years" class="scroll"></div><p class="small" id="audit"></p>
+<div class="actions"><button id="save" class="primary">Pobierz podsumowanie JSON</button><button id="csv">Pobierz prognozy CSV</button></div>
+<p class="small">JSON zawiera tylko wyniki roczne, zagregowane liczebności i parametry kontroli jakości. CSV zawiera również daty, kierunki i oceny P(wzrostu). Żaden z raportów nie zawiera cen ani nazw plików wejściowych.</p></div>
+</div>
+<details class="box" open><summary>Jak odczytać wynik</summary><ul>
+<li>Regułę C_16_magnitude_12 wybrano na podstawie innej kopii historii US500 z pokrywających się dat. To sprawdzenie przenośności. Dane obu kopii mogą pochodzić od tego samego dostawcy.</li>
+<li>2020–2022 służą do nauki i rozgrzewki. Oceniane są lata 2023–2025 oraz osobno 2026 do 1 grudnia włącznie. Na początku miesiąca model uczy się z minionych sesji z jednodniowym odstępem. 2026 nie wpływa na wybór metody.</li>
+<li>Jedna prognoza tuż przed 09:30 czasu Nowego Jorku. Ostatnia dopuszczona świeca rozpoczyna się o 09:28. Wynik to kierunek ceny środkowej US500 od 09:30 do końca sesji XNYS, także w dni skrócone. Święta i zmiany czasu uwzględnia kalendarz.</li>
+<li>Brak prognozy i zerowy ruch dają zero trafień. Brak ceny na początku lub końcu sesji uniemożliwia ocenę. Pokazujemy też ostrożniejszy wynik za wszystkie zaplanowane sesje okresu.</li>
+<li>PD19 opisuje sekwencje znaków ruchu nocnego, E11 zachowanie skrajnych ruchów, S17 widmo zmian cen. GPX_2_0001 łączy je w modelu logistycznym. C_16 koryguje jego pewność, zachowując kierunek. Obydwa mają identyczną liczbę trafień.</li>
+<li>Wynik opisuje kierunek, bez oceny zysku i kosztów wykonania. Kalkulator nie składa zleceń. Pełne badanie w Pythonie zawiera pozostałe modele i obliczenia niepewności.</li>
+</ul></details></main>
+<script type="text/plain" id="worker">
+/*WORKER*/
+</script>
+<script>
+'use strict';
+const cfg=/*INPUTS*/;
+const $=s=>document.getElementById(s),pct=x=>x==null?'N/D':(x*100).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+'%',
+ num=x=>x.toLocaleString('pl-PL'),active='C_16_magnitude_12';
+const ids=[active,'GPX_2_0001','MEM_01_3_2','E11','PD19','S17','A1','A2','A3','A4','A5','UP','HIST','DOWN'];
+const name=k=>({UP:'Zawsze wzrost',HIST:'Większość historyczna',DOWN:'Zawsze spadek'}[k]||k);
+const pending=()=>!$('bid').files.length||!$('ask').files.length;
+let data,worker,report;
+function reset(){
+ if(worker)worker.terminate();
+ worker=null;data=null;
+ $('run').disabled=pending();$('stop').hidden=$('busy').hidden=$('results').hidden=true;
+ $('progress').className='';$('progress').textContent=pending()?'Oczekuję na oba pliki.':'Pliki wybrane. Można rozpocząć.';
+}
+$('bid').onchange=$('ask').onchange=$('stop').onclick=reset;
+function failed(s){reset();$('progress').className='err';$('progress').textContent=s}
+$('run').onclick=()=>{
+ reset();
+ $('run').disabled=true;$('stop').hidden=$('busy').hidden=false;
+ const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
+ worker=new Worker(url);URL.revokeObjectURL(url);
+ worker.onerror=()=>failed('Błąd obliczeń. Użyj aktualnego Chrome lub Edge i sprawdź format plików.');
+ worker.onmessage=({data:r})=>{
+   if(r.failure){failed(r.failure);return}
+   if(r.state){$('progress').textContent=r.state;return}
+   worker.terminate();worker=null;data=r;
+   $('busy').hidden=$('stop').hidden=true;$('run').disabled=false;
+   $('progress').textContent='Zakończono. Wynik i historię można pobrać poniżej.';
+   build();
+ };
+ worker.postMessage({...cfg,bid:$('bid').files[0],ask:$('ask').files[0]});
+};
+function summary(key,lo,hi){
+ const list=data.results.filter(v=>v.date>=lo&&v.date<=hi);
+ const eligible=list.filter(v=>v.y!==null),n=eligible.length;
+ const scheduled=cfg.calendar.filter(([d])=>d>=lo&&d<=hi).length;
+ const count=(arr)=>arr.filter(v=>v.p[key]!=null&&(v.p[key]>=.5?1:-1)===v.y).length;
+ const hit=count(eligible),rate=arr=>arr.length?count(arr)/arr.length:null;
+ return {id:key,n,scheduled,unavailable:scheduled-n,predictions:eligible.filter(v=>v.p[key]!=null).length,hit,
+    accuracy:rate(eligible),calendar_accuracy:hit/scheduled,up:rate(eligible.filter(v=>v.y>0)),down:rate(eligible.filter(v=>v.y<0))};
+}
+function build(){
+ const phases=[['2026','2026 · do 1 grudnia','2026-01-01','2026-12-01'],['dev','2023–2025 · rozwój','2023-01-01','2025-12-31'],
+    ...[2023,2024,2025].map(y=>[String(y),String(y),y+'-01-01',y+'-12-31'])];
+ const list=phases.map(([id,label,a,b])=>({id,label,rows:ids.map(k=>summary(k,a,b))}));
+ report={version:'US500-D1-local-1',stats:data.stats,periods:list};
+ $('when').innerHTML=list.filter(r=>r.rows[0].n).map(r=>`<option value="${r.id}">${r.label}</option>`).join('');
+ $('years').innerHTML='<table><thead><tr><th>Rok</th><th>Trafienia</th><th>C_16</th><th>A5</th><th>Zawsze wzrost</th><th>Brak ceny</th></tr></thead><tbody>'+
+    [2023,2024,2025,2026].map(y=>{
+       const a=list.find(v=>v.id===String(y)).rows,model=a[0];
+       return `<tr><td>${y}</td><td>${model.hit} / ${model.n}</td><td>${pct(model.accuracy)}</td><td>${pct(a.find(r=>r.id==='A5').accuracy)}</td><td>${pct(a.find(r=>r.id==='UP').accuracy)}</td><td>${model.unavailable}</td></tr>`;
+    }).join('')+'</tbody></table>';
+ const s=data.stats;
+ $('audit').textContent=`Pary M1 w okresie od ${s.first.slice(0,10)} do ${s.last.slice(0,10)} UTC · ${num(s.matched)}. Odrzucone pary · ${num(s.pairs-s.matched)}. Minuty z jedną stroną · ${num(s.missing)}. Duplikaty BID + ASK · ${num(s.bid.dupes+s.ask.dupes)}. Poza zakresem · ${num(s.bid.skipped+s.ask.skipped)} wierszy.`;
+ $('results').hidden=false;view();
+}
+function view(){
+ const a=report.periods.find(v=>v.id===$('when').value).rows,c=a[0],b=a.find(r=>r.id==='UP');
+ const cell=(label,v,n)=>`<article><div class="kicker">${label}</div><b>${v}</b><small>${n}</small></article>`;
+ $('stats').innerHTML='<div class="cells">'+cell('C_16 · TRAFNOŚĆ',pct(c.accuracy),c.hit+' trafień na '+c.n+' ocenionych sesji')+
+   cell('ZAWSZE WZROST',pct(b.accuracy),'Różnica w trafieniach '+(c.hit-b.hit>0?'+':'')+(c.hit-b.hit))+
+   cell('CAŁY KALENDARZ',pct(c.calendar_accuracy),c.unavailable+' z '+c.scheduled+' dni bez pełnej wyceny')+'</div>'+
+   `<div class="warning" style="margin-top:15px">${c.accuracy>=.75?'Próg 75% zaobserwowany w tym okresie. Wymaga niezależnego potwierdzenia.':'Do 75% na ocenionych sesjach brakuje '+(Math.ceil(.75*c.n)-c.hit)+' trafień.'} Pokrycie prognoz wyniosło ${pct(c.predictions/c.n)}. ${c.unavailable?'Niepełne dane o cenach w wybranym okresie.':''}</div>`;
+ $('table').innerHTML='<h2>Porównanie na tych samych dniach</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Trafienia</th><th>Trafność</th><th>Wzrosty</th><th>Spadki</th><th>Pokrycie</th></tr></thead><tbody>'+
+ a.map(r=>`<tr class="${r.id===active?'selected':''}"><td>${name(r.id)}</td><td>${r.hit}</td><td><div class="metric"><div class="bar"><i style="width:${r.accuracy*100}%"></i></div>${pct(r.accuracy)}</div></td><td>${pct(r.up)}</td><td>${pct(r.down)}</td><td>${pct(r.predictions/r.n)}</td></tr>`).join('')+'</tbody></table></div><p class="small">Pionowa kreska oznacza cel 75%. Wzrosty i spadki oznaczają odsetek trafień w dniach danego kierunku.</p>';
+}
+$('when').onchange=view;
+function save(name,bytes,type){
+ const u=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');
+ a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+$('save').onclick=()=>save('US500_lokalny_raport.json',JSON.stringify(report,null,2),'application/json');
+$('csv').onclick=()=>{
+ const rows=[['date','observed',...ids.flatMap(k=>[k+'_p_up',k+'_dir'])].join(';')];
+ for(const r of data.results)rows.push([r.date,r.y===null?'UNAVAILABLE':r.y===0?'FLAT':r.y>0?'UP':'DOWN',
+    ...ids.flatMap(k=>r.p[k]==null?['','MISSING']:[String(r.p[k]).replace('.',','),r.p[k]>=.5?'UP':'DOWN'])].join(';'));
+ save('US500_prognozy_lokalne.csv','\ufeff'+rows.join('\r\n'),'text/csv;charset=utf-8');
+};
+</script></body></html>

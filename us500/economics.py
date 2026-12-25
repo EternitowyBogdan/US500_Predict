@@ -279,6 +279,7 @@ if __name__=='__main__':
     p=pd.read_parquet(alt/'OOF.parquet')
     board=pd.read_csv(alt/'leaderboard.csv',index_col=0)
     keys=list(dict.fromkeys([board.index[0]]+STANDARD+board.index[:8].tolist()))
+    if (folder.parent/'transfer.json').exists():keys=read(folder.parent/'transfer.json')['risk']
     df=run(devbars(root),d,p,keys,fx,spy,out)
     print(df[df['case'].isin(['base','passive'])][['id','status','balance','ret','trades','maxdd','costs','halted','quote_breaks']].round(4).to_string(index=False))
 

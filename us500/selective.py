@@ -146,6 +146,11 @@ def main():
     result.to_csv(out/'frontier.csv')
     flags.to_parquet(out/'decisions.parquet')
     win=winners(result)
+    prior=folder.parent/'transfer.json'
+    if prior.is_file():
+        save(out/'descriptive.json',win)
+        win=read(prior)['selective']
+        require(set(win.values()).issubset(result.index),'UNAVAILABLE_GATE')
     save(out/'chosen.json',win)
     cols=['coverage','nominal','emitted','hits','acc','selective','cond_lo','cond_hi','up_cond']
     print(result.loc[list(win.values()),cols].round(4).to_string())
