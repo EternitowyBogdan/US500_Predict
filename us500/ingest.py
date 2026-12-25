@@ -105,10 +105,10 @@ def from_ticks(src,cache):
         print(month,len(d),s['bad_minutes'],flush=True)
     return pd.concat(items),stats
 
-def check_quotes(x):
+def check_quotes(x,stop=STOP):
     require(x.index.is_unique and x.index.is_monotonic_increasing,'CLOCK')
     stats=dict(merged=len(x),first=x.index.min(),last=x.index.max(),
-               before_start=int((x.index<START).sum()),after_stop=int((x.index>=STOP).sum()))
+               before_start=int((x.index<START).sum()),after_stop=int((x.index>=stop).sum()))
     ok=np.ones(len(x),bool)
     for k in ['b','a']:
         vals=x[[k+'_'+c for c in OHLC]].to_numpy(dtype=float)
@@ -131,7 +131,7 @@ def check_quotes(x):
     stats['rejected']=int((~ok).sum())
     require(ok.mean()>=.90,'SPREAD_OR_CLOCK')
     require((x.a_open>x.b_open).mean()>.20,'NO_SEPARATE_SIDES')
-    return x.loc[ok&(x.index>=START)&(x.index<STOP)],stats,x.index[~ok]
+    return x.loc[ok&(x.index>=START)&(x.index<stop)],stats,x.index[~ok]
 
 def panel(d):
     return pd.DataFrame({c:(d['b_'+c]+d['a_'+c])*.5 for c in OHLC},index=d.index)
