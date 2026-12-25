@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Alpha Foundry · Dodatkowa próba grudniowa</title>
+<style>
+:root{--ink:#112b3d;--sub:#4c6575;--line:#dde5e8;--green:#006554;--mint:#e0f3ed;--white:#fff;--bg:#f4f6f7;--red:#a33d2b;--rose:#fae8e3;--amber:#85490b;--gold:#fff3d4;--accent:#007666}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.49 "Segoe UI",Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main,.wrap{width:min(1210px,94%);margin:0 auto}
+header{background:var(--ink);color:white}
+header .wrap,.line,.tabs,.bar,.twin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header .wrap{padding:18px 0}
+header b{letter-spacing:1.75px;font-size:13px}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand svg{height:28px;width:28px}
+header .muted{color:#bfd1da}
+em,.badge{display:inline-block;font-size:12px;font-style:normal;font-weight:650;border-radius:6px;padding:4px 9px;background:var(--gold);color:var(--amber)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.8vw,40px);line-height:1.18;letter-spacing:-1.3px;margin:6px 0 9px}
+h2{font-size:20px;letter-spacing:-.5px;line-height:1.25}
+h3{font-size:16px;line-height:1.3}
+.muted,small,.fine{color:var(--sub)}
+small,.fine{font-size:12px}
+h1+p,.desc{max-width:920px;color:var(--sub)}
+.intro{margin:30px 0 22px}
+.cap{text-transform:uppercase;letter-spacing:1.32px;font-size:11px;font-weight:700;color:var(--green)}
+button,select{font:inherit;color:inherit;padding:8px 13px;border-radius:8px;cursor:pointer;background:white;border:1px solid #cdd8dd;min-height:38px;max-width:100%}
+button{font-weight:620}
+button:hover,select:hover{background:#e8f4f1;border-color:#94bcb6}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #2197ee;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.tabs{gap:6px;justify-content:flex-start}
+.tabs button{font-size:13px}
+section,.card{background:white;border:1px solid var(--line);border-radius:15px;margin-top:16px;padding:21px;min-width:0}
+section .line+.desc,section .line+.fine,h2+p,h3+p,p+p{margin-top:7px}
+label{min-width:0;display:block;font-weight:600}
+label span{display:block;font-weight:600;margin-bottom:6px}
+label select{font-weight:400;width:100%}
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{padding:17px 18px}
+.card strong{display:block;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.96px;line-height:1.3;margin:7px 0;overflow-wrap:anywhere}
+.card>span{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+.card:first-child{box-shadow:inset 4px 0 var(--accent)}
+.leg{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:var(--sub)}
+.ok,.bad,.na{border-radius:6px;font-weight:600;text-align:center;padding:3px 7px;min-width:2em}
+.ok{color:var(--green);background:var(--mint)}
+.bad{color:var(--red);background:var(--rose)}
+.na{color:#5d7180;background:#edf1f3}
+.calendar{margin:18px 0;overflow-x:auto;padding:3px 2px}
+.grid{display:grid;grid-template-columns:126px repeat(17, minmax(30px,1fr));align-items:center;gap:6px;min-width:783px}
+.grid button{padding:6px 0;font-size:13px;min-width:0;border:1px solid transparent;min-height:32px}
+.grid .day{font-size:11px;color:var(--sub);padding:3px 0;min-height:25px;border:0}
+.grid .day.focus{color:var(--ink);background:#dce7ed}
+.grid button.focus{border-color:var(--ink)}
+.grid .name{font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.grid .head{margin-bottom:3px}
+#detail{border-top:1px solid var(--line);padding-top:16px}
+#detail .twin{justify-content:flex-start;align-items:flex-start;gap:15px;margin:13px 0 5px}
+#detail .twin>div{flex:1;min-width:min(100%,210px)}
+#detail b{display:block;margin:4px 0}
+.tablebox{overflow:auto;max-height:425px;margin:12px 0 6px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px;white-space:nowrap}
+th{font-size:12px;font-weight:600;color:var(--sub);position:sticky;top:0;background:#f3f6f8;z-index:1}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:600}
+td button{min-height:29px;font-size:12px;padding:3px 7px}
+tr.chosen td{background:#e8f6f1}
+select[data-script]{max-width:min(100%,430px)}
+footer{margin:21px 0 34px}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+summary{cursor:pointer;font-weight:620;margin-bottom:9px}
+[hidden]{display:none!important}
+@media(max-width:850px){.kpis{grid-template-columns:1fr 1fr;gap:9px}.card{margin-top:0}.kpis{margin-top:12px}.intro{margin:22px 0 17px}section{padding:16px}}
+@media(max-width:620px){.pickers{grid-template-columns:1fr;gap:10px}.tabs button{padding:6px 9px}.card{padding:12px}.bar{gap:8px}main,.wrap{width:93%}header .wrap{gap:6px}.leg{gap:5px}.kpis .card span{font-size:12px}.grid{grid-template-columns:98px repeat(17, 29px);min-width:684px;gap:5px}h2{font-size:18px}.grid .name{position:sticky;left:0;background:white;z-index:1;min-height:34px;display:flex;align-items:center}header .muted{display:none}.line{gap:9px}.grid button{font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 15 5h4L8 27ZM15 27l6-12 7 12Z" fill="#70e0c3"/><path d="M4 28h25" stroke="#fff" stroke-width="2"/></svg><b>ALPHA FOUNDRY</b></div><span class="muted">USA500IDXUSD &nbsp; / &nbsp; M1 → M5 &nbsp; / &nbsp; Nowy Jork</span><em>INSUFFICIENT_DATA</em></div></header>
+<main>
+<div class="intro"><div class="cap">Kontrola dodatkowa &nbsp; · &nbsp; 2–24 grudnia 2026</div>
+<h1>Jak wypadły wcześniejsze prognozy?</h1>
+<p>Modele wybrane na latach 2020–2024 zastosowano do kolejnych dat z archiwum Dukascopy. Ta krótka próba pozostaje oddzielona od głównego testu z lat 2025–2026. Wynik nie zmienia wyboru modeli.</p></div>
+<div class="bar"><div class="tabs" id="type"></div><div class="tabs" id="windows"></div></div>
+<div class="kpis" id="kpis"></div>
+<section>
+<div class="line"><h2 id="title"></h2><button id="reset">Wróć do wyboru sprzed testu</button></div>
+<p class="desc" id="explain"></p>
+<div class="pickers"><label><span>Badany model</span><select id="left"></select></label><label><span>Punkt odniesienia</span><select id="right"></select></label></div>
+<div class="line"><span id="pair" class="muted"></span><span class="leg"><span class="ok">✓ Trafienie</span><span class="bad">× Błąd</span><span class="na">– Brak</span></span></div>
+<div class="calendar" tabindex="0" role="region" aria-label="Sesje i ocena kierunku dla dwóch modeli. Wybierz datę."><div class="grid" id="cells"></div></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section>
+<div class="line"><h2>Wszystkie metody w tym horyzoncie</h2><button id="csv">Pobierz tabelę CSV</button></div>
+<p id="roster" class="fine"></p><div class="tablebox" tabindex="0"><table id="table"></table></div>
+<p id="foot" class="fine"></p>
+</section>
+<section>
+<div class="line"><h2>Kontrola danych</h2><span class="badge" id="nsource"></span></div>
+<p id="coverage" class="desc"></p>
+<details><summary>Dni, źródła i ograniczenia</summary>
+<p>Obie strony rynku pochodzą z archiwum Dukascopy dla tego samego CFD. Porównanie sprawdza każdą aktywną minutę oraz osiem cen OHLC z eksportem za wspólne dni. Odrzucono minuty z pustym wolumenem, wykluczono sesje bez kompletnej pary plików. Nie uzupełniamy luk.</p>
+<p id="auditText"></p>
+<p>Przed oceną ponownie odtworzono wcześniejsze prognozy i sprawdzono dwa przebiegi obcięte w chwili decyzji. Drugi dekoder odtworzył wyniki z surowych kwotowań. Brak etykiety, brak poprzedniego bloku albo zbyt krótki okres uniemożliwia ocenę. Dla prognoz ceny brak wskazania przy znanej etykiecie oznacza błąd.</p>
+<p>Próba historyczna dotyczy CFD. To nie jest oficjalny S&amp;P 500 ani test portfela. Odczyty dzienne zewnętrznych źródeł są opóźnione, bez pełnego potwierdzenia ich historycznych wersji. Brak podstaw do wnioskowania o przyszłej trafności lub rentowności.</p>
+<div class="tablebox"><table id="inventory"></table></div>
+</details>
+</section>
+<footer class="fine">Alpha Foundry &nbsp;·&nbsp; AF-RV-EXT-01 &nbsp;·&nbsp; Eksperyment offline &nbsp;·&nbsp; Bez zleceń i dostępu do brokera.</footer>
+</main>
+<script id="data" type="application/json">__EXTRA_DATA__</script>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('data').textContent);
+const titles={I60:'10.30–11.30',D1:'1 sesja',D5:'5 sesji',D20:'20 sesji',full:'Zamknięcie',t15:'15 minut',t60:'1 godzina',t240:'4 godziny'};
+const groups={rv:['I60','D1','D5','D20'],price:['full','t15','t60','t240']};
+const names={rv:'Zmienność',price:'Kierunek ceny'};
+const fmt=(x,n=2)=>Number.isFinite(x)?x.toLocaleString('pl-PL',{minimumFractionDigits:n,maximumFractionDigits:n}):'N/A';
+const pct=x=>Number.isFinite(x)?fmt(x*100)+'%':'N/A';
+const frac=(num,den)=>den?num+'/'+den:'N/A';
+const plural=(n)=>n===1?'sesja':n>1&&n<5?'sesje':'sesji';
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let type='rv',h='I60',a,b,current=0,rows=[],primary,choice;
+function buttons(id,dict,items,sel,action){
+  $(id).replaceChildren();
+  for(const k of items){const btn=document.createElement('button');btn.textContent=dict[k];btn.setAttribute('aria-pressed',String(k===sel));btn.onclick=()=>action(k);$(id).append(btn)}
+}
+function init(){
+  const rv=type==='rv';
+  rows=(rv?db.directions:db.price).filter(r=>r.horizon===h);
+  const levels=new Map(db.levels.filter(x=>x.horizon===h).map(x=>[x.id,x]));
+  primary=rows.find(x=>x.selected);
+  choice=[...levels.values()].find(x=>x.selected);
+  rows=rows.map(r=>({...r,accuracy:rv?r.accuracy:r.acc,qlike:levels.get(r.id)?.qlike,chosenLevel:levels.get(r.id)?.selected??false}));
+  a=primary.id;
+  b=h==='I60'?'OPEN_RATIO':rv?'HAR':'UP';
+  current=0;
+  buttons('type',names,Object.keys(names),type,t=>{type=t;h=groups[t][0];init()});
+  buttons('windows',titles,groups[type],h,k=>{h=k;init()});
+  const all=Object.keys(db.paths[h]).sort();
+  for(const id of ['left','right']){
+    const ctl=$(id);ctl.replaceChildren();
+    for(const k of all){const opt=document.createElement('option');opt.value=k;opt.textContent=k+'  ·  '+(db.titles[k]||k);ctl.append(opt)}
+    ctl.onchange=()=>{if(id==='left')a=ctl.value;else b=ctl.value;draw()};
+  }
+  $('title').textContent=rv?'Czy wzrosła zmienność?':'Czy wzrosła cena od otwarcia?';
+  $('explain').textContent=rv?(h==='I60'?'O godz. 10.30 prognozujemy, czy wariancja w następnej godzinie będzie wyższa niż o tej samej porze poprzedniej sesji. OPEN_RATIO opiera się tylko na pierwszej godzinie i historycznej proporcji.':'Przed otwarciem porównujemy średnią dzienną wariancję zrealizowaną w kolejnym bloku sesji z poprzednim blokiem tej samej długości. Wymagamy pełnych danych dla obu bloków.'):'Decyzja przed otwarciem. Odniesieniem jest środek BID/ASK na otwarciu o godz. 9.30 i dokładnym końcu przedziału. 24 grudnia sesja skończyła się o godz. 13.00. Brak ceny na końcu przedziału wyklucza ocenę.';
+  $('roster').textContent=rv?'Zachowano wybór dla kierunku ('+primary.id+') i dla poziomu ('+choice.id+'). QLIKE dotyczy prognozy wariancji. Im niższa strata, tym lepiej. Krótka seria nie służy do ponownego wyboru.':'Zachowano wybór '+primary.id+' sprzed testu. UP oznacza stałe wskazanie wzrostu. Porównanie nie uwzględnia zleceń ani wyników finansowych.';
+  $('foot').textContent=rv?'164 warianty kierunku, w tym 148 z prognozą poziomu. Dodatkowe kontrole pierwszej godziny są dostępne w selektorach nad kalendarzem. N/A oznacza brak pełnego porównania lub brak danej miary.':'16 modeli Markowa, 16 falkowych i 16 hybryd oraz punkt odniesienia UP. Zrównoważona trafność wymaga obu kierunków w danych.';
+  draw();
+}
+function card(label,value,note){return `<div class="card"><span>${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(note)}</small></div>`}
+function stat(x){
+  const valid=x.filter(p=>p[0]),n=valid.length,k=valid.filter(p=>p[3]===1).length;
+  return {k,n,acc:n?k/n:null};
+}
+function dayLabel(i){return db.inventory[i].session.slice(8)+'.12.2026'}
+function assessment(k,p){
+  const isP=type==='price',q=p[2],f=p[3],signal=q===null?'N/A':q>=.5?'wzrost':isP?'spadek':'bez wzrostu';
+  const value=q===null||k==='OPEN_RATIO'||k==='UP'?'':' · '+pct(q)+' na wzrost';
+  const outcome=f===null?'Brak oceny':f===1?'Trafienie':'Błąd';
+  const val=p[6]!=null?'Wariancja prognozowana '+fmt(p[6],5):'';
+  return `<div><span class="cap">${esc(k)}</span><b>${esc(signal+value)}</b><span class="${f===null?'na':f===1?'ok':'bad'}">${outcome}</span><p class="fine">${val}</p></div>`;
+}
+function dateInfo(){
+  const x=db.paths[h][a][current],y=db.paths[h][b][current],z=db.paths[h][primary.id][current],source=db.inventory[current];
+  const actual=z[1]===null?'Brak etykiety':z[1]===1?'Wzrost':type==='rv'?'Bez wzrostu':z[1]===0?'Bez zmiany':'Spadek';
+  const desc=!source.available?'Brak pełnej pary plików BID i ASK.':type==='rv'?'RV poprzednia '+fmt(z[5],5)+' · RV oceniana '+fmt(z[4],5)+' (%²)'+(z[0]?'':'. Niepełny blok lub brak końca horyzontu.'):(z[0]?'Zmiana środka kwotowania.':'Brak wyceny na wymaganym końcu horyzontu.');
+  const caution=!source.available?' Wskazania bez pełnych danych nie są oceniane.':'';
+  $('detail').innerHTML=`<div class="line"><h3>${dayLabel(current)} &nbsp;·&nbsp; ${actual}</h3><div class="tabs"><button id="prev" aria-label="Poprzednia sesja">←</button><button id="next" aria-label="Następna sesja">→</button></div></div><p class="muted">${desc}${caution}</p><div class="twin">${assessment(a,x)}${assessment(b,y)}</div>`;
+  $('prev').disabled=current===0;$('next').disabled=current===16;
+  $('prev').onclick=()=>pick(current-1,'prev');$('next').onclick=()=>pick(current+1,'next');
+  for(const q of $('cells').querySelectorAll('button'))q.classList.toggle('focus',Number(q.dataset.i)===current);
+}
+function pick(idx,move){current=idx;dateInfo();if(move)$(move).focus({preventScroll:true});}
+function draw(){
+  $('left').value=a;$('right').value=b;
+  const x=db.paths[h][a],y=db.paths[h][b],u=stat(x),v=stat(y);
+  const common=x.map((p,i)=>[p,y[i]]).filter(([p,q])=>p[0]&&q[0]);
+  const m=common.length,k=common.filter(e=>e[0][3]===1).length,j=common.filter(e=>e[1][3]===1).length;
+  const n=db.inventory.filter(p=>p.available).length;
+  let gap=m?(k>j?'+':'')+fmt(100*(k-j)/m)+' pp':'N/A';
+  $('kpis').innerHTML=card('Trafność · '+a,pct(u.acc),u.n?frac(u.k,u.n)+' trafień':'Brak ocen')+card('Trafność · '+b,pct(v.acc),v.n?frac(v.k,v.n)+' trafień':'Brak ocen')+card('Różnica w parze',gap,m?m+' wspólnych ocen':'Brak wspólnych dat')+card('Pokrycie · '+a,u.n+' / 17',n+' '+plural(n)+' z parą plików');
+  $('pair').textContent=m?'Wspólne daty · '+a+' '+k+'/'+m+' oraz '+b+' '+j+'/'+m:'Brak wspólnych dat do porównania';
+  let cal='<span class="name head">Grudzień</span>';
+  for(let i=0;i<17;i++)cal+=`<button class="day" data-i="${i}" aria-label="${dayLabel(i)}">${dayLabel(i).slice(0,2)}</button>`;
+  for(const id of [a,b]){
+    cal+=`<span class="name">${esc(id)}</span>`;
+    db.paths[h][id].forEach((p,i)=>{const f=p[3],cl=f===null?'na':f===1?'ok':'bad',label=f===null?'Brak oceny':f===1?'Trafienie':'Błąd';
+      cal+=`<button class="${cl}" data-i="${i}" aria-label="${esc(id)} ${dayLabel(i)} · ${label}">${f===null?'–':f===1?'✓':'×'}</button>`});
+  }
+  $('cells').innerHTML=cal;
+  for(const btn of $('cells').querySelectorAll('button'))btn.onclick=()=>pick(Number(btn.dataset.i));
+  dateInfo();table();
+}
+function table(){
+  let rv=type==='rv',hdr=['Model','Trafienia','Trafność','Zrównoważona','MCC',...(rv?['QLIKE']:[]),'Wybór wcześniej','Porównaj'];
+  const build=r=>[r.id,frac(r.hits,r.n),pct(r.accuracy),pct(r.balanced),fmt(r.mcc,3),...(rv?[fmt(r.qlike,4)]:[]),[r.selected?'kierunek':'',r.chosenLevel?'poziom':''].filter(Boolean).join(' + ')||'—'];
+  $('table').innerHTML='<thead><tr>'+hdr.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>`<tr class="${r.id===a?'chosen':''}">${build(r).map(x=>'<td>'+esc(x)+'</td>').join('')}<td><button data-code="${esc(r.id)}" aria-label="Wybierz ${esc(r.id)}">Wybierz</button></td></tr>`).join('')+'</tbody>';
+  for(const btn of $('table').querySelectorAll('button'))btn.onclick=()=>{a=btn.dataset.code;draw();$('left').focus();$('kpis').scrollIntoView({block:'start'})};
+  $('csv').onclick=()=>{
+    const values=[['model','horyzont','trafienia','ocenione','planowane','trafnosc','zrownowazona','MCC',...(rv?['QLIKE']:[]),'wybor_kierunek',...(rv?['wybor_poziom']:[])],
+      ...rows.map(r=>[r.id,h,r.n?r.hits:null,r.n,17,r.accuracy,r.balanced,r.mcc,...(rv?[r.qlike]:[]),Number(r.selected),...(rv?[Number(r.chosenLevel)]:[])])];
+    const csv=values.map(entry=>entry.map(x=>x==null?'N/A':typeof x==='number'?String(x).replace('.',','):x).join(';')).join('\r\n');
+    const blob=new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),el=document.createElement('a');
+    el.href=url;el.download='US500_grudzien_'+h+'.csv';el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  };
+}
+$('reset').onclick=init;
+const full=db.inventory.filter(r=>r.available).length, required=db.overlap.filter(r=>r.required);
+$('nsource').textContent=full+' / 17 par plików';
+$('coverage').textContent=fmt(db.fresh,0)+' nowych par kwotowań M1. '+(full<17?'Dla '+(17-full)+' terminów brakuje przynajmniej jednej strony rynku. ':'Dostępne są wszystkie pary dzienne. ')+'Dla horyzontu 20 sesji okres kończy się przed pierwszą możliwą oceną.';
+$('auditText').textContent=required.length+' wspólnych sesji z przełomu listopada i grudnia oraz '+(db.overlap.length-required.length)+' dodatkowe dni kontrolne. Łącznie '+fmt(db.overlap.reduce((a,b)=>a+b.pairs,0),0)+' par historycznych i '+fmt(db.checks,0)+' porównań z poprzednim badaniem.';
+$('inventory').innerHTML='<thead><tr><th>Termin</th><th>BID</th><th>ASK</th><th>Para</th></tr></thead><tbody>'+db.inventory.map((r,i)=>'<tr><td>'+dayLabel(i)+'</td><td>'+(r.BID?'Tak':'Brak')+'</td><td>'+(r.ASK?'Tak':'Brak')+'</td><td>'+(r.available?'Dostępna':'Brak')+'</td></tr>').join('')+'</tbody>';
+init();
+document.documentElement.dataset.ready='true';
+</script></body></html>
+
