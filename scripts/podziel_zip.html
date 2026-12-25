@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>US500 · Podziel ZIP na mniejsze części</title>
+<style>body{margin:8% auto;max-width:680px;background:#f5f7fb;color:#14243a;font:17px/1.5 system-ui;padding:20px}main{background:white;border:1px solid #dfe5ec;border-radius:20px;padding:clamp(18px,4vw,36px)}h1{line-height:1.2;font-size:30px}small{color:#147365;font-weight:650}input{width:100%;margin:12px 0}a,input::file-selector-button{display:inline-block;background:#0b6863;color:white;padding:11px 15px;border:none;border-radius:9px;cursor:pointer;text-decoration:none;margin:5px 8px 5px 0;font:inherit;word-break:break-all}a.done{background:#50647a}div{margin-top:12px}#state{font-size:15px}</style>
+<main><small>ALPHA FOUNDRY / US500 · OFFLINE</small><h1>Podziel duże pliki ZIP</h1>
+<p>Wybierz oba archiwa BID i ASK. Program utworzy części do 28 MB. Wszystkie operacje odbywają się na Twoim urządzeniu. Pliki źródłowe pozostaną bez zmian.</p>
+<input type="file" id="file" accept=".zip" multiple>
+<div id="state" role="status">Czekam na pliki.</div><div id="parts"></div>
+<p>Kliknij kolejno każdy zielony przycisk. Do rozmowy dołącz wszystkie pobrane części ZIP, bez rozpakowywania.</p></main>
+<script>
+const input=document.querySelector('#file'), parts=document.querySelector('#parts'), statusBox=document.querySelector('#state');
+const lut=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let t=0;t<8;t++)c=c&1?(c>>>1)^0xedb88320:c>>>1;return c>>>0});
+const urls=[];
+function pack(data,name){
+ const b=new TextEncoder().encode(name);let crc=-1;
+ for(let i=0;i<data.length;i++)crc=(crc>>>8)^lut[(crc^data[i])&255];crc=(~crc)>>>0;
+ const n=data.length,L=30+b.length,C=46+b.length;
+ const local=new Uint8Array(L),central=new Uint8Array(C),end=new Uint8Array(22);
+ function header(a){const v=new DataView(a.buffer);return (i,x,l=2)=>l===4?v.setUint32(i,x,true):v.setUint16(i,x,true)}
+ const s=header(local),t=header(central),e=header(end);
+ s(0,0x04034b50,4);s(4,20);s(12,33);s(14,crc,4);s(18,n,4);s(22,n,4);s(26,b.length);local.set(b,30);
+ t(0,0x02014b50,4);t(4,20);central.set(local.subarray(4,30),6);central.set(b,46);
+ e(0,0x06054b50,4);e(8,1);e(10,1);e(12,C,4);e(16,L+n,4);
+ return new Blob([local,data,central,end],{type:'application/zip'});
+}
+input.addEventListener('change',async()=>{
+ input.disabled=true;parts.textContent='';urls.splice(0).forEach(u=>URL.revokeObjectURL(u));
+ try{
+ const files=[...input.files];let seen=new Set(),total=0;
+ for(const f of files){
+ const tag=/bid/i.test(f.name)?'BID':/ask/i.test(f.name)?'ASK':null;
+ if(!tag||seen.has(tag)||!f.size||!f.name.toLowerCase().endsWith('.zip'))throw new Error('Wybierz po jednym pliku ZIP z BID i ASK w nazwie.');
+ seen.add(tag);const step=27000000, n=Math.ceil(f.size/step);
+ const group=document.createElement('div');parts.appendChild(group);
+ for(let i=1;i<=n;i++){
+  const name='US500_'+tag+'_'+String(i).padStart(3,'0')+'_z_'+String(n).padStart(3,'0');
+  statusBox.textContent='Tworzę część '+i+' z '+n+' · '+tag;
+  const buf=await f.slice(step*(i-1),step*i).arrayBuffer(),blob=pack(new Uint8Array(buf),name+'.part');
+  const a=document.createElement('a');a.textContent='Pobierz '+tag+' '+i+' / '+n;a.download=name+'.zip';a.href=URL.createObjectURL(blob);
+  a.onclick=()=>a.classList.add('done');urls.push(a.href);group.appendChild(a);total++;
+ }}
+ statusBox.textContent='Liczba gotowych części wynosi '+total+'. Możesz je teraz pobrać.';
+ } catch(e){statusBox.textContent=e.message}finally{input.disabled=false}
+});
+</script></html>

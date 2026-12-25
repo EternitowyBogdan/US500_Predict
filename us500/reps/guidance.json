@@ -1,0 +1,362 @@
+[
+  {
+    "id": "T01",
+    "name": "Śledzenie Kalmana",
+    "field": "Nawigacja",
+    "title": "An introduction to Stone Soup: using the Kalman filter",
+    "url": "https://stonesoup.readthedocs.io/en/latest/auto_tutorials/01_KalmanFilterTutorial.html",
+    "evidence": "Wzmocnienie Kalmana określa, jak skorygować prognozę po pomiarze.",
+    "idea": "Odzyskać ruch z zakłóconego pomiaru.",
+    "adaptation": "Filtr położenia i prędkości śledzi ostatnie 32 zmiany ceny. Mierzę dryf, innowację i błąd położenia."
+  },
+  {
+    "id": "T02",
+    "name": "Śledzenie manewrów IMM",
+    "field": "Nawigacja",
+    "title": "Tracking Maneuvering Targets",
+    "url": "https://www.mathworks.com/help/fusion/ug/tracking-maneuvering-targets.html",
+    "evidence": "Przykład łączy modele ruchu przy odcinkach stałej prędkości, skrętu i przyspieszenia.",
+    "idea": "Wykryć przełączenie między dryfem i manewrem.",
+    "adaptation": "Dwa modele tempa o różnym tłumieniu mieszają poprzednie stany i aktualizują szanse na podstawie błędu."
+  },
+  {
+    "id": "T03",
+    "name": "Filtr cząsteczkowy",
+    "field": "Nawigacja",
+    "title": "Sampling methods: particle filter",
+    "url": "https://stonesoup.readthedocs.io/en/latest/auto_tutorials/04_ParticleFilter.html",
+    "evidence": "Filtr przypisuje wagi możliwym stanom i ponownie próbkuje.",
+    "idea": "Zachować rozkład równoległych trajektorii.",
+    "adaptation": "Bank 16 hipotez dryfu z przebudową według wiarygodności pomiaru zwrotu."
+  },
+  {
+    "id": "T04",
+    "name": "Asocjacja pomiarów PDA",
+    "field": "Nawigacja",
+    "title": "Probabilistic data association tutorial",
+    "url": "https://stonesoup.readthedocs.io/en/latest/auto_tutorials/07_PDATutorial.html",
+    "evidence": "Każdy pomiar otrzymuje prawdopodobieństwo przypisania do celu.",
+    "idea": "Oddzielić obserwację celu od zakłóceń.",
+    "adaptation": "Otwieram bramkę wokół przewidywanego położenia dla OHLC i dopuszczam brak trafienia."
+  },
+  {
+    "id": "T05",
+    "name": "Regulator PID",
+    "field": "Robotyka",
+    "title": "The PID Controller & Theory Explained",
+    "url": "https://www.ni.com/en/shop/labview/pid-theory-explained.html",
+    "evidence": "Sterowanie korzysta z bieżącego błędu, jego całki i pochodnej.",
+    "idea": "Sprawdzić sprzężenie zwrotne wokół ruchomej równowagi.",
+    "adaptation": "Odchylenie od średniej kroczącej traktuję jako błąd sterowania i liczę sygnał korekty."
+  },
+  {
+    "id": "T06",
+    "name": "Sterowanie Stanley",
+    "field": "Robotyka",
+    "title": "Stanley: The Robot that Won the DARPA Grand Challenge",
+    "url": "https://robots.stanford.edu/papers/thrun.stanley05.pdf",
+    "evidence": "Kontroler łączy błąd kąta z odchyleniem poprzecznym względem toru.",
+    "idea": "Zmierzyć potrzebną zmianę toru.",
+    "adaptation": "Kąt i odchylenie ostatniego ruchu porównuję z lokalną linią regresji."
+  },
+  {
+    "id": "T07",
+    "name": "Pure Pursuit",
+    "field": "Robotyka",
+    "title": "Implementation of the Pure Pursuit Path Tracking Algorithm",
+    "url": "https://www.ri.cmu.edu/pub_files/pub3/coulter_r_craig_1992_1/coulter_r_craig_1992_1.pdf",
+    "evidence": "Śledzenie drogi dobiera krzywiznę do punktu wyprzedzenia.",
+    "idea": "Ocenić drogę do odzyskania trendu.",
+    "adaptation": "Punkt docelowy ekstrapoluję z poprzednich M5. Liczę krzywiznę łuku przy aktualnym kącie."
+  },
+  {
+    "id": "T08",
+    "name": "Okno dynamiczne DWA",
+    "field": "Robotyka",
+    "title": "The Dynamic Window Approach to Collision Avoidance",
+    "url": "https://www.ri.cmu.edu/publications/the-dynamic-window-approach-to-collision-avoidance/",
+    "evidence": "Algorytm wynika z dynamiki ruchu robota mobilnego.",
+    "idea": "Znaleźć kierunek z miejscem na wyhamowanie.",
+    "adaptation": "Wśród osiągalnych prędkości oceniam dystans do granicy poprzedniego zakresu i koszt zmiany prędkości."
+  },
+  {
+    "id": "T09",
+    "name": "Pola potencjalne",
+    "field": "Robotyka",
+    "title": "10.6. Virtual Potential Fields",
+    "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/",
+    "evidence": "Pole przyciąga do celu i odpycha od przeszkód.",
+    "idea": "Odwzorować strefy oporu.",
+    "adaptation": "Środek przedziału przyciąga, lokalne szczyty i dołki odpychają odwrotnie do kwadratu odległości."
+  },
+  {
+    "id": "T10",
+    "name": "Regulator LQR",
+    "field": "Robotyka",
+    "title": "Underactuated Robotics · Linear Quadratic Regulators",
+    "url": "https://underactuated.mit.edu/lqr.html",
+    "evidence": "Liniowo-kwadratowa regulacja wykorzystuje równanie Riccatiego.",
+    "idea": "Zbalansować błąd położenia i wysiłek.",
+    "adaptation": "Równanie Riccatiego dla podwójnego integratora daje koszt i korektę powrotu do środka."
+  },
+  {
+    "id": "T11",
+    "name": "Sterowanie ślizgowe",
+    "field": "Robotyka",
+    "title": "Sliding Mode Control",
+    "url": "https://www.mathworks.com/help/slcontrol/ug/design-sliding-mode-control-reaching-law.html",
+    "evidence": "Projekt obejmuje powierzchnię ślizgową i prawo dochodzenia.",
+    "idea": "Wykryć niestabilność regulacji.",
+    "adaptation": "Wyznaczam przejścia przez powierzchnię odchylenia i prędkości oraz nasyconą korektę."
+  },
+  {
+    "id": "T12",
+    "name": "Dwa zasobniki żetonów",
+    "field": "Sieci komputerowe",
+    "title": "RFC 2697 · A Single Rate Three Color Marker",
+    "url": "https://www.rfc-editor.org/rfc/rfc2697.txt",
+    "evidence": "Dwa zasobniki mają wspólne tempo uzupełniania.",
+    "idea": "Zmierzyć wyczerpanie rezerwy na duże ruchy.",
+    "adaptation": "Ruch zużywa wspólną rezerwę dopuszczalnych zmian. Liczę niedobory i znak nadmiarowych zmian."
+  },
+  {
+    "id": "T13",
+    "name": "TCP Reno",
+    "field": "Sieci komputerowe",
+    "title": "RFC 5681 · TCP Congestion Control",
+    "url": "https://www.rfc-editor.org/rfc/rfc5681.txt",
+    "evidence": "Unikanie przeciążenia łączy addytywny wzrost z multiplikatywnym spadkiem.",
+    "idea": "Zmierzyć trwałość ruchu według dostępnej przepustowości.",
+    "adaptation": "Dwa okna dla kierunków zwiększają się po potwierdzeniu i kurczą po zmianie znaku."
+  },
+  {
+    "id": "T14",
+    "name": "TCP CUBIC",
+    "field": "Sieci komputerowe",
+    "title": "RFC 9438 · CUBIC for Fast and Long-Distance Networks",
+    "url": "https://www.rfc-editor.org/rfc/rfc9438.txt",
+    "evidence": "Tempo wzrostu okna wyznacza funkcja trzeciego stopnia.",
+    "idea": "Badać asymetrię odbudowy po szoku.",
+    "adaptation": "Po zdarzeniu dużej zmienności okno wraca do zapamiętanego maksimum po torze sześciennym."
+  },
+  {
+    "id": "T15",
+    "name": "Zegar retransmisji",
+    "field": "Sieci komputerowe",
+    "title": "RFC 6298 · Computing TCP's Retransmission Timer",
+    "url": "https://www.rfc-editor.org/rfc/rfc6298.txt",
+    "evidence": "Timer zależy od wygładzonego RTT i jego zmienności.",
+    "idea": "Rozpoznać nietypowe oczekiwanie na kolejny impuls.",
+    "adaptation": "Mierzę odstępy między większymi ruchami i pozostały czas do przekroczenia adaptacyjnego limitu."
+  },
+  {
+    "id": "T16",
+    "name": "Wczesne odrzucanie RED",
+    "field": "Sieci komputerowe",
+    "title": "RFC 2309 · Recommendations on Queue Management and Congestion Avoidance in the Internet",
+    "url": "https://www.rfc-editor.org/rfc/rfc2309.txt",
+    "evidence": "Prawdopodobieństwo odrzucenia zależy od średniego zapełnienia kolejki.",
+    "idea": "Wykryć narastającą presję przed nasyceniem.",
+    "adaptation": "Zwroty odkładają pracę w buforze. Powyżej progów redukuję oczekiwane przyjęcia ruchu."
+  },
+  {
+    "id": "T17",
+    "name": "Kontrola opóźnień CoDel",
+    "field": "Sieci komputerowe",
+    "title": "RFC 8289 · Controlled Delay Active Queue Management",
+    "url": "https://www.rfc-editor.org/rfc/rfc8289.txt",
+    "evidence": "Lokalne minimum służy wykrywaniu utrzymującego się przeciążenia.",
+    "idea": "Rozdzielić chwilowy skok i trwały zastój.",
+    "adaptation": "Mierzę wiek kolejki zmian po stałej obsłudze i minimalny wiek w ostatnim oknie."
+  },
+  {
+    "id": "T18",
+    "name": "Deficit Round Robin",
+    "field": "Sieci komputerowe",
+    "title": "Deficit Round Robin",
+    "url": "https://www.cs.emory.edu/~cheung/Courses/558/Syllabus/11-Fairness/DDR.html",
+    "evidence": "Kolejki otrzymują kwant i przenoszą niewykorzystaną część.",
+    "idea": "Ocenić zaległości skokowych przepływów.",
+    "adaptation": "Zamieniam rozmiary ruchów na pakiety. Osobne kredyty obsługi obu stron zmieniają się cyklicznie."
+  },
+  {
+    "id": "T19",
+    "name": "Współdzielenie GPS",
+    "field": "Sieci komputerowe",
+    "title": "RFC 7806 · On Queuing, Marking, and Dropping",
+    "url": "https://www.rfc-editor.org/rfc/rfc7806.txt",
+    "evidence": "Przepustowość jest dzielona między równolegle obsługiwane przepływy.",
+    "idea": "Porównać obciążenie dwóch strumieni.",
+    "adaptation": "Ciągły bufor dla wzrostów i spadków natychmiast przekazuje niewykorzystaną przepustowość drugiej stronie."
+  },
+  {
+    "id": "T20",
+    "name": "Algorytm Trickle",
+    "field": "Sieci komputerowe",
+    "title": "RFC 6206 · The Trickle Algorithm",
+    "url": "https://www.rfc-editor.org/rfc/rfc6206.txt",
+    "evidence": "Próg redundancji i adaptacyjny interwał ograniczają powtórzenia komunikatów.",
+    "idea": "Ocenić, kiedy potwierdzenia przestają wnosić informację.",
+    "adaptation": "Kolejne potwierdzenia kierunku wydłużają interwał, sprzeczność resetuje emisje."
+  },
+  {
+    "id": "T21",
+    "name": "Kontrola DCTCP",
+    "field": "Sieci komputerowe",
+    "title": "RFC 8257 · Data Center TCP",
+    "url": "https://www.rfc-editor.org/rfc/rfc8257.txt",
+    "evidence": "Sterownik ocenia udział bajtów napotykających przeciążenie.",
+    "idea": "Oszacować natężenie stresu zamiast jednego alarmu.",
+    "adaptation": "W grupach świec liczę udział bezwzględnego ruchu na świecach o dużym zakresie i proporcjonalną korektę okna."
+  },
+  {
+    "id": "T22",
+    "name": "Karta CUSUM",
+    "field": "Kontrola jakości",
+    "title": "NIST 6.3.2.3. CUSUM Control Charts",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm",
+    "evidence": "Suma skumulowana poprawia wykrywanie małych odchyleń średniej.",
+    "idea": "Zidentyfikować drobne przesunięcie procesu.",
+    "adaptation": "Dwie jednostronne akumulacje z martwą strefą dla ruchów cen."
+  },
+  {
+    "id": "T23",
+    "name": "Reguły Western Electric",
+    "field": "Kontrola jakości",
+    "title": "NIST 6.3.2. What are Variables Control Charts?",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+    "evidence": "Reguły WECO uruchamiają alarmy dla serii i skrajnych odchyleń.",
+    "idea": "Odróżnić przypadkową zmienność od serii odchyleń.",
+    "adaptation": "Mierzę skupienie przekroczeń progów jednego, dwóch i trzech odchyleń po jednej stronie."
+  },
+  {
+    "id": "T24",
+    "name": "Karta Hotellinga T²",
+    "field": "Kontrola jakości",
+    "title": "NIST 6.3.4.1. Hotelling Control Charts",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc341.htm",
+    "evidence": "Statystyka uwzględnia kowariancję wielowymiarowego pomiaru.",
+    "idea": "Wykryć nietypową kombinację parametrów.",
+    "adaptation": "Mierzę odległość ruchu i zakresu M5 od wcześniejszej elipsy kowariancji."
+  },
+  {
+    "id": "T25",
+    "name": "Próbkowanie sekwencyjne",
+    "field": "Kontrola jakości",
+    "title": "NIST 6.2.6. What is a Sequential Sampling Plan?",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc26.htm",
+    "evidence": "Badanie jest kontynuowane pomiędzy równoległymi granicami.",
+    "idea": "Badać czas potrzebny do rozstrzygnięcia przewagi kierunku.",
+    "adaptation": "Po każdym znaku aktualizuję iloraz wiarygodności dwóch hipotez i czas przekroczenia bariery."
+  },
+  {
+    "id": "T26",
+    "name": "Odbiór dwustopniowy",
+    "field": "Kontrola jakości",
+    "title": "NIST 6.2.2. What kinds of Lot Acceptance Sampling Plans (LASPs) are there?",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc22.htm",
+    "evidence": "Po pierwszej próbie możliwe jest przyjęcie, odrzucenie lub druga próba.",
+    "idea": "Mierzyć zgodność kolejnych serii.",
+    "adaptation": "Testuję partię świec pod kątem dużych ruchów przeciwnych, druga partia rozstrzyga wynik graniczny."
+  },
+  {
+    "id": "T27",
+    "name": "Zliczanie Rainflow",
+    "field": "Mechanika materiałów",
+    "title": "rainflow · Rainflow counts for fatigue analysis",
+    "url": "https://www.mathworks.com/help/signal/ref/rainflow.html",
+    "evidence": "Zmęczenie analizuje się przez cykle między zwrotami obciążenia.",
+    "idea": "Porównać zmęczenie ścieżki z niezamkniętym cyklem.",
+    "adaptation": "Łączę odwrócenia indeksu w cykle i mierzę skumulowane uszkodzenia sześcianem amplitudy."
+  },
+  {
+    "id": "T28",
+    "name": "Lepkosprężystość",
+    "field": "Mechanika materiałów",
+    "title": "Applied Mechanics of Solids · Small Strain Viscoelastic Materials",
+    "url": "https://solidmechanics.org/Text/Chapter3_6/Chapter3_6.php",
+    "evidence": "Układy sprężyn i tłumików naśladują relację naprężenie–odkształcenie.",
+    "idea": "Wykryć opóźniony powrót po zmianie obciążenia.",
+    "adaptation": "Wymuszam ruch dwóch elementów relaksacyjnych zwrotem M5 i mierzę opóźnione odkształcenie oraz dyssypację."
+  },
+  {
+    "id": "T29",
+    "name": "Przekaźnik z histerezą",
+    "field": "Automatyka",
+    "title": "Modelica.Blocks.Logical.Hysteresis",
+    "url": "https://doc.modelica.org/om/Modelica.Blocks.Logical.Hysteresis.html",
+    "evidence": "Stan przekaźnika zależy od przekroczenia progów przełączania.",
+    "idea": "Odróżnić identyczne położenia osiągnięte innymi drogami.",
+    "adaptation": "Bank przekaźników o rozdzielonych progach zachowuje pamięć ostatniego przekroczenia przez skumulowany ruch."
+  },
+  {
+    "id": "T30",
+    "name": "Sieć Echo State",
+    "field": "Uczenie maszynowe",
+    "title": "A quick start to ReservoirPy",
+    "url": "https://reservoirpy.readthedocs.io/en/latest/user_guide/quickstart.html",
+    "evidence": "Sieć wykorzystuje rekurencyjny rezerwuar oraz dopasowywaną warstwę wyjścia.",
+    "idea": "Przenieść historię na nieliniowy stan z zanikającą pamięcią.",
+    "adaptation": "Osiem neuronów w pierścieniu aktualizuje pamięć kolejnych ruchów i zakresów w oknie."
+  },
+  {
+    "id": "T31",
+    "name": "Extreme Learning Machine",
+    "field": "Uczenie maszynowe",
+    "title": "Extreme learning machine: Theory and applications",
+    "url": "https://www.extreme-learning-machines.org/pdf/ELM-NC-2006.pdf",
+    "evidence": "Losowe węzły ukryte umożliwiają osobne dopasowanie wag wyjściowych.",
+    "idea": "Wydobyć nieliniowe interakcje bez treningu warstwy ukrytej.",
+    "adaptation": "Losowa warstwa nieliniowa przekształca zwroty, zakresy i kształty poprzednich świec."
+  },
+  {
+    "id": "T32",
+    "name": "Losowe cechy Fouriera",
+    "field": "Uczenie maszynowe",
+    "title": "Random Features for Large-Scale Kernel Machines",
+    "url": "https://people.eecs.berkeley.edu/~brecht/papers/07.rah.rec.nips.pdf",
+    "evidence": "Losowanie sinusoid z widma przybliża jądro.",
+    "idea": "Przybliżyć regresję jądrową.",
+    "adaptation": "Cechy cosinusowe z losowymi fazami kodują podobieństwo trajektorii ruchów."
+  },
+  {
+    "id": "T33",
+    "name": "Random Ferns",
+    "field": "Widzenie komputerowe",
+    "title": "Fast Keypoint Recognition in Ten Lines of Code",
+    "url": "https://www.epfl.ch/labs/cvlab/wp-content/uploads/2018/08/OzuysalFL07.pdf",
+    "evidence": "Grupy binarnych testów opisują łatkę obrazu.",
+    "idea": "Wykryć układy odporne na skalę ceny.",
+    "adaptation": "Porównania historycznych punktów ceny tworzą słowa binarne, kodowane przez wskaźniki przynależności."
+  },
+  {
+    "id": "T34",
+    "name": "Sieć radialna RBF",
+    "field": "Uczenie maszynowe",
+    "title": "Radial Basis Function Network (RBFN) Tutorial",
+    "url": "https://mccormickml.com/2013/08/15/radial-basis-function-network-rbfn-tutorial/",
+    "evidence": "Aktywacja neuronu zależy od odległości od centrum.",
+    "idea": "Interpolować prognozę według podobieństwa trajektorii.",
+    "adaptation": "Neurony Gaussa mierzą zgodność z prototypami ruchu, odbicia i zastoju."
+  },
+  {
+    "id": "T35",
+    "name": "Programowanie dynamiczne",
+    "field": "Robotyka",
+    "title": "Underactuated Robotics · Dynamic Programming",
+    "url": "https://underactuated.mit.edu/dp.html",
+    "evidence": "Równanie Bellmana określa minimalny koszt dalszy.",
+    "idea": "Ocenić koszt przejścia do przeciwnego reżimu.",
+    "adaptation": "Wyznaczam najtańsze ścieżki ukrytego kierunku z karą za zmianę stanu i kosztem niedopasowania."
+  },
+  {
+    "id": "T36",
+    "name": "Filtr zegara NTP",
+    "field": "Sieci komputerowe",
+    "title": "RFC 5905 · Network Time Protocol Version 4: Protocol and Algorithms Specification",
+    "url": "https://www.rfc-editor.org/rfc/rfc5905.txt",
+    "evidence": "Filtr wykorzystuje opóźnienie, przesunięcie, dyspersję oraz jitter.",
+    "idea": "Znaleźć obserwację odniesienia o niskim szumie.",
+    "adaptation": "Zakres świecy traktuję jako opóźnienie. Mierzę przesunięcie względem najmniej zakłóconego odczytu i rozrzut."
+  }
+]

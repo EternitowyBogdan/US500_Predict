@@ -1,0 +1,282 @@
+[
+  {
+    "id": "S01",
+    "name": "YIN",
+    "field": "Akustyka mowy",
+    "idea": "Wyszukiwanie okresu na podstawie podobieństwa opóźnionych próbek.",
+    "adaptation": "W 128 zmianach logarytmu SPX szukamy opóźnienia o niskiej znormalizowanej różnicy. Cechy kodują okres, głębokość minimum i dawne przyrosty z odpowiadającej fazy.",
+    "url": "https://librosa.org/doc/0.11.0/generated/librosa.yin.html",
+    "title": "librosa.yin — librosa 0.11.0 documentation",
+    "evidence": "YIN wybiera pierwsze minimum poniżej progu, a następnie doprecyzowuje okres. Wersja SPX używa całkowitych opóźnień."
+  },
+  {
+    "id": "S02",
+    "name": "Predykcja liniowa Burga",
+    "field": "Kodowanie mowy",
+    "idea": "Odtwarzanie kolejnej próbki z krótkiej historii za pomocą filtra liniowego.",
+    "adaptation": "Rekurencja Burga wyznacza sześć współczynników z 64 zwrotów. Dołączamy ekstrapolację o próbkę i błąd dopasowania.",
+    "url": "https://librosa.org/doc/0.11.0/generated/librosa.lpc.html",
+    "title": "librosa.lpc — librosa 0.11.0 documentation",
+    "evidence": "Dokumentacja opisuje estymację współczynników filtra metodą Burga, rozwinięciem podejścia Yule’a–Walkera."
+  },
+  {
+    "id": "S03",
+    "name": "Współczynniki MFCC",
+    "field": "Rozpoznawanie mowy",
+    "idea": "Opis obwiedni widma za pomocą skali percepcyjnej i transformacji kosinusowej.",
+    "adaptation": "Przeliczamy 128 zwrotów na widmo mocy, 14 trójkątnych pasm mel i 8 współczynników DCT. Skala akustyczna jest umowna.",
+    "url": "https://librosa.org/doc/0.11.0/generated/librosa.feature.mfcc.html",
+    "title": "librosa.feature.mfcc — librosa 0.11.0 documentation",
+    "evidence": "Funkcja wyznacza współczynniki mel-cepstralne z domyślną DCT typu II."
+  },
+  {
+    "id": "S04",
+    "name": "Separacja HPSS",
+    "field": "Analiza muzyki",
+    "idea": "Oddzielenie długotrwałych składowych harmonicznych od krótkich impulsów.",
+    "adaptation": "Z widma kolejnych fragmentów po 32 zwroty tworzymy dwie maski medianowe i mierzymy energię oraz kierunek obu składowych.",
+    "url": "https://librosa.org/doc/0.11.0/generated/librosa.decompose.hpss.html",
+    "title": "librosa.decompose.hpss — librosa 0.11.0 documentation",
+    "evidence": "Filtracja medianowa dzieli spektrogram na część harmoniczną i perkusyjną."
+  },
+  {
+    "id": "S05",
+    "name": "Detekcja ataku dźwięku",
+    "field": "Akustyka muzyczna",
+    "idea": "Wzrost energii w nowych pasmach zapowiada pojawienie się dźwięku.",
+    "adaptation": "Z kolejnych krótkich widm logarytmicznych zwrotów liczymy wyłącznie dodatnie zmiany względem lokalnego maksimum z poprzedniej ramki.",
+    "url": "https://librosa.org/doc/0.11.0/generated/librosa.onset.onset_strength.html",
+    "title": "librosa.onset.onset_strength — librosa 0.11.0 documentation",
+    "evidence": "Opis siły początku dźwięku wykorzystuje strumień widmowy oraz filtrowanie maksimum wzdłuż osi częstotliwości."
+  },
+  {
+    "id": "S06",
+    "name": "Energia Teagera–Kaisera",
+    "field": "Elektromiografia",
+    "idea": "Nieliniowy operator trzech próbek wzmacnia nagłe zmiany aktywności.",
+    "adaptation": "Od kwadratu środkowego zwrotu odejmujemy iloczyn sąsiadów. Ostatnie centrum leży o świecę wstecz. Mierzymy energię i jej składową ze znakiem.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2945630/",
+    "title": "Teager–Kaiser energy operator signal conditioning improves EMG onset detection - PMC",
+    "evidence": "W badaniu mięśni sprawdzono, czy kondycjonowanie sygnału przez TKEO poprawia detekcję początku aktywacji."
+  },
+  {
+    "id": "S07",
+    "name": "Filtr dopasowany do świergotu",
+    "field": "Radiolokacja",
+    "idea": "Wykrywanie założonego impulsu na tle szumu przez dopasowanie wzorca.",
+    "adaptation": "Dopasowujemy zespolony wzorzec liniowo rosnącej częstotliwości do nakładających się odcinków 32 zwrotów. Zapisujemy fazę, siłę i wiek dopasowania.",
+    "url": "https://www.mathworks.com/help/phased/ug/matched-filtering.html",
+    "title": "Matched Filtering - MATLAB & Simulink",
+    "evidence": "Filtr dopasowany wykorzystuje odwróconą w czasie i sprzężoną kopię sygnału."
+  },
+  {
+    "id": "S08",
+    "name": "Detektor CA-CFAR",
+    "field": "Radiolokacja",
+    "idea": "Lokalny poziom szumu wyznacza ruchomy próg wykrycia obiektu.",
+    "adaptation": "Porównujemy kwadrat zwrotu z 32 starszymi próbkami energii, z trzema świecami odstępu. Używamy tylko przeszłości i zliczamy alarmy. Nominalne 1% nie jest gwarancją dla SPX.",
+    "url": "https://www.mathworks.com/help/phased/ug/constant-false-alarm-rate-cfar-detection.html",
+    "title": "Constant False Alarm Rate (CFAR) Detection - MATLAB & Simulink",
+    "evidence": "Komórki ochronne zmniejszają przeciekanie wykrywanego sygnału do próbek służących do estymacji szumu."
+  },
+  {
+    "id": "S09",
+    "name": "Wyzwalacz STA/LTA",
+    "field": "Sejsmologia",
+    "idea": "Wzrost stosunku krótkiej i długiej średniej energii wykrywa nadejście fali.",
+    "adaptation": "Z kwadratów zwrotów obliczamy relację średnich z 6 i 64 próbek, jej zmianę, szczyt i znak krótkiego ruchu.",
+    "url": "https://docs.obspy.org/packages/autogen/obspy.signal.trigger.classic_sta_lta.html",
+    "title": "obspy.signal.trigger.classic_sta_lta — ObsPy 1.5.2 documentation",
+    "evidence": "ObsPy rozróżnia długości krótkiego i długiego okna wyrażone w próbkach śladu sejsmicznego."
+  },
+  {
+    "id": "S10",
+    "name": "Detektor Maedy",
+    "field": "Sejsmologia",
+    "idea": "Wyszukiwanie punktu zmiany przez rozdzielenie próbki na dwa przedziały o różnych wariancjach.",
+    "adaptation": "W 64 zwrotach znajdujemy podział minimalizujący kryterium Maedy. Mierzymy czas od zmiany, różnicę średnich i stosunek wariancji.",
+    "url": "https://docs.obspy.org/packages/autogen/obspy.signal.trigger.aic_simple.html",
+    "title": "obspy.signal.trigger.aic_simple — ObsPy 1.5.2 documentation",
+    "evidence": "AIC Maedy sumuje logarytmy wariancji obu odcinków z wagami zależnymi od miejsca podziału."
+  },
+  {
+    "id": "S11",
+    "name": "Polaryzacja Flinna",
+    "field": "Sejsmologia trójskładowa",
+    "idea": "Analiza kierunku dominującego ruchu i geometrii jego rozproszenia.",
+    "adaptation": "Korpus i oba knoty M5 tworzą trzy kanały. W oknie 48 świec badamy główną oś, prostoliniowość i płaskość chmury.",
+    "url": "https://docs.obspy.org/packages/autogen/obspy.signal.polarization.flinn.html",
+    "title": "obspy.signal.polarization.flinn — ObsPy 1.5.2 documentation",
+    "evidence": "Metoda Flinna odtwarza orientację i geometrię ruchu przez rozkład na wektory własne."
+  },
+  {
+    "id": "S12",
+    "name": "Sygnał analityczny Hilberta",
+    "field": "Demodulacja",
+    "idea": "Oddzielenie obwiedni, fazy i chwilowej częstotliwości sygnału.",
+    "adaptation": "Stosujemy okno Hanninga do 64 zwrotów, mierząc fazę i częstotliwość pięć próbek przed prawą krawędzią okna, bez próbek przyszłych.",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html",
+    "title": "hilbert — SciPy v1.18.0 Manual",
+    "evidence": "Przykład SciPy odtwarza obwiednię amplitudy i częstotliwość chwilową sygnału modulowanego."
+  },
+  {
+    "id": "S13",
+    "name": "Falka Morleta",
+    "field": "Analiza czasowo-częstotliwościowa",
+    "idea": "Lokalizacja krótkotrwałych oscylacji o różnych skalach.",
+    "adaptation": "Rzutujemy 128 zwrotów na cztery zespolone falki Morleta przesunięte w głąb historii. Zachowujemy część rzeczywistą i urojoną.",
+    "url": "https://pywavelets.readthedocs.io/en/latest/ref/cwt.html",
+    "title": "Continuous Wavelet Transform (CWT) — PyWavelets Documentation",
+    "evidence": "Ciągła transformacja falkowa pozwala dobierać pasmo i częstotliwość centralną zespolonej falki Morleta."
+  },
+  {
+    "id": "S14",
+    "name": "Piramida Haara",
+    "field": "Kompresja sygnałów",
+    "idea": "Rozdzielanie przybliżenia i szczegółów przez kolejne pary sum i różnic.",
+    "adaptation": "Dekompozycja 64 zwrotów na czterech poziomach daje ostatni współczynnik szczegółu i udział energii każdej skali.",
+    "url": "https://pywavelets.readthedocs.io/en/latest/ref/dwt-discrete-wavelet-transform.html",
+    "title": "Discrete Wavelet Transform (DWT) — PyWavelets Documentation",
+    "evidence": "Dokumentacja DWT przedstawia wielopoziomowy rozkład na przybliżenie i współczynniki szczegółowe."
+  },
+  {
+    "id": "S15",
+    "name": "Widmo wielookienne DPSS",
+    "field": "Analiza neurofizjologiczna",
+    "idea": "Estymacja widma z kilku ortogonalnych okien ograniczających przecieki widmowe.",
+    "adaptation": "Uśredniamy cztery widma 64 zwrotów i mierzymy dominujące pasmo, rozkład mocy oraz rozrzut między oknami.",
+    "url": "https://mne.tools/stable/generated/mne.time_frequency.psd_array_multitaper.html",
+    "title": "mne.time_frequency.psd_array_multitaper — MNE 1.13.2 documentation",
+    "evidence": "Biblioteka MNE używa okien DPSS do wielookiennej estymacji gęstości widmowej mocy."
+  },
+  {
+    "id": "S16",
+    "name": "Opóźnienie GCC-PHAT",
+    "field": "Lokalizacja akustyczna",
+    "idea": "Dopasowanie opóźnienia między dwoma kanałami poprzez korelację fazową.",
+    "adaptation": "Kanały tworzą zmiany kolejnych maksimów i minimów M5. W korelacji fazowej mierzymy opóźnienie szczytu i asymetrię po obu stronach zera.",
+    "url": "https://www.mathworks.com/help/phased/ref/gccphat.html",
+    "title": "gccphat - Generalized cross-correlation - MATLAB",
+    "evidence": "GCC-PHAT lokalizuje maksimum uogólnionej korelacji z transformacją fazową, aby wyznaczyć opóźnienie."
+  },
+  {
+    "id": "S17",
+    "name": "Funkcja niejednoznaczności",
+    "field": "Radar dopplerowski",
+    "idea": "Badanie podobieństwa fali do jej kopii przesuniętej w czasie i częstotliwości.",
+    "adaptation": "W 64 zwrotach badamy przekroje opóźnienie–częstotliwość dla czterech przesunięć i mierzymy siłę oraz położenie maksimum poza zerem.",
+    "url": "https://www.mathworks.com/help/phased/ref/ambgfun.html",
+    "title": "ambgfun - Ambiguity and crossambiguity function - MATLAB",
+    "evidence": "Definicja normalizuje moduł iloczynu przesuniętych sygnałów przez energię i uwzględnia przesunięcie dopplerowskie."
+  },
+  {
+    "id": "S18",
+    "name": "Filtr Savitzky’ego–Golaya",
+    "field": "Spektrometria",
+    "idea": "Oszacowanie lokalnych pochodnych przez dopasowanie wielomianu.",
+    "adaptation": "Na prawym brzegu 17 zamknięć wyznaczamy wartość, krzywiznę i trzecią pochodną wielomianu sześciennego oraz ekstrapolowany przyrost.",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.savgol_filter.html",
+    "title": "savgol_filter — SciPy v1.18.0 Manual",
+    "evidence": "W opisie filtra ustawiany jest stopień dopasowanego wielomianu i rząd pochodnej."
+  },
+  {
+    "id": "S19",
+    "name": "Filtr Wienera",
+    "field": "Odszumianie obrazu",
+    "idea": "Siła wygładzenia zmienia się wraz z lokalną wariancją.",
+    "adaptation": "Na 64 zamknięciach szacujemy tło jako średnią lokalnych wariancji. Używamy adaptacyjnej korekty, jej zmiany i rozproszenia.",
+    "url": "https://www.mathworks.com/help/images/ref/wiener2.html",
+    "title": "wiener2 - 2-D adaptive noise-removal filtering - MATLAB",
+    "evidence": "Filtr ogranicza wygładzenie w miejscach o dużej lokalnej wariancji."
+  },
+  {
+    "id": "S20",
+    "name": "Filtr bilateralny",
+    "field": "Obrazowanie cyfrowe",
+    "idea": "Łączenie odległości przestrzennej z podobieństwem jasności.",
+    "adaptation": "W oknie 24 świec nadajemy wagi zależne jednocześnie od wieku i odległości od obecnej ceny. Cechy opisują lokalny poziom, jego rozrzut i wiek.",
+    "url": "https://scikit-image.org/docs/stable/api/skimage.restoration.html",
+    "title": "skimage.restoration — skimage 0.26.0 documentation",
+    "evidence": "Filtr dwustronny łączy podobieństwo radiometryczne oraz odległość przestrzenną."
+  },
+  {
+    "id": "S21",
+    "name": "Transformacja top-hat",
+    "field": "Morfologia matematyczna",
+    "idea": "Wykrywanie wąskich dodatnich i ujemnych struktur względem lokalnego tła.",
+    "adaptation": "Otwarcie i domknięcie morfologiczne 64 cen z elementem długości 7 wskazuje krótkie skoki oraz dołki ponad tło.",
+    "url": "https://scikit-image.org/docs/stable/api/skimage.morphology.html",
+    "title": "skimage.morphology — skimage 0.26.0 documentation",
+    "evidence": "Biały top-hat to różnica obrazu i jego otwarcia morfologicznego, wydobywająca małe jasne struktury."
+  },
+  {
+    "id": "S22",
+    "name": "Transformacja Hougha",
+    "field": "Widzenie maszynowe",
+    "idea": "Głosowanie punktów za parametrami najlepiej widocznej prostej.",
+    "adaptation": "Ostatnie 32 ceny głosują w tablicy nachylenie–wyraz wolny. Odczytujemy kierunek, odległość, liczbę zgodnych punktów i asymetrię.",
+    "url": "https://scikit-image.org/docs/stable/auto_examples/edges/plot_line_hough_transform.html",
+    "title": "Straight line Hough transform — skimage 0.26.0 documentation",
+    "evidence": "Transformacja służy wykrywaniu linii na podstawie maksimów w akumulatorze."
+  },
+  {
+    "id": "S23",
+    "name": "Histogram gradientów HOG",
+    "field": "Rozpoznawanie sylwetek",
+    "idea": "Wzorzec krawędzi opisany rozkładem orientacji lokalnego gradientu.",
+    "adaptation": "Tworzymy obraz ostatnich 24 świec i ważymy osiem przedziałów orientacji siłą krawędzi w jednym znormalizowanym bloku.",
+    "url": "https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_hog.html",
+    "title": "Histogram of Oriented Gradients — skimage 0.26.0 documentation",
+    "evidence": "Procedura HOG wyznacza gradienty w dwóch kierunkach, histogramy oraz normalizację bloków."
+  },
+  {
+    "id": "S24",
+    "name": "Lokalne wzorce binarne LBP",
+    "field": "Klasyfikacja tekstur",
+    "idea": "Opis tekstury przez binarne porównania sąsiadów z centrum.",
+    "adaptation": "W obrazie 24 świec porównujemy osiem pikseli z centrum, licząc jedynki i przejścia między bitami po okręgu.",
+    "url": "https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_local_binary_pattern.html",
+    "title": "Local Binary Pattern for texture classification — skimage 0.26.0 documentation",
+    "evidence": "LBP porównuje punkty otaczające środkowy piksel z jego wartością, otrzymując binarne wyniki."
+  },
+  {
+    "id": "S25",
+    "name": "Detektor narożników Harrisa",
+    "field": "Widzenie maszynowe",
+    "idea": "Wykrywanie punktów o istotnych zmianach w dwóch kierunkach.",
+    "adaptation": "W obrazie 24 świec tworzymy tensor gradientów na sąsiedztwach 3 × 3. Zapisujemy najsilniejszą odpowiedź i jej położenie.",
+    "url": "https://docs.opencv.org/4.x/dc/d0d/tutorial_py_features_harris.html",
+    "title": "OpenCV: Harris Corner Detection",
+    "evidence": "Macierz Harrisa zawiera uśrednione iloczyny pochodnych obrazu w obu kierunkach."
+  },
+  {
+    "id": "S26",
+    "name": "Minimalizacja wariacji całkowitej",
+    "field": "Rekonstrukcja obrazów",
+    "idea": "Poszukiwanie odszumionego sygnału o niewielkiej sumie bezwzględnych różnic.",
+    "adaptation": "Wykonujemy 24 iteracje projekcji dualnej na 32 znormalizowanych zamknięciach. Mierzymy zmianę poziomu, liczbę skoków i wariację.",
+    "url": "https://scikit-image.org/docs/stable/auto_examples/filters/plot_denoise.html",
+    "title": "Denoising a picture — skimage 0.26.0 documentation",
+    "evidence": "Denoising przez wariację całkowitą daje płaskie obszary przedzielone wyraźnymi krawędziami."
+  },
+  {
+    "id": "S27",
+    "name": "Macierz współwystępowania GLCM",
+    "field": "Tekstury obrazów",
+    "idea": "Badanie par odcieni o stałym przesunięciu przestrzennym.",
+    "adaptation": "Kwantyzujemy obraz 24 świec do ośmiu poziomów. Z par przesuniętych o dwie świece wyznaczamy kontrast, jednorodność, energię i asymetrię.",
+    "url": "https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_glcm.html",
+    "title": "GLCM Texture Features — skimage 0.26.0 documentation",
+    "evidence": "GLCM jest histogramem wspólnego występowania szarości przy zadanym przesunięciu."
+  },
+  {
+    "id": "S28",
+    "name": "Przepływ Lucasa–Kanadego",
+    "field": "Analiza ruchu wideo",
+    "idea": "Estymacja wspólnego przesunięcia pikseli z lokalnych zmian obrazu.",
+    "adaptation": "Dwa kolejne obrazy po 24 świece na wspólnej skali tworzą parę klatek. Wyznaczamy wektor przesunięcia, błąd i uwarunkowanie dopasowania.",
+    "url": "https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html",
+    "title": "OpenCV: Optical Flow",
+    "evidence": "Lucas–Kanade zakłada podobny ruch sąsiednich pikseli i dopasowuje go metodą najmniejszych kwadratów."
+  }
+]

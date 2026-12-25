@@ -1,0 +1,282 @@
+[
+  {
+    "id": "E01",
+    "name": "Odpływ SCS-CN",
+    "field": "Hydrologia",
+    "idea": "Uchwycić chwilę, gdy napływ przekracza zdolność otoczenia do wchłaniania impulsu.",
+    "adaptation": "Wzrosty i spadki tworzą dwa osobne strumienie. Nadwyżka ruchu z 24 świec zależy od nasycenia w poprzednich 48.",
+    "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/scs-curve-number-loss-model",
+    "title": "SCS Curve Number Loss Model",
+    "evidence": "W modelu SCS odpływ pojawia się po wyczerpaniu straty początkowej zależnej od potencjalnej retencji."
+  },
+  {
+    "id": "E02",
+    "name": "Infiltracja Greena i Ampta",
+    "field": "Hydrologia",
+    "idea": "Ocenić, ile presji pozostało po stopniowym nasyceniu.",
+    "adaptation": "Dla obu znaków zmian symuluję malejącą przepustowość zależną od skumulowanego wchłaniania. Mierzę niewchłoniętą resztę.",
+    "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/green-and-ampt-loss-model",
+    "title": "Green and Ampt Loss Model",
+    "evidence": "Przepuszczalność, ssanie na froncie zwilżania i skumulowana infiltracja wpływają na straty."
+  },
+  {
+    "id": "E03",
+    "name": "Fala Muskingum",
+    "field": "Hydrologia",
+    "idea": "Sprawdzić, czy impuls narasta, czy już odpływa.",
+    "adaptation": "Oddzielnie opóźniam dodatni i ujemny ruch w równaniu ciągłości. Porównuję bieżącą zmianę z modelowanym odpływem.",
+    "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/channel-flow/muskingum-model",
+    "title": "Muskingum Model",
+    "evidence": "Model Muskingum wyznacza tłumienie za pomocą czasu przepływu i wag dopływu oraz odpływu."
+  },
+  {
+    "id": "E04",
+    "name": "Rezerwa topnienia śniegu",
+    "field": "Hydrologia śniegu",
+    "idea": "Zmierzyć uwalnianie nagromadzonego wcześniej ruchu przeciwnego.",
+    "adaptation": "Ujemne świece budują zapas rozładowywany przez dodatnie, drugi zbiornik pracuje odwrotnie. Mierzę rezerwy i różnicę uwolnionej presji.",
+    "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/snow-accumulation-and-melt/temperature-index-method",
+    "title": "Temperature Index Method",
+    "evidence": "Przy suchym topnieniu o ilości stopionego śniegu decyduje temperatura ponad poziomem bazowym."
+  },
+  {
+    "id": "E05",
+    "name": "Separacja Lyne’a i Hollicka",
+    "field": "Hydrologia",
+    "idea": "Odróżnić gwałtowny odpływ od utrzymującego się tła.",
+    "adaptation": "Jednokierunkowo rozdzielam skoki korpusów M5 od tła przepływu. Używam różnic części szybkich i powolnych oraz udziału skoku.",
+    "url": "https://rdrr.io/cran/hydrostats/man/baseflows.html",
+    "title": "baseflows: Measures of central tendency and baseflow via the... in hydrostats: Hydrologic Indices for Daily Time Series Data",
+    "evidence": "Dokumentacja opisuje filtr do cyfrowego wydzielenia przepływu podstawowego."
+  },
+  {
+    "id": "E06",
+    "name": "Hydrograf Clarka",
+    "field": "Hydrologia",
+    "idea": "Sprawdzić, czy ruch rozchodzi się z różnymi opóźnieniami i podlega retencji.",
+    "adaptation": "Rozkład czasów dotarcia rozprasza presję z dwunastu świec, po czym zbiornik ją tłumi. Mierzę zaleganie po obu stronach.",
+    "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/transform/clark-unit-hydrograph-model",
+    "title": "Clark Unit Hydrograph Model",
+    "evidence": "Metoda Clarka oddziela rozkład czasu dopływu od magazynowania wody."
+  },
+  {
+    "id": "E07",
+    "name": "Susza według SPI",
+    "field": "Klimatologia",
+    "idea": "Zmierzyć niedobór albo nadmiar ruchu w relacji do historycznych sum.",
+    "adaptation": "Do sum ruchów jednego znaku z 20 poprzednich godzin sesyjnych dopasowuję rozkład gamma i oceniam ostatnią godzinę w skali normalnej.",
+    "url": "https://climatedataguide.ucar.edu/climate-data/standardized-precipitation-index-spi",
+    "title": "Standardized Precipitation Index (SPI) | Climate Data Guide",
+    "evidence": "SPI przekształca dopasowany rozkład opadu, na przykład gamma, na rozkład normalny."
+  },
+  {
+    "id": "E08",
+    "name": "Sezon wegetacyjny GSL",
+    "field": "Fenologia",
+    "idea": "Rozpoznać początek i długość sezonu wymagającego serii potwierdzeń.",
+    "adaptation": "Sześć ciepłych lub zimnych średnich ruchu przełącza stan. Mierzę czas od zmiany sezonu i jego zgodność z bieżącą temperaturą ruchu.",
+    "url": "https://www.climdex.org/learn/indices/",
+    "title": "Indices | Climdex",
+    "evidence": "Definicja sezonu wegetacji wykorzystuje pierwsze ciągi co najmniej sześciu dni powyżej i poniżej progu."
+  },
+  {
+    "id": "E09",
+    "name": "Ciąg mokry CWD",
+    "field": "Klimatologia",
+    "idea": "Zmierzyć długość utrzymującego się naporu.",
+    "adaptation": "Za mokre uznaję świece o wyraźnym ruchu jednego znaku. Porównuję aktualną i najdłuższą serię dla obu kierunków w oknie 48 świec.",
+    "url": "https://etccdi.pacificclimate.org/list_27_indices.shtml",
+    "title": "Climate Change Indices — Definitions of the 27 core indices",
+    "evidence": "CWD mierzy najdłuższą serię kolejnych dni z opadem co najmniej 1 mm."
+  },
+  {
+    "id": "E10",
+    "name": "Maksima blokowe Gumbela",
+    "field": "Statystyka ekstremów",
+    "idea": "Ocenić nietypowość największego zdarzenia w bloku czasu.",
+    "adaptation": "Rozkład Gumbela dopasowuję do dwudziestu maksimów z bloków po 12 świec dla każdego znaku. Porównuję położenie ostatnich maksimów.",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366g.htm",
+    "title": "1.3.6.6.16. Extreme Value Type I Distribution",
+    "evidence": "Rozkład ekstremalny typu I ma osobną postać dla maksimów i minimów."
+  },
+  {
+    "id": "E11",
+    "name": "Przekroczenia progu POT",
+    "field": "Statystyka ekstremów",
+    "idea": "Oszacować ciężar obu ogonów ruchu zamiast oceniać tylko rekordy.",
+    "adaptation": "Osobno dla wzrostów i spadków wyznaczam kształt i kwantyl nadwyżek ponad wcześniejszy 90. percentyl. Parametry szacuję metodą momentów.",
+    "url": "https://extremes-notes.zakvarty.com/alternative",
+    "title": "3 Alternative Characterisation and Improved Inferences | Lancaster University MATH562/482/582",
+    "evidence": "Uogólniony rozkład Pareto służy do modelowania wielkości przekroczeń wysokiego progu."
+  },
+  {
+    "id": "E12",
+    "name": "Elipsa Poincarégo",
+    "field": "Fizjologia rytmu",
+    "idea": "Porównać zmienność chwilową i wolniejsze zmiany rytmu.",
+    "adaptation": "Umowny odstęp to odwrotność względnego zakresu M5 z zabezpieczeniem przed zerem. Mierzę dwie osie rozrzutu sąsiednich odstępów i ich iloraz.",
+    "url": "https://neuropsychology.github.io/NeuroKit/functions/hrv.html",
+    "title": "HRV — NeuroKit2 0.3.1.dev4 documentation",
+    "evidence": "SD1 i SD2 opisują rozrzuty kolejnych odstępów rytmu w osiach wykresu Poincarégo."
+  },
+  {
+    "id": "E13",
+    "name": "Fragmentacja rytmu",
+    "field": "Fizjologia rytmu",
+    "idea": "Wykryć nawracające odwrócenia tempa ruchu.",
+    "adaptation": "Dla odstępów wyprowadzonych z zakresów M5 liczę zmiany znaku przyspieszenia i ich występowanie seriami.",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2017.00255/full",
+    "title": "Frontiers | Heart Rate Fragmentation: A New Approach to the Analysis of Cardiac Interbeat Interval Dynamics",
+    "evidence": "Miara PIP opiera się na odsetku punktów, w których zmienia się znak różnicy odstępów lub pojawia się zero."
+  },
+  {
+    "id": "E14",
+    "name": "Indeks trójkątny HRV",
+    "field": "Fizjologia rytmu",
+    "idea": "Ustalić, czy istnieje dominujące tempo aktywności.",
+    "adaptation": "Dzielę liczbę umownych odstępów przez wysokość najwyższego słupka ich histogramu. Dodaję odległość bieżącego odstępu od dominanty.",
+    "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2017.00258/full",
+    "title": "Frontiers | An Overview of Heart Rate Variability Metrics and Norms",
+    "evidence": "Indeks trójkątny dzieli pole histogramu odstępów RR przez jego wysokość."
+  },
+  {
+    "id": "E15",
+    "name": "Odległość Braya i Curtisa",
+    "field": "Ekologia zbiorowisk",
+    "idea": "Wykryć wymianę składu zbiorowiska.",
+    "adaptation": "Tworzę 24 typy świec według znaku, amplitudy i knotów. Porównuję liczebności w sąsiednich próbach po 24 świece oraz przyrost bieżącego typu.",
+    "url": "https://vegandevs.github.io/vegan/reference/vegdist.html",
+    "title": "Dissimilarity Indices for Community Ecologists — vegdist • vegan",
+    "evidence": "Wskaźnik Bray–Curtis opisuje niepodobieństwo składu zbiorowisk i wykrywa gradienty ekologiczne."
+  },
+  {
+    "id": "E16",
+    "name": "Rarefakcja Hurlberta",
+    "field": "Ekologia zbiorowisk",
+    "idea": "Porównać różnorodność wzorców w próbach o tej samej liczebności.",
+    "adaptation": "Obliczam oczekiwaną liczbę różnych typów świec w losowaniu 10 z 72 bez zwracania oraz różnicę różnorodności obu znaków.",
+    "url": "https://vegandevs.github.io/vegan/reference/rarefy.html",
+    "title": "Rarefaction Species Richness — rarefy • vegan",
+    "evidence": "Rarefakcja operuje na liczbie osobników, Hurlbert opisał jej analityczną postać."
+  },
+  {
+    "id": "E17",
+    "name": "Ukryte typy Chao1",
+    "field": "Ekologia zbiorowisk",
+    "idea": "Oszacować udział jeszcze niewidzianych wzorców na podstawie rzadkich klas.",
+    "adaptation": "Używam liczby pojedynczych i podwójnych wystąpień typów świec do skorygowanego estymatora Chao1. Wyróżniam nowe typy ruchów.",
+    "url": "https://scikit.bio/docs/latest/generated/skbio.diversity.alpha.chao1.html",
+    "title": "skbio.diversity.alpha.chao1 — scikit-bio 0.7.4 documentation",
+    "evidence": "Wersja Chao1 z poprawką obciążenia wykorzystuje liczebności rzadkich gatunków."
+  },
+  {
+    "id": "E18",
+    "name": "Skupiska Morisity",
+    "field": "Ekologia przestrzenna",
+    "idea": "Sprawdzić, czy silne ruchy występują w skupiskach.",
+    "adaptation": "W dwunastu odcinkach po osiem świec liczę silne ruchy każdego znaku i mierzę skupienie ich wystąpień względem losowego rozproszenia.",
+    "url": "https://vegandevs.github.io/vegan/reference/dispindmorisita.html",
+    "title": "Morisita index of intraspecific aggregation — dispindmorisita • vegan",
+    "evidence": "Dla losowego rozkładu osobników indeks Morisity ma wartość odniesienia równą jeden."
+  },
+  {
+    "id": "E19",
+    "name": "Dyspersja funkcjonalna",
+    "field": "Ekologia funkcjonalna",
+    "idea": "Mierzyć rozproszenie cech względem ważonego środka zbiorowości.",
+    "adaptation": "Cechy świecy to korpus, asymetria knotów i rozpiętość. Zasięg ruchu waży odległości od środka oraz odchylenie ostatniej świecy.",
+    "url": "https://search.r-project.org/CRAN/refmans/FD/html/fdisp.html",
+    "title": "R: Functional Dispersion",
+    "evidence": "FDis jest ważoną średnią odległości od ważonego centroidu."
+  },
+  {
+    "id": "E20",
+    "name": "Czas pierwszego przejścia",
+    "field": "Ekologia ruchu",
+    "idea": "Odnaleźć obszary, z których trajektoria długo nie wychodzi.",
+    "adaptation": "Dwie współrzędne toru wynikają z korpusów i nierównowagi knotów. Od bieżącej pozycji liczę wstecz czas pierwszego wyjścia poza promień i miejsce wyjścia.",
+    "url": "https://rdrr.io/cran/adehabitatLT/man/fpt.html",
+    "title": "fpt: Computation of the First Passage Time From Trajectories in adehabitatLT: Analysis of Animal Movements",
+    "evidence": "W analizie ruchu zwierząt czas przejścia wiąże się z przemierzeniem koła o określonym promieniu."
+  },
+  {
+    "id": "E21",
+    "name": "Areał osobniczy MCP",
+    "field": "Ekologia ruchu",
+    "idea": "Zmierzyć obszar zajmowany przez ostatnią trasę.",
+    "adaptation": "Wyznaczam pole otoczki wypukłej 32 punktów toru zmian i knotów oraz względną odległość aktualnej pozycji od środka toru.",
+    "url": "https://rdrr.io/cran/adehabitatHR/man/mcp.html",
+    "title": "mcp: Estimation of the Home Range Using the Minimum Convex Polygon... in adehabitatHR: Home Range Estimation",
+    "evidence": "Minimalny wielokąt wypukły służy do szacowania areału osobniczego."
+  },
+  {
+    "id": "E22",
+    "name": "Most Browna na tropie",
+    "field": "Ekologia ruchu",
+    "idea": "Ocenić, czy obecna pozycja leży w uczęszczanym korytarzu.",
+    "adaptation": "Między dawnymi pozycjami toru zmian i knotów oceniam gęstość mostu w połowie kroku. Pomijam ostatni odcinek przy ocenie obecnego miejsca.",
+    "url": "https://rdrr.io/cran/adehabitatHR/man/kernelbb.html",
+    "title": "kernelbb: Estimation of Kernel Brownian Bridge Home-Range in adehabitatHR: Home Range Estimation",
+    "evidence": "Most Browna pozwala oszacować rozkład użytkowania przestrzeni z zależnych obserwacji położenia."
+  },
+  {
+    "id": "E23",
+    "name": "Krętość toru",
+    "field": "Ekologia ruchu",
+    "idea": "Wykryć częste zmiany kierunku drogi.",
+    "adaptation": "Adaptacja wskaźnika Boveta i Benhamou mierzy rozrzut kątów skrętu toru korpusów i knotów wobec średniej długości kroku. Długości kroków mogą się różnić.",
+    "url": "https://search.r-project.org/CRAN/refmans/trajr/html/TrajSinuosity.html",
+    "title": "R: Sinuosity of a trajectory",
+    "evidence": "Pierwotna miara dla stałych długości kroku dzieli rozrzut kątów przez pierwiastek średniej długości kroku."
+  },
+  {
+    "id": "E24",
+    "name": "Prostoliniowość marszu",
+    "field": "Ekologia ruchu",
+    "idea": "Odróżnić przemieszczanie się od krążenia w miejscu.",
+    "adaptation": "Porównuję przemieszczenie toru zmian i nierównowagi knotów z całą przebytą drogą. Zachowuję kierunek przesunięcia w obu osiach.",
+    "url": "https://search.r-project.org/CRAN/refmans/trajr/html/TrajStraightness.html",
+    "title": "R: Straightness of a Trajectory",
+    "evidence": "Straightness to stosunek odległości między końcami toru do długości całej trasy."
+  },
+  {
+    "id": "E25",
+    "name": "Uczenie Rescorli i Wagnera",
+    "field": "Psychologia uczenia",
+    "idea": "Aktualizować oczekiwanie po błędzie poprzedniego skojarzenia.",
+    "adaptation": "Znak świecy stanowi bodziec, ruch kolejnej nagrodę. Aktualizuję obie wartości na 48 znanych przejściach i zapisuję ostatnie zaskoczenie.",
+    "url": "https://rdrr.io/cran/hBayesDM/man/bandit2arm_delta.html",
+    "title": "bandit2arm_delta: Rescorla-Wagner (Delta) Model in hBayesDM: Hierarchical Bayesian Modeling of Decision-Making Tasks",
+    "evidence": "Model delta dla zadania dwuramiennego wykorzystuje tempo uczenia."
+  },
+  {
+    "id": "E26",
+    "name": "Wartości Q z asymetrią",
+    "field": "Psychologia uczenia",
+    "idea": "Uwzględnić odmienne przyswajanie pozytywnych i negatywnych informacji.",
+    "adaptation": "Dwie możliwe prognozy w stanach cichym i burzliwym mają osobne wartości Q. Aktualizuję je asymetrycznie, z dyskontowaniem wartości następnego stanu.",
+    "url": "https://rdrr.io/cran/hBayesDM/man/pst_gainloss_Q.html",
+    "title": "pst_gainloss_Q: Gain-Loss Q Learning Model in hBayesDM: Hierarchical Bayesian Modeling of Decision-Making Tasks",
+    "evidence": "Model Gain-Loss Q Learning przyjmuje oddzielne tempa uczenia przy dodatniej i ujemnej informacji zwrotnej."
+  },
+  {
+    "id": "E27",
+    "name": "Dyskontowanie hiperboliczne",
+    "field": "Psychologia decyzji",
+    "idea": "Pozostawić ślad starszych obserwacji przy silnym wyróżnieniu ostatnich.",
+    "adaptation": "Wkłady obu kierunków ważę odwrotnością liniowej funkcji wieku zmiany. Porównuję oddalone i świeże obserwacje.",
+    "url": "https://rdrr.io/cran/hBayesDM/man/dd_hyperbolic.html",
+    "title": "dd_hyperbolic: Hyperbolic Model in hBayesDM: Hierarchical Bayesian Modeling of Decision-Making Tasks",
+    "evidence": "W zadaniu odraczania nagrody model hiperboliczny ma parametr stopy dyskontowej."
+  },
+  {
+    "id": "E28",
+    "name": "Malejący próg Weibulla",
+    "field": "Psychologia decyzji",
+    "idea": "Badać tempo dochodzenia do decyzji przy malejącym wymaganym dowodzie.",
+    "adaptation": "Kumuluję ograniczone zmiany kierunkowe i mierzę pierwszy moment przekroczenia malejącej bariery Weibulla oraz ruch od tej chwili.",
+    "url": "https://pyddm.readthedocs.io/en/stable/cookbook/models.html",
+    "title": "Common models — PyDDM 0.9.0 documentation",
+    "evidence": "PyDDM opisuje funkcję Weibulla jako sposób definiowania kurczących się granic decyzyjnych."
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "D01",
+    "name": "Simplex",
+    "field": "Dynamika nieliniowa",
+    "idea": "Bliskie stany trajektorii mogą mieć podobną kontynuację.",
+    "adaptation": "Wśród trójek zwrotów SPX wybieram czterech sąsiadów i ważę ich późniejsze, już zaobserwowane zmiany.",
+    "url": "https://sugiharalab.github.io/EDM_Documentation/algorithms_in_depth/",
+    "title": "EDM Algorithms in Depth - pyEDM, rEDM",
+    "evidence": "Projekcja Simplex uśrednia dalsze położenia sąsiadów zrekonstruowanego stanu."
+  },
+  {
+    "id": "D02",
+    "name": "S-Map",
+    "field": "Dynamika nieliniowa",
+    "idea": "Lokalne równanie liniowe przybliża nieliniowy ruch.",
+    "adaptation": "Dopasowuję ważoną regresję na wcześniejszych trójkach zwrotów i mierzę nachylenie w obecnym stanie.",
+    "url": "https://sugiharalab.github.io/EDM_Documentation/algorithms_in_depth/",
+    "title": "EDM Algorithms in Depth - pyEDM, rEDM",
+    "evidence": "S-Map stosuje wykładniczo malejące wagi lokalizujące regresję w pobliżu zapytania."
+  },
+  {
+    "id": "D03",
+    "name": "Rozbieżność Lapunowa",
+    "field": "Teoria chaosu",
+    "idea": "Bliskie trajektorie mogą się szybko rozchodzić.",
+    "adaptation": "Mierzę średnie tempo rozchodzenia w trzech krokach historycznych par trójek zwrotów. Jest to lokalna miara, bez wnioskowania o chaosie.",
+    "url": "https://physionet.org/files/lyapunov/1.0.0/RosensteinM93.pdf",
+    "title": "A practical method for calculating largest Lyapunov exponents from small data sets",
+    "evidence": "Rosenstein i współautorzy śledzą wzrost odległości między najbliższymi sąsiadami."
+  },
+  {
+    "id": "D04",
+    "name": "Wymiar korelacyjny",
+    "field": "Geometria fraktalna",
+    "idea": "Wzrost liczby bliskich par przy zwiększaniu promienia opisuje geometrię trajektorii.",
+    "adaptation": "Dla wektorów zwrotów porównuję sumy korelacyjne przy trzech promieniach i lokalne nachylenia logarytmiczne.",
+    "url": "https://nolds.readthedocs.io/en/latest/nolds.html",
+    "title": "nolds module — Nolds 0.6.2 documentation",
+    "evidence": "Algorytm Grassbergera i Procaccii wyprowadza wymiar z potęgowej zależności sumy korelacyjnej od promienia."
+  },
+  {
+    "id": "D05",
+    "name": "Fałszywi sąsiedzi",
+    "field": "Rekonstrukcja dynamiki",
+    "idea": "Pozorne podobieństwo może zniknąć po dodaniu dodatkowego wymiaru.",
+    "adaptation": "Mierzę udział sąsiadów, których następna współrzędna różni się o ponad dziesięciokrotność wcześniejszej odległości.",
+    "url": "https://www.pks.mpg.de/~tisean/TISEAN_2.1/docs/docs_c/false_nearest.html",
+    "title": "false_nearest",
+    "evidence": "Program TISEAN identyfikuje odległości względne przekraczające próg po rozszerzeniu osadzenia."
+  },
+  {
+    "id": "D06",
+    "name": "Entropia próbkowa",
+    "field": "Zmienność rytmu serca",
+    "idea": "Podobieństwo krótkich sekwencji może przetrwać o jeden krok dłużej.",
+    "adaptation": "Porównuję występowanie podobnych dwójek i trójek zmian M5, wyłączam dopasowanie do siebie i wygładzam liczebności.",
+    "url": "https://physionet.org/content/sampen/1.0.0/",
+    "title": "Sample Entropy Estimation v1.0.0",
+    "evidence": "SampEn wykorzystuje ujemny logarytm warunkowego prawdopodobieństwa dalszej zgodności sekwencji."
+  },
+  {
+    "id": "D07",
+    "name": "Pamięć Hursta R/S",
+    "field": "Analiza długiej pamięci",
+    "idea": "Skalowanie rozstępu odchyleń względem rozproszenia wskazuje na zależności między skalami.",
+    "adaptation": "Wyznaczam nachylenie i zmianę krzywizny R/S dla bloków 8, 16, 32 i 64 zwrotów M5.",
+    "url": "https://nolds.readthedocs.io/en/latest/nolds.html",
+    "title": "nolds module — Nolds 0.6.2 documentation",
+    "evidence": "Opis estymacji wykładnika Hursta wykorzystuje rozstęp przeskalowany w różnych długościach fragmentów."
+  },
+  {
+    "id": "D08",
+    "name": "Linie rekurencji RQA",
+    "field": "Analiza rekurencji",
+    "idea": "Sekwencje powrotów do podobnych stanów tworzą charakterystyczne linie.",
+    "adaptation": "W macierzy powrotów trójek zwrotów mierzę zagęszczenie powrotów, linie ukośne i sąsiedztwo pionowe.",
+    "url": "https://www.recurrence-plot.tk/rqa.php",
+    "title": "RECURRENCE PLOTS::Recurrence Quantification Analysis, Definition",
+    "evidence": "Determinizm RQA to udział punktów powrotu należących do linii ukośnych."
+  },
+  {
+    "id": "D09",
+    "name": "Rekurencja wspólna JRP",
+    "field": "Synchronizacja układów",
+    "idea": "Jednoczesny powrót dwóch procesów wskazuje na zgodność ich rytmów.",
+    "adaptation": "Przecinam macierze powrotów zmian ceny i rozpiętości świecy. Mierzę częstość i warunkową zgodność.",
+    "url": "https://www.recurrence-plot.tk/crps.php",
+    "title": "RECURRENCE PLOTS::Introduction To Cross and Joint Recurrence Plots, Definition",
+    "evidence": "JRP uwzględnia jednoczesne rekurencje w obu układach."
+  },
+  {
+    "id": "D10",
+    "name": "Sieć rekurencji",
+    "field": "Teoria sieci",
+    "idea": "Sąsiedztwo w przestrzeni stanów tworzy sieć obszarów o różnej gęstości.",
+    "adaptation": "Z macierzy powrotów bez pętli obliczam lokalne skupienie ostatniego stanu, anomalię stopnia i przechodniość grafu.",
+    "url": "https://arxiv.org/pdf/0908.3447",
+    "title": "Recurrence networks – A novel paradigm for nonlinear time series analysis",
+    "evidence": "Autorzy analizują lokalny współczynnik skupienia i lokalną anomalię stopnia w sieciach rekurencji."
+  },
+  {
+    "id": "D11",
+    "name": "Widoczność pozioma HVG",
+    "field": "Geometria grafów",
+    "idea": "Punkty sąsiadują, gdy żadna pośrednia wysokość nie zasłania ich poziomo.",
+    "adaptation": "Buduję graf 24 zamknięć. Mierzę stopień ostatniego wierzchołka oraz rozkład stopni.",
+    "url": "https://arxiv.org/pdf/1002.4526",
+    "title": "Horizontal visibility graphs: exact results for random time series",
+    "evidence": "Warunek HVG wymaga, by oba końce były wyższe od każdego punktu pomiędzy nimi."
+  },
+  {
+    "id": "D12",
+    "name": "Pole przejść Markowa",
+    "field": "Obrazowanie szeregów",
+    "idea": "Prawdopodobieństwa przejść między kwantylami można zapisać jako obraz.",
+    "adaptation": "Z czterech klas ruchu tworzę obraz 32 na 32. Mierzę asymetrię bloków, teksturę i ostatni wiersz.",
+    "url": "https://arxiv.org/pdf/1506.00327",
+    "title": "Imaging Time-Series to Improve Classification and Imputation",
+    "evidence": "Wang i Oates rozmieszczają prawdopodobieństwa przejść według pozycji czasowych w polu MTF."
+  },
+  {
+    "id": "D13",
+    "name": "Sieć porządkowa",
+    "field": "Dynamika symboliczna",
+    "idea": "Porządek kolejnych wartości tworzy alfabet stanów i skierowany graf przejść.",
+    "adaptation": "Łączę kolejne motywy rang trzech zamknięć. Mierzę rozgałęzienie obecnego motywu oraz asymetrię kierunków.",
+    "url": "https://ordpy.readthedocs.io/index.html",
+    "title": "ordpy: A Python Package for Data Analysis with Permutation Entropy and Ordinal Network Methods — ordpy 1.0 documentation",
+    "evidence": "Biblioteka ordpy wyznacza sieci porządkowe i brakujące przejścia między wzorcami."
+  },
+  {
+    "id": "D14",
+    "name": "Entropia permutacyjna",
+    "field": "Teoria informacji",
+    "idea": "Rozkład wzorców rang pozwala rozróżnić regularność i losowość.",
+    "adaptation": "Z sześciu kolejności trójek zamknięć wyznaczam entropię, jej iloczyn z rozbieżnością od rozkładu jednostajnego oraz brakujące wzorce.",
+    "url": "https://ordpy.readthedocs.io/index.html",
+    "title": "ordpy: A Python Package for Data Analysis with Permutation Entropy and Ordinal Network Methods — ordpy 1.0 documentation",
+    "evidence": "Metoda complexity_entropy łączy znormalizowaną entropię permutacyjną ze złożonością statystyczną."
+  },
+  {
+    "id": "D15",
+    "name": "Transfer entropii",
+    "field": "Przepływ informacji",
+    "idea": "Obserwacja drugiego procesu może dodawać informację ponad historię pierwszego.",
+    "adaptation": "Porównuję oba kierunki transferu między zmianą szerokości świecy i znakiem zwrotu. To miara zależności statystycznej.",
+    "url": "https://elife-asu.github.io/PyInform/timeseries.html",
+    "title": "Time Series Measures — PyInform 0.2.0 documentation",
+    "evidence": "Transfer entropii mierzy informację od źródła do celu po uwzględnieniu własnej historii celu."
+  },
+  {
+    "id": "D16",
+    "name": "Informacja z opóźnieniem",
+    "field": "Dynamika nieliniowa",
+    "idea": "Zależność znaków może być silniejsza przy określonym opóźnieniu.",
+    "adaptation": "Wyznaczam informację wzajemną dla opóźnień 1, 3, 6 i 12 świec oraz znak odpowiadający największej wartości.",
+    "url": "https://www.pks.mpg.de/~tisean/TISEAN_2.1/docs/docs_c/mutual.html",
+    "title": "mutual",
+    "evidence": "TISEAN estymuje opóźnioną informację wzajemną na ustalonej siatce przedziałów."
+  },
+  {
+    "id": "D17",
+    "name": "Odległość Jensena–Shannona",
+    "field": "Geometria informacji",
+    "idea": "Zmianę rozkładu wykrywa symetryczna rozbieżność między histogramami.",
+    "adaptation": "Porównuję cztery klasy zmian w ostatnich 32 i poprzednich 96 barach. Łączę odległość z kierunkiem przesunięcia.",
+    "url": "https://www.mdpi.com/1099-4300/21/5/485",
+    "title": "On the Jensen–Shannon Symmetrization of Distances Relying on Abstract Means",
+    "evidence": "Artykuł opisuje symetryzację Jensena–Shannona z wykorzystaniem średnich rozkładów i entropii."
+  },
+  {
+    "id": "D18",
+    "name": "Słownik Lempela i Ziva",
+    "field": "Kompresja sekwencji",
+    "idea": "Sekwencje przewidywalne można zapisywać słownikiem powracających fraz.",
+    "adaptation": "W lokalnym wariancie LZ78 mierzę liczbę nowych fraz, najdłuższą frazę i długość końcową w 64 znakach kierunku.",
+    "url": "https://raphaelvallat.com/antropy/generated/antropy.lziv_complexity.html",
+    "title": "antropy.lziv_complexity — antropy 0.2.3 documentation",
+    "evidence": "Opis złożoności LZ odnosi ją do liczby różnych podciągów napotykanych przy czytaniu sekwencji."
+  },
+  {
+    "id": "D19",
+    "name": "Aktywna pamięć informacji",
+    "field": "Obliczenia rozproszone",
+    "idea": "Historia procesu może zawierać informację o jego kolejnym symbolu.",
+    "adaptation": "Mierzę globalną i ostatnią lokalną informację trzech znaków zwrotu o czwartym obserwowanym znaku.",
+    "url": "https://elife-asu.github.io/PyInform/timeseries.html",
+    "title": "Time Series Measures — PyInform 0.2.0 documentation",
+    "evidence": "PyInform przedstawia aktywną informację jako średnią z lokalnych logarytmów stosunku prawdopodobieństw."
+  },
+  {
+    "id": "D20",
+    "name": "Bigramy Knesera–Neya",
+    "field": "Tłumaczenie maszynowe",
+    "idea": "Dobry model rzadkich słów uwzględnia różnorodność poprzedzających je kontekstów.",
+    "adaptation": "Traktuję cztery rodzaje zmian jako słowa i estymuję rozkład kontynuacji bieżącego ruchu z rabatem 0,75.",
+    "url": "https://www.cl.uni-heidelberg.de/courses/ss15/smt/scribe6.pdf",
+    "title": "Statistical Machine Translation SS 2015 – Lecture 6",
+    "evidence": "Wygładzanie Knesera–Neya łączy bezwzględny rabat liczności ze zmodyfikowanymi licznościami krótszych kontekstów."
+  },
+  {
+    "id": "D21",
+    "name": "Łączenie par BPE",
+    "field": "Tokenizacja tekstu",
+    "idea": "Najczęstsze sąsiednie symbole tworzą większe jednostki.",
+    "adaptation": "Wykonuję pięć połączeń najczęstszych par w 64 ruchach SPX. Mierzę długość zapisu i znaczenie końcowego symbolu.",
+    "url": "https://aclanthology.org/P16-1162.pdf",
+    "title": "Neural Machine Translation of Rare Words with Subword Units",
+    "evidence": "Sennrich i współautorzy opisują zastępowanie najczęstszej pary symboli nowym symbolem."
+  },
+  {
+    "id": "D22",
+    "name": "Słowa SAX",
+    "field": "Indeksowanie szeregów",
+    "idea": "Kształt sygnału da się zapisać krótkim słowem z umownych liter.",
+    "adaptation": "Standaryzuję 24 zamknięcia logarytmiczne, tworzę sześć średnich i koduję je progami kwartylowymi rozkładu normalnego.",
+    "url": "https://www.cs.ucr.edu/~eamonn/SAX.pdf",
+    "title": "A Symbolic Representation of Time Series, with Implications for Streaming Algorithms",
+    "evidence": "SAX przekształca przybliżenie stałe przedziałami w ciąg dyskretny za pomocą progów."
+  },
+  {
+    "id": "D23",
+    "name": "Odległość edycyjna",
+    "field": "Korekta pisowni",
+    "idea": "Dwie sekwencje mogą być podobne mimo brakującego lub dodatkowego symbolu.",
+    "adaptation": "Porównuję sześć ostatnich znaków zwrotu z 12 dawnymi słowami algorytmem Levenshteina i mierzę ruch po najbliższych odpowiednikach.",
+    "url": "https://aclanthology.org/P00-1037.pdf",
+    "title": "An Improved Error Model for Noisy Channel Spelling Correction",
+    "evidence": "Praca o poprawianiu pisowni opisuje dystans oparty na wstawieniach, usunięciach i zamianach pojedynczych liter."
+  },
+  {
+    "id": "D24",
+    "name": "Lewy profil macierzowy",
+    "field": "Wyszukiwanie motywów",
+    "idea": "Odległość do podobnego fragmentu wskazuje na wzorzec lub anomalię.",
+    "adaptation": "Porównuję 12 zwrotów z wcześniejszymi rozłącznymi względem zapytania podciągami po standaryzacji. Zapisuję dystans, opóźnienie i następną zmianę dopasowania.",
+    "url": "https://stumpy.readthedocs.io/en/latest/Tutorial_The_Matrix_Profile.html",
+    "title": "The Matrix Profile — stumpy 1.14.1 documentation",
+    "evidence": "Profil wykorzystuje najmniejszą nietrywialną odległość euklidesową po normalizacji podciągów."
+  },
+  {
+    "id": "D25",
+    "name": "Elastyczne dopasowanie DTW",
+    "field": "Rozpoznawanie sekwencji",
+    "idea": "Podobne sekwencje mogą różnić się tempem przebiegu.",
+    "adaptation": "Dopasowuję sześć ostatnich ciągłych zwrotów do historycznych fragmentów przez optymalną ścieżkę DTW i odczytuję ich dalszą zmianę.",
+    "url": "https://www.cs.ucr.edu/~eamonn/DTW_myths.pdf",
+    "title": "Everything you know about Dynamic Time Warping is Wrong",
+    "evidence": "W DTW szuka się optymalnej ścieżki w macierzy dopasowania dwóch sekwencji."
+  },
+  {
+    "id": "D26",
+    "name": "TextRank motywów",
+    "field": "Analiza tekstu",
+    "idea": "Ważność słowa zależy od ważności słów, z którymi współwystępuje.",
+    "adaptation": "W grafie współwystępowania trójek rang stosuję dwanaście iteracji rankingu z tłumieniem 0,85 i odczytuję wagę obecnego motywu.",
+    "url": "https://aclanthology.org/W04-3252.pdf",
+    "title": "TextRank: Bringing Order into Texts",
+    "evidence": "Mihalcea i Tarau łączą wierzchołki słów przez ich współwystępowanie w oknie tekstu."
+  },
+  {
+    "id": "D27",
+    "name": "Fluktuacje po usunięciu trendu",
+    "field": "Analiza długiej pamięci",
+    "idea": "Zależności między skalami mogą trwać po usunięciu lokalnych trendów.",
+    "adaptation": "Dla czterech długości bloku usuwam trend liniowy ze skumulowanych zmian i mierzę skalowanie błędu resztowego.",
+    "url": "https://physionet.org/content/dfa/1.0.0/",
+    "title": "Detrended Fluctuation Analysis v1.0.0",
+    "evidence": "Procedura DFA integruje szereg, dzieli go na fragmenty i usuwa w nich proste dopasowane metodą najmniejszych kwadratów."
+  },
+  {
+    "id": "D28",
+    "name": "Odchylenie BDS",
+    "field": "Testowanie niezależności",
+    "idea": "Przy niezależności częstość bliskich wielowymiarowych historii powinna odpowiadać iloczynowi częstości pojedynczych.",
+    "adaptation": "Dla 32 zwrotów obliczam odchylenia sum korelacyjnych par i trójek od potęg jednowymiarowej. Nie wyznaczam wartości p testu.",
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.bds.html",
+    "title": "statsmodels.tsa.stattools.bds — statsmodels 0.15.0",
+    "evidence": "Test BDS weryfikuje niezależność i identyczność rozkładów za pomocą odległości progowej i sumy korelacyjnej."
+  }
+]
