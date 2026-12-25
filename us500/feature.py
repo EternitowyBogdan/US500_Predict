@@ -13,6 +13,28 @@ from .legacy import rth_legacy,overnight_legacy
 def safe(a,b,eps=1e-8):
     return a/(np.abs(b)+eps)
 
+def window_shape(values, order):
+    """Unbiased sample skew or Fisher excess kurtosis with strictly local centering.
+
+    An incremental rolling implementation can lose precision after large returns.
+    Center each short window separately so extending a series cannot affect it.
+    """
+    if order not in (3, 4):
+        raise ValueError('MOMENT_ORDER')
+    x = values[np.isfinite(values)]
+    n = len(x)
+    if n < order:
+        return np.nan
+    centered = x - x.mean()
+    second = np.mean(centered * centered)
+    if np.ptp(x) == 0 or second == 0:
+        return 0.0 if order == 3 else -3.0
+    if order == 3:
+        g1 = np.mean(centered ** 3) / second ** 1.5
+        return math.sqrt(n * (n - 1)) * g1 / (n - 2)
+    g2 = np.mean(centered ** 4) / second ** 2 - 3.0
+    return (n - 1) * ((n + 1) * g2 + 6) / ((n - 2) * (n - 3))
+
 def history_features(r):
     """Features on completed sessions. Final shift applies to the entire frame."""
     o,c,h,l=[r[k] for k in ['open','close','high','low']]
@@ -80,8 +102,8 @@ def history_features(r):
             feat['vol_down'+n]=np.sqrt(win(dr.clip(upper=0)**2).mean())
             feat['vol_up'+n]=np.sqrt(win(dr.clip(lower=0)**2).mean())
             feat['vol_jump'+n]=win(r.jump).mean()
-            feat['vol_skew'+n]=win(ret).skew()
-            feat['vol_kurt'+n]=win(ret).kurt()
+            feat['vol_skew'+n]=win(ret).apply(window_shape, raw=True, args=(3,))
+            feat['vol_kurt'+n]=win(ret).apply(window_shape, raw=True, args=(4,))
             feat['vol_tail'+n]=safe(win(ret).min(),vol)
             if k>=20:
                 yh=1e4*np.log(h/o);yl=1e4*np.log(l/o)

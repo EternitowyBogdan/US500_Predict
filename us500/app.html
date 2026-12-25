@@ -12,6 +12,8 @@ header{background:var(--nav);color:white}.wrap{max-width:1512px;padding:0 clamp(
 @media(max-width:810px){.c4,.c5,.c6,.c7,.c8{grid-column:1/-1}.topnote,.divider{display:none}.spread{flex-wrap:wrap}.heading{padding:16px 0 14px}.nav{gap:18px}.nav button{padding-bottom:10px}.hero .big{font-size:44px}.tabs button{padding:8px 12px}.card{border-radius:12px}.kicker{font-size:10px}.wide{display:none}.mobile{display:inline}.card.grid{display:grid}.number{font-size:29px}.banner{margin-bottom:12px}.heat b{font-size:14px}.c3 .sub{font-size:12px}.wrap{padding:0 16px}.riskstats{gap:12px}}
 @media(max-width:500px){.wrap{padding:0 12px}.topbar{min-height:66px}.brand{gap:8px}.brand strong{font-size:12px}.flag{font-size:10px}.grid{gap:11px}.tabs{width:100%;justify-content:space-between}.tabs button{padding:8px 10px;flex:1;font-size:12px}.tabs.slim{width:auto}.hero .big{font-size:41px}.card{padding:16px}.c3{padding:14px}.c3 .number{font-size:23px}.sub{font-size:12px}.hero .pair{gap:8px}.filters, .legend{gap:9px}.banner{align-items:flex-start;padding:11px 12px;font-size:12px}.card>.spread{gap:10px}.tabs.slim button{font-size:11px;padding:5px 8px}.brow{font-size:12px;gap:8px}.heat{grid-template-columns:repeat(4,1fr)}.labels{gap:5px}.cell{padding:7px 5px;font-size:10px}.cell b{font-size:12px}.model{font-size:11.5px}.riskstats{display:block}.card .detail{font-size:12px}.detail{gap:10px}.pill{white-space:normal}.btn{line-height:1.3}.sidebox{min-width:0}.card.pad0>.spread,.card.pad0>.title{margin:16px}.pad0 th:first-child,.pad0 td:first-child{padding-left:15px}.brand em{font-size:10px}.foot{display:block}.foot span{display:block;margin-bottom:6px}h2{font-size:17px}}
 @media print{body{background:white}.card{break-inside:avoid}.nav,.btn,.tabs,.filters,.pager,.tip{display:none}.card{box-shadow:none}.wrap{padding:0 10px}.tablewrap{overflow:visible}table{font-size:10px}.card{grid-column:span 12}header{background:white;color:var(--ink)}.grid{gap:9px}.topnote,.flag{display:none}}
+.yrline{display:grid;grid-template-columns:43px 1fr 65px;align-items:center;gap:12px;margin:17px 0;font-size:13px}.yrline b:last-child{text-align:right}.ybar{background:#edf1f7;border-radius:4px;height:13px;position:relative}.ybar i{display:block;background:var(--brand);height:100%;border-radius:4px}.ybar span,.ybar:after{position:absolute;top:-3px;height:19px;width:3px;border-radius:1px;background:#516db3;box-shadow:0 0 0 1px white}.ybar:after{content:'';left:75%;width:2px;background:#ba801a}
+#longPeriod{max-width:100%;min-width:0}#lt{margin-top:14px}
 </style></head>
 <body><header><div class="wrap"><div class="topbar"><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#204263"/><path d="M7 29 18 9h4l11 20h-6L20 16l-7 13z" fill="#70E6C7"/><path d="M15 29h10l-5-8z" fill="white"/></svg><div><strong>ALPHA FOUNDRY</strong><em>US500 · Prognoza dzienna</em></div></div><div class="row"><span class="topnote">Odczyt lokalny &nbsp; / &nbsp; Bez zleceń</span><span class="divider"></span><span class="flag"><i></i> BADANIE OFFLINE</span></div></div>
 <nav class="nav" id="nav" aria-label="Sekcje raportu"></nav></div></header>
@@ -135,7 +137,7 @@ function matrix(id){
 }
 function currentBar(){
  if(state.model===champion)return '';
- return `<div class="activeModel">Analizujesz ${size(state.model)}<span>${esc(lookup[state.model].title)}</span>${btn('reset','Wróć do lidera','','btn small')}</div>`;
+ return `<div class="activeModel">Analizujesz ${size(state.model)}<span>${esc(lookup[state.model].title)}</span>${btn('reset','Wróć do modelu głównego','','btn small')}</div>`;
 }
 function hero(id){
  const a=lookup[id],c=D.summary,hitTarget=Math.ceil(.75*a.n),shortBy=Math.max(0,hitTarget-a.hits),p=lookup.UP;
@@ -151,7 +153,7 @@ function hero(id){
 
 
 function modelQuick(){
- const opts=uniq([champion,'GPX_2_0001','MEM_01_3_2','N_first_0_3_top7','A5','UP','HIST','F502']);
+ const opts=uniq([champion,data.choices.local_rank_leader||champion,'A1','A4','A6_GB','GPX_2_0001','MEM_01_3_2','N_first_0_3_top7','A5','UP','HIST','F502']);
  return card(title('Modele i punkty odniesienia','Wspólne dni oceny',btn('go','Pełna tabela →',1,'btn small'))+
  table(['Model','Trafienia','Trafność','Po zrównaniu klas','Względem wzrostu'],opts.map(id=>{const m=lookup[id];
   let z=[queryId(id),fmt(m.hits),'<b>'+pct(m.acc)+'</b>',pct(m.balanced),gap(m.delta_UP)];z.cls=id===champion?'chosenrow':'';return z
@@ -174,7 +176,7 @@ function reasoning(){
 }
 function home(){
  let id=state.model;
- return currentBar()+grid(hero(id)+counterpart(id)+rollingCard(id)+matrix(id)+modelQuick()+reasoning()+
+ return currentBar()+grid(hero(id)+allSummary()+counterpart(id)+rollingCard(id)+matrix(id)+modelQuick()+reasoning()+
  card(title('Jak często model miał rację?','Wynik wybranego modelu według roku i miesiąca')+heat(id)));
 }
 function heat(id){
@@ -193,8 +195,9 @@ const types=['all','original','higher','selected','top50'];
 function filtered(){
  const q=state.q.toLowerCase().trim().split(/\s+/);
  const rows=board.filter(z=>(state.fam==='all'||z.family===state.fam)&&(state.kind==='all'||(state.kind==='higher'&&z.acc>lookup.A5.acc)||(state.kind==='original'&&signalKeys.includes(z.id))||(state.kind==='selected'&&[...Object.values(data.choices),champion].includes(z.id))||(state.kind==='top50'&&z.devorder<=50))&&q.every(s=>[z.id,z.title,z.group,z.algo,z.family].join(' ').toLowerCase().includes(s)));
- const k=state.sort;
- return rows.sort((a,b)=>{if(a[k]===null)return 1;if(b[k]===null)return -1;let r=typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k];return (state.desc?-1:1)*r||a.devorder-b.devorder})
+ const k=state.sort, exact=state.q.toLowerCase().trim();
+ return rows.sort((a,b)=>{const ex=Number(b.id.toLowerCase()===exact)-Number(a.id.toLowerCase()===exact);
+ if(ex)return ex;if(a[k]===null)return 1;if(b[k]===null)return -1;let r=typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k];return (state.desc?-1:1)*r||a.devorder-b.devorder})
 }
 function pager(type,index,count,size){
  return `<div class="pager"><span class="sub">${count?fmt(index*size+1)+'–'+fmt(Math.min((index+1)*size,count))+' z '+fmt(count):'Brak wyników'}</span><div class="row">${btn(type,'← Poprzednie',index-1,'btn small').replace('<button','<button '+(!index?'disabled':''))}${btn(type,'Następne →',index+1,'btn small').replace('<button','<button '+((index+1)*size>=count?'disabled':''))}</div></div>`
@@ -223,8 +226,8 @@ function modelsView(){
  ${options('fam',state.fam,[['all','Wszystkie rodziny'],...uniq(board.map(t=>t.family)).sort()],'Rodzina modeli')}
  ${btn('clear','Wyczyść','','btn small')}</div>`+
  `<div id="mt">${modelTable()}</div>`+note('Pozycja pochodzi z rankingu 2023–2025. Wybierz nagłówek, aby posortować kolumnę. Porównanie pozostałych modeli na 2026 ma znaczenie opisowe. Zmiana sortowania nie wybiera nowego zwycięzcy.'))+detailsModel(state.model)+
- card(title('Osobne kryteria wyboru','Zawsze wybrane w rozwoju')+
- table(['Cel','Model','Trafność','Brier','Spadki'],Object.entries({primary:'Model główny',best_acc:'Trafność',balanced:'Równowaga klas',brier:'Brier',ece:'Kalibracja ECE',robustness:'Najsłabszy rok',economic:'Wynik netto w puli ekonomicznej',fast:'Szybkie dopasowanie'}).filter(([k])=>data.choices[k]).map(([k,v])=>{let m=lookup[data.choices[k]];return [v,queryId(m.id),pct(m.acc),fmt(m.brier,4),pct(m.recall_down)]}))+note('Wynik ekonomiczny liczono w ograniczonej puli z co najmniej 100 symulowanymi pozycjami i bez zatrzymania po obsunięciu. Czas przebiegu zależy od komputera.')));
+ card(title('Osobne kryteria wyboru','Ustalone przed oceną 2026 r.')+
+ table(['Cel','Model','Trafność','Brier','Spadki'],Object.entries({primary:'Model główny',local_rank_leader:'Lider rozwoju na tych danych',best_acc:'Trafność',balanced:'Równowaga klas',brier:'Brier',ece:'Kalibracja ECE',robustness:'Najsłabszy rok',economic:'Wynik netto w puli ekonomicznej',fast:'Szybkie dopasowanie'}).filter(([k])=>data.choices[k]).map(([k,v])=>{let m=lookup[data.choices[k]];return [v,queryId(m.id),pct(m.acc),fmt(m.brier,4),pct(m.recall_down)]}))+note('Wynik ekonomiczny liczono w ograniczonej puli z co najmniej 100 symulowanymi pozycjami i bez zatrzymania po obsunięciu. Czas przebiegu zależy od komputera.')));
 }
 
 
@@ -285,6 +288,11 @@ function dailyView(){
 const gateNames={strength:'Siła prognozy',agreement:'Zgodność zespołu',S10_S17:'S10 i S17',joint:'Siła i zgodność',past:'Wcześniejsza trafność',environment:'Warunki rynku'};
 function selectionView(){
  const frozen=data.choices.selective;
+ const high=sc.filter(t=>valid(t.selective)&&t.selective>=.75);
+ const broad=sc.filter(t=>valid(t.selective)&&t.coverage>=.75);
+ const coverageNote=(high.length?'Trafność co najmniej 75% na wybranych dniach uzyskało '+fmt(high.length)+' z '+fmt(sc.length)+' filtrów. Największa liczba prognoz w tej grupie to '+fmt(Math.max(...high.map(t=>t.emitted)))+'. ':'Żaden filtr nie osiągnął 75% trafności nawet na wybranych dniach. ')+
+  (broad.length?'Przy pokryciu co najmniej 75% sesji najwyższa trafność na wybranych dniach wyniosła '+pct(Math.max(...broad.map(t=>t.selective)))+'. ':'')+
+  'Wszystkie dni w mianowniku dają najwyżej '+pct(Math.max(...sc.map(t=>t.acc)))+'. To maksima po obejrzeniu wyników.';
  const selected=sc.find(t=>t.sid===state.sid)||sc.find(t=>t.sid===frozen.A);
  const ranks=uniq(sc.map(t=>t.id));
  const gate=selected.gate;
@@ -294,7 +302,8 @@ function selectionView(){
   let met=t.selective>=a&&t.coverage>=m;
   return [label+' · '+pct(a,0)+' / ≥ '+pct(m,0),btn('sid',size(t.id),sid,'link')+`<div class="sublabel">${gateNames[t.gate]} · cel ${t.nominal}%</div>`,fmt(t.hits)+' / '+fmt(t.emitted),pct(t.coverage),pct(t.selective),pct(t.up_cond),pct(t.acc),tag(met?'TAK':'NIE',met?'ok':'no')]
  });
- return grid(card(title('Sześć założeń sprawdzonych osobno','Pierwsza wartość to wymagana trafność, druga to minimalne pokrycie. Filtry wybrano wyłącznie w rozwoju.',btn('exportSelect','Pobierz filtry CSV'))+
+ return grid(card(title('Czy pominięcie części dni pomaga?',coverageNote))+
+ card(title('Sześć założeń sprawdzonych osobno','Pierwsza wartość to wymagana trafność, druga to minimalne pokrycie. Filtry wybrano wyłącznie w rozwoju.',btn('exportSelect','Pobierz filtry CSV'))+
  table(['Cel','Model i filtr','Trafienia / prognozy','Pokrycie','Trafność wybranych','Wzrost w te dni','Trafienia / dni','Spełniony'],target)+
  note('Każdy wariant wybrano na podstawie dolnej granicy przedziału w rozwoju, przy minimum 60 prognozach. Wiersze mogą wskazywać ten sam filtr. Rzeczywiste pokrycie zmienia się z miesiąca na miesiąc. Wstrzymanie prognozy daje zero trafień w wyniku dziennym.'))+
  card(title('Trafność a liczba decyzji',fmt(sc.length)+' konfiguracji selektywnych')+
@@ -331,6 +340,152 @@ function horizonView(){
  note('Przedział obejmował '+fmt(interval.contained)+' z '+fmt(interval.n)+' zamknięć. Średnia szerokość wyniosła '+fmt(interval.mean_width,2)+' pkt. Wynik jest empiryczny. Zależności czasowe wykluczają gwarancję przyszłego pokrycia.')));
 }
 const addenda=/*EXTRA_FIELDS*/{};
+// Optional post-run replay. These counts are read only and cannot choose a new model.
+const whole=addenda.whole||null, fullCache=new Map();
+const longPeriods=[['all','2020–2026 · cała historia'],['warm','2020–2022 · nauka'],['dev','2023–2025 · rozwój'],
+ ['2026','2026 · do 1 grudnia'],['since','2023–2026 · od rozwoju'],['overlap','2026 · do 22 maja'],
+ ['extra','2026 · od 26 maja'],['complete','2026 · sesje z kompletem minut'],
+ ...[2020,2021,2022,2023,2024,2025].map(y=>[String(y),String(y)])];
+let longBits=null, longPeriod='all', longSort='hits', longDesc=true, longFilter='all',longText='',longPage=0;
+if(whole){
+ pages[8]='Lata 2020–26';titles[8]='Wszystkie lata i modele';
+ longBits=atob(whole.codes);
+}
+const inGroup=(d,i,k)=>k==='all'||(k==='warm'&&d<'2023')||(k==='since'&&d>='2023')||
+ (k==='dev'&&d>='2023'&&d<'2026')||(k==='overlap'&&d>='2026'&&d<=whole.split)||
+ (k==='extra'&&d>whole.split)||(k==='complete'&&whole.complete[i]===1)||d.slice(0,4)===k;
+function directionAt(j,i){
+ const start=j*Math.ceil(whole.dates.length/4);
+ return ((longBits.charCodeAt(start+(i>>2))>>((i&3)*2))&3)-1;
+}
+function resultSet(period){
+ if(fullCache.has(period))return fullCache.get(period);
+ const days=whole.dates.map((date,i)=>i).filter(i=>whole.truth[i]!==9&&inGroup(whole.dates[i],i,period));
+ const a=whole.groups[period],n=days.length;
+ if(n!==a.n)throw Error('Nie zgadza się liczba sesji');
+ const list=mrows.map((entry,j)=>{
+   let up=0,down=0,issued=0;
+   for(let z=0;z<n;z++){
+     const i=days[z],v=directionAt(j,i);
+     if(!v)continue;
+     issued++;
+     if(v===whole.truth[i]){if(v===1)up++;else down++}
+   }
+   const hits=up+down;
+   return {id:entry.id,development:j+1,issued,hits,n,acc:hits/n,up,down,
+      coverage:issued/n,conditional:rate(hits,issued),shortfall:Math.max(0,a.required-hits),calendar:hits/a.days};
+ });
+ const by=Object.fromEntries(list.map(z=>[z.id,z]));
+ for(const z of list){z.vs_up=z.acc-by.UP.acc;z.vs_a5=z.acc-by.A5.acc}
+ if(Math.max(...list.map(z=>z.hits))!==a.maximum||list.filter(z=>z.hits>=a.required).length!==a.goal_count)throw Error('Weryfikacja liczby trafień');
+ const result={list,by,days};fullCache.set(period,result);return result;
+}
+const longPick=id=>btn('yearFocus',size(id),id,'link');
+function allSummary(){
+ if(!whole)return '';
+ const group=whole.groups[isTest()?'2026':'dev'],max=group.maximum;
+ const leaders=group.maximum_ids.slice(0,3).map(queryId).join(' · '),local=data.choices.local_rank_leader;
+ const line=group.goal_count===0?'Żaden z '+fmt(board.length)+' wariantów nie osiągnął 75%.':'Próg osiągnęło '+fmt(group.goal_count)+' z '+fmt(board.length)+' wariantów.';
+ return card(title(line,'Wspólne dni oceny · '+fmt(group.distinct)+' różnych sekwencji prognoz',btn('go','Zobacz lata 2020–2026 →',8,'btn small'))+
+  '<div class="strip"><span>Najwyższa trafność '+(isTest()?'po odczytaniu testu':'w rozwoju')+'</span>'+leaders+
+  '<b>'+pct(max/group.n)+'</b><span>'+fmt(max)+' / '+fmt(group.n)+'</span>'+
+  (group.maximum_ids.length>3?tag('Remis · '+fmt(group.maximum_ids.length)):'')+'<span class="divider">|</span><span>Do celu potrzeba '+fmt(group.required)+' trafień.</span></div>'+
+  note((isTest()?'Wybór najlepszego wyniku po sprawdzeniu testu zawyża ocenę jakości. ':'')+
+  'Lider rankingu rozwojowego na tej historii to '+size(local)+' ('+pct(lookup[local].acc)+' w widocznym okresie). Wybór dokonany przed otrzymaniem plików pozostaje bez zmian.')+
+  note('W całej historii 2020–2026 najwyższą trafność miał '+longPick(whole.groups.all.maximum_ids[0])+' · <b>'+pct(whole.groups.all.maximum/whole.groups.all.n)+'</b>. Stała prognoza wzrostu uzyskała '+pct(whole.groups.all.up/whole.groups.all.n)+'. Lata 2020–2022 obejmują początkową naukę.'));
+}
+function longEntries(){
+ const key=longSort, subset=resultSet(longPeriod), q=longText.toLowerCase().trim().split(/\s+/);
+ const featured=uniq([champion,...signalKeys,data.choices.local_rank_leader,data.choices.best_acc]);
+ return subset.list.filter(z=>{
+   const m=mrows[z.development-1];
+   if(longFilter==='shown'&&!featured.includes(z.id))return false;
+   if(longFilter==='target'&&z.acc<.75)return false;
+   if(longFilter==='ahead'&&!(z.vs_up>0&&z.vs_a5>0))return false;
+   if(longFilter==='both'&&![resultSet('dev').by[z.id],resultSet('2026').by[z.id]].every(x=>x.vs_up>0&&x.vs_a5>0))return false;
+   return q.every(item=>[z.id,m.title,m.algo,m.family].join(' ').toLowerCase().includes(item));
+ }).sort((a,b)=>{
+   if(a[key]===null)return 1;if(b[key]===null)return -1;
+   let r=typeof a[key]==='string'?a[key].localeCompare(b[key]):a[key]-b[key];
+   return (longDesc?-r:r)||a.development-b.development;
+ });
+}
+function longRanking(){
+ const rows=longEntries(),per=12,start=longPage*per;
+ if(!rows.length)return '<p class="cue">Żaden wariant nie spełnia wybranych warunków.</p>';
+ const head=[['id','Model'],['hits','Trafienia'],['acc','Trafność'],['vs_up','Δ wzrost'],['vs_a5','Δ A5'],['issued','Prognozy'],['conditional','Po wydaniu'],['calendar','Kalendarz'],['shortfall','Brak do 75%'],['development','Poz. w rozwoju']];
+ return table(head.map(([k,t])=>btn('longSort',t+(longSort===k?(longDesc?' ↓':' ↑'):''),k,'sort')),rows.slice(start,start+per).map(z=>{
+  const tr=[longPick(z.id)+(z.id===champion?' '+tag('WYBÓR','ok'):''),fmt(z.hits)+' / '+fmt(z.n),'<b>'+pct(z.acc)+'</b>',gap(z.vs_up),gap(z.vs_a5),fmt(z.issued),pct(z.conditional),pct(z.calendar),fmt(z.shortfall),fmt(z.development)];
+  tr.cls=z.id===state.model?'chosenrow':'';return tr
+ }),'compact')+pager('longPage',longPage,rows.length,per);
+}
+function downloadLongDays(){
+ const j=cols[state.model], rows=[];
+ whole.dates.forEach((date,i)=>{
+   if(!inGroup(date,i,longPeriod))return;
+   const predicted=directionAt(j,i),actual=whole.truth[i];
+   rows.push({data:date,okres:date<'2023'?'nauka':date<'2026'?'rozwój':'test',model:state.model,
+       prognoza:predicted===0?'BRAK':predicted>0?'WZROST':'SPADEK',
+       kierunek:actual===9?'NIEDOSTĘPNY':actual===0?'BEZ ZMIANY':actual>0?'WZROST':'SPADEK',
+       trafienie:actual===9?null:+(predicted!==0&&predicted===actual)});
+ });
+ exportCsv('historia_'+state.model+'_'+longPeriod,rows);
+}
+function yearly(){
+ const id=state.model,g=whole.groups[longPeriod], selected=resultSet(longPeriod),a=selected.by[id],up=selected.by.UP;
+ const yrKeys=['2020','2021','2022','2023','2024','2025','2026','dev','since','all'];
+ const description={warm:'Nauka',dev:'2023–25 · rozwój',since:'Od 2023',all:'2020–26 · całość'};
+ const yearRows=yrKeys.map(k=>{
+   const m=resultSet(k).by,z=m[id], best=whole.groups[k], lab=description[k]||k;
+   const tr=[btn('group',lab,k,'link'),fmt(z.hits)+' / '+fmt(z.n),pct(z.acc),pct(m.A5.acc),pct(m.UP.acc),pct(z.coverage,1),fmt(z.shortfall)];
+   tr.cls=k===longPeriod?'chosenrow':'';return tr
+ });
+ const points=yrKeys.slice(0,7);
+ const ytags=points.map(k=>[k,resultSet(k).by[id],resultSet(k).by.UP]);
+ const comp=ytags.map(([k,t,u])=>'<div class="yrline"><b>'+k+'</b><div class="ybar"><i style="width:'+100*t.acc+'%"></i><span style="left:'+100*u.acc+'%"></span></div><b>'+pct(t.acc,1)+'</b></div>').join('');
+ const driftKeys=['overlap','extra','complete'];
+ const globalTest=whole.counts.find(r=>r.control==='UP'&&r.block===5);
+ const refRows=uniq([champion,data.choices.local_rank_leader,...whole.groups['2026'].maximum_ids.slice(0,3),whole.groups.all.maximum_ids[0],'A5','UP',id]).map(key=>{
+    const ref=resultSet('dev').by[key],test=resultSet('2026').by[key],all=resultSet('all').by[key];
+    return [longPick(key),pct(ref.acc),pct(test.acc),pct(all.acc),gap(test.acc-ref.acc)];
+ });
+ return currentBar()+grid(
+  card(title('Zakres porównania',size(id)+' · '+fmt(g.n)+' ocenialnych sesji z '+fmt(g.days),
+      options('longPeriod',longPeriod,longPeriods,'Wybierz zakres porównania'))+
+    '<div class="strip">'+btn('group','Cała historia','all','btn small')+btn('group','Od 2023','since','btn small')+btn('group','Test 2026','2026','btn small')+
+    btn('saveLongDays','Pobierz dni modelu CSV','','btn small')+'</div>'+
+    note('Najwyższa trafność po przejrzeniu tego okresu · '+g.maximum_ids.slice(0,3).map(longPick).join(' · ')+
+      (g.maximum_ids.length>3?' i inne ('+fmt(g.maximum_ids.length)+' łącznie)':'')+' · <b>'+pct(g.maximum/g.n)+'</b> ('+fmt(g.maximum)+' / '+fmt(g.n)+'). Do 75% potrzeba '+fmt(g.required)+' trafień.'))+
+  stat('Trafność w okresie',pct(a.acc),fmt(a.hits)+' trafień na '+fmt(a.n)+' sesji')+
+  stat('Pokrycie',pct(a.coverage),fmt(a.issued)+' prognoz · '+fmt(a.n-a.issued)+' braków')+
+  stat('Zawsze wzrost',pct(up.acc),dpp(a.vs_up)+' względem kontroli')+
+  stat('Warianty z trafnością ≥ 75%',fmt(g.goal_count)+' / '+fmt(mrows.length),'Najwyższy wynik po wyborze · '+pct(g.maximum/g.n))+
+  card(title('Porównanie roczne','Kliknij wiersz okresu, aby zmienić zakres. W 2026 r. ostatnim dniem jest 1 grudnia.')+
+    table(['Okres','Trafienia','Model','A5','Wzrost','Pokrycie','Brak do 75%'],yearRows,'compact')+
+    note('Wyniki łączne obejmują powyższe lata. Wczesne wyniki z lat 2020–2022 odtworzono po ustaleniu reguł. Uczciwszą ocenę jakości przeniesienia daje test w 2026 r.'),'c7')+
+  card(title('Roczna trafność',size(id))+legend([['Model',pal.main],['Wzrost',pal.ref],['75%',pal.target]])+
+    '<div class="yrbars">'+comp+'</div>'+row('Wynik na całym kalendarzu okresu',pct(a.calendar))+
+    row('Po wydaniu prognozy',pct(a.conditional))+row('Wzrosty',a.up+' / '+g.up)+row('Spadki',a.down+' / '+g.down)+
+    note('Wynik na kalendarzu liczy każdą brakującą wycenę jako chybienie. Wskaźnik po wydaniu prognozy pomija dni bez decyzji.'),'c5')+
+  card(title('Wyniki wszystkich algorytmów',fmt(g.distinct)+' różnych sekwencji kierunków w okresie · '+fmt(g.better_both)+' wariantów powyżej A5 i stałego wzrostu',
+      btn('saveLong','Pobierz tabelę CSV'))+
+    '<div class="filters"><input id="longText" type="search" aria-label="Wyszukaj w historii" placeholder="Szukaj modelu lub rodziny" value="'+esc(longText)+'">'+
+    options('longFilter',longFilter,[['all','Wszystkie konfiguracje'],['shown','Wcześniejsze metody'],['target','Trafność co najmniej 75%'],['ahead','Lepsze od A5 i wzrostu'],['both','Lepsze od obu w rozwoju i teście']],'Filtr w tabeli lat')+
+    btn('clearLong','Wyczyść','','btn small')+'</div><div id="lt">'+longRanking()+'</div>'+
+    note('Wybierz model w tabeli, aby odświeżyć jego historię. Sortowanie po wynikach znanych po zakończeniu okresu jest wyłącznie opisowe. Wszystkie wartości „Brak do 75%” są liczbami sesji.'))+
+  card(title('Co się zmieniło po 2025 r.?','Wskazany model, liderzy po ocenie, reguły kontrolne i aktywny model')+
+    table(['Model','Rozwój','Test','Całość','Δ test − rozwój'],refRows,'compact')+
+    note('W teście z losowym odwracaniem różnic trafień w blokach po 5 sesji p dla maksimum nad stałą prognozą wzrostu to '+fmt(globalTest.p_any,3)+'. Próba obejmuje cały zbiór kandydatów przy ustalonych prognozach. To dodatkowa kontrola wielokrotnego wyboru.'),'c6')+
+  card(title('Odporność w 2026 roku',size(id))+
+    table(['Sesje','Trafienia','Model','A5','Wzrost'],driftKeys.map((k,i)=>{
+      const m=resultSet(k).by,z=m[id];return [btn('group',['Do 22 maja','Od 26 maja','Komplet minut'][i],k,'link'),fmt(z.hits)+' / '+fmt(z.n),pct(z.acc),pct(m.A5.acc),pct(m.UP.acc)];
+    }),'compact')+
+    note('Pierwsze dwa wiersze dzielą test według końca poprzedniej historii BID/ASK. Wiersz z kompletem minut to podzbiór całego 2026 r. Wymaga pełnej sesji i świecy z 09.28. Nie można znać tego warunku przed otwarciem.'),'c6')+
+  card(title('Jak traktujemy pierwsze lata?')+
+    '<p>Historia zaczyna się w 2020 r. Do pierwszego dopasowania potrzeba 35 wcześniejszych rozstrzygnięć i pełnej sesji odstępu. Dopasowanie następuje na początku miesiąca lub kwartału. Stałe reguły wzrostu i spadku działają od pierwszego dnia. Do początku 2022 r. modele zespołowe bez historii prognoz korzystają z wcześniejszej większości, a kalibratory zachowują prognozę bazową. Dni bez decyzji dają zero trafień.</p>'+
+    note('Rozwój obejmuje lata 2023–2025. W teście 2026 model aktualizował parametry tylko na wcześniejszych dniach według ustalonego harmonogramu. Wcześniejsze prace obejmowały część tej samej historii, więc wynik wymaga jeszcze obserwacji w przyszłości.')));
+}
+
 function postRows(name){
  return (addenda[name]||[]).filter(v=>v.phase===(isTest()?'test':'development'));
 }
@@ -486,7 +641,7 @@ function method(){
  return grid(card(title('Co dokładnie przewidujemy?')+`<p>Jedna prognoza na sesję dla kwotowania USA500.IDX/USD, kontraktu CFD na S&P 500. Oceniamy znak różnicy między średnią cen BID i ASK na zamknięciu a analogiczną ceną na otwarciu. Zmiana równa zero oraz brak decyzji nie dają trafienia.</p><div class="line"></div>`+
  row('Kalendarz','XNYS · Nowy Jork')+row('Godziny standardowe','09.30–16.00 ET')+row('Ostatni początek minuty wejściowej','09.28 ET')+
  row('Prognoza','1 ms przed otwarciem')+row('Granica wzrostu','Wynik ≥ 0,50')+
- note('Prognoza korzysta z cen US500 oraz kalendarza. Ani VIX, ani benchmark, ani bieżące otwarcie nie wchodzą do modelu. GODZINY UTC przesuwają się wraz ze zmianami czasu. Harmonogram uwzględnia święta i skrócone sesje.'),'c6')+
+ note('Prognoza korzysta z cen US500 oraz kalendarza. Ani VIX, ani benchmark, ani bieżące otwarcie nie wchodzą do modelu. Godziny UTC przesuwają się wraz ze zmianami czasu. Harmonogram uwzględnia święta i skrócone sesje.'),'c6')+
  card(title('Co podlegało wyborowi?')+`<p>${size(champion)} wykorzystuje ${esc(z.group)}. Model rozwoju wybrano według trafności, najgorszego roku, równowagi klas, błędu Brier oraz zmienności rocznej trafności. Pełne próby pomocnicze pozostają w tabelach.</p><div class="line"></div>`+
  row('Początkowa nauka',short(qinfo.split.development.first)+' – 2022')+
  row('Porównanie kroczące','2023 – 2025')+row('Test czasowy',short(qinfo.split.sealed.first)+' – '+short(qinfo.split.sealed.last))+
@@ -614,6 +769,7 @@ function crossPanel(){
  note('Filtry są opisowe. Każdy warunek przewagi wymaga ściśle większej liczby trafień na tych samych dniach danego źródła. Cztery porównania obejmują rozwój 2023–2025 oraz test w 2026 r. na dwóch częściowo pokrywających się historiach. Wybór po obejrzeniu wyników wymaga nowej próby.'));
 }
 function sourceView(){
+ if(whole)return yearly();
  const extra=data.extqc?.additional,tests=data.extqc?.parts.test;
  return currentBar()+grid(extDetails()+crossPanel()+sourcesAfter()+
  byYear(data.years,qinfo.alt?'Dukascopy / Tickstory':'Własne dane US500')+
@@ -632,6 +788,11 @@ function shell(){
  }
  const status=isTest()?'Test czasowy zamrożonej reguły':'Rozwój i wybór modelu';
  $('#heading').innerHTML=`<div class="heading"><div><h1>${titles[state.page]}</h1><div class="sub">${status} &nbsp; · &nbsp; ${label(days[0].date)} – ${label(days.at(-1).date)} &nbsp; · &nbsp; ${fmt(D.summary.n)} ocenionych sesji</div></div>${periods()}</div>`;
+ if(state.page===8&&whole){
+  $('#heading').innerHTML='<div class="heading"><div><h1>Wszystkie lata i modele</h1><div class="sub">USA500IDXUSD · 2020–2026 · sesje nowojorskie</div></div>'+btn('go','Wróć do wyniku →',0,'btn small')+'</div>';
+  $('#notice').innerHTML='<div class="banner">'+logoInfo+'<div>Wynik całej historii zawiera okres początkowej nauki. Porównanie 2026 pokazuje zamrożone reguły po 2025 r. Brak prognozy i płaski dzień zawsze oznaczają chybienie.</div></div>';
+  $('#app').innerHTML=yearly();return;
+ }
  if(state.page===8)$('#heading').querySelector('.sub').textContent=(D.external?'Oddzielne szeregi CFD · ':'')+status+' · tabela roczna obejmuje pełną historię';
  const seal=qinfo.split.sealed;
  let msg=qinfo.alt?`<b>Oddzielna historia Dukascopy / Tickstory.</b> Brak odczytu pełnych załączników. Źródło obejmuje ${label(qinfo.split.development.first)} – ${label(seal.last)}. W 2026 r. dostępnych jest ${seal.eligible} z ${seal.sessions_full} sesji do 1 grudnia.`:
@@ -644,7 +805,7 @@ function periods(){
 }
 function display(top=false){
  const into=$('#nav');let left=into.scrollLeft;
- into.innerHTML=pages.map((t,i)=>btn('go',t,i,state.page===i&&state.tab!=='paper'?'chosen':'')).join('');
+ into.innerHTML=(whole?[0,8,1,2,3,4,5,6,7]:pages.map((_,i)=>i)).map(i=>btn('go',pages[i],i,state.page===i&&state.tab!=='paper'?'chosen':'')).join('');
  into.scrollLeft=left;
  const here=into.querySelector('.chosen');
  if(here){if(here.offsetLeft+here.offsetWidth>into.scrollLeft+into.offsetWidth-15)into.scrollLeft=here.offsetLeft+here.offsetWidth-into.offsetWidth+15;else if(here.offsetLeft<into.scrollLeft+16)into.scrollLeft=here.offsetLeft-16}
@@ -685,6 +846,16 @@ document.addEventListener('click',e=>{
  if(key==='hz'){state.horizon=v;display();return}
  if(key==='wp')state.weekPage=+v;
  if(key==='risk')state.risk=v;
+ if(key==='yearFocus'){
+  if(state.page!==8){state.page=8;longPeriod='all';longPage=0}
+  state.model=v;clearDates();top=true
+ }
+ if(key==='group'){longPeriod=v;longPage=0;top=true}
+ if(key==='longSort'){longDesc=longSort===v?!longDesc:!['id','development','shortfall'].includes(v);longSort=v;longPage=0;$('#lt').innerHTML=longRanking();return}
+ if(key==='longPage'){longPage=+v;$('#lt').innerHTML=longRanking();$('#lt').scrollIntoView({block:'start'});return}
+ if(key==='clearLong'){longPage=0;longText='';longFilter='all';longSort='hits';longDesc=true;$('#longText').value='';$('#longFilter').value='all';$('#lt').innerHTML=longRanking();return}
+ if(key==='saveLong'){exportCsv('rok_'+longPeriod,longEntries());return}
+ if(key==='saveLongDays'){downloadLongDays();return}
  if(key==='source'){state.model=v;display();return}
  if(key==='crossFilter'){crossFilter=v;crossPage=0;display();return}
  if(key==='crossPage'){crossPage=+v;display();return}
@@ -698,9 +869,11 @@ document.addEventListener('click',e=>{
  if(key==='exportHorizon'){exportCsv('horyzonty',unpack(D.horizons));return}
  display(top);
 });
-document.addEventListener('input',e=>{if(e.target.id==='search'){state.q=e.target.value;state.p=0;$('#mt').innerHTML=modelTable()}});
+document.addEventListener('input',e=>{if(e.target.id==='longText'){longText=e.target.value;longPage=0;$('#lt').innerHTML=longRanking();return}if(e.target.id==='search'){state.q=e.target.value;state.p=0;$('#mt').innerHTML=modelTable()}});
 document.addEventListener('change',e=>{
  let v=e.target.value,k=e.target.id;
+ if(k==='longPeriod'){longPeriod=v;longPage=0;display(true);return}
+ if(k==='longFilter'){longFilter=v;longPage=0;$('#lt').innerHTML=longRanking();return}
  if(['fam','kind'].includes(k)){state[k]=v;state.p=0;$('#mt').innerHTML=modelTable();return}
  if(['dayFilter','environment','from','to','daySort'].includes(k)){state[k]=v;state.dayPage=0;$('#dt').innerHTML=diary();return}
  if(k==='sourceModel'){state.model=v;clearDates();display();return}

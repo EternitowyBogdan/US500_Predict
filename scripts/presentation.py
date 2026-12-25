@@ -60,14 +60,31 @@ def view_inputs(lab):
         labels.to_parquet(dest/'replication/labels.parquet')
         yield dest
 
-def extend(lab,output):
+def extend(lab,output,history=None):
+    additional=tables(lab)
+    if history is not None:
+        note=read(history/'receipt.json')
+        require(note['source']==digest(lab/'freeze.json'),'HISTORY_SOURCE')
+        verify_files(history,note['hashes'])
+        extra=read(history/'payload.json')
+        table=pd.read_csv(lab/'research/development/leaderboard.csv',usecols=['id'])
+        require(extra['order']==table.id.tolist(),'HISTORY_MODEL_ORDER')
+        require(len(extra['dates'])==len(extra['truth'])==len(extra['complete']),'HISTORY_DATES')
+        additional['whole']=extra
     with view_inputs(lab) as context:
         build(context,output,False)
-    payload=json.dumps(tables(lab),allow_nan=False,ensure_ascii=True,separators=(',',':')).replace('<','\\u003c')
+    payload=json.dumps(additional,allow_nan=False,ensure_ascii=True,separators=(',',':')).replace('<','\\u003c')
     base=output.read_text(encoding='utf-8')
     tag='/*EXTRA_FIELDS*/{}'
     require(base.count(tag)==1,'DASHBOARD_FIELDS')
     output.write_text(base.replace(tag,payload),encoding='utf-8')
     print('Extended report',digest(output))
 
-if __name__=='__main__':extend(Path(sys.argv[1]),Path(sys.argv[2]))
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('run',type=Path)
+    p.add_argument('html',type=Path)
+    p.add_argument('--history',type=Path)
+    args=p.parse_args()
+    extend(args.run,args.html,args.history)
