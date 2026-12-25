@@ -23,6 +23,29 @@ def find_sides(path):
     require(bids and asks,'POTRZEBNE_BID_I_ASK')
     return bids,asks
 
+def input_proof(package,owners=None,reference=False):
+    require(reference!=bool(owners),'WYBIERZ_ZRODLO')
+    if reference:return {'copy':digest(package/'data/audit.json')}
+    b,a=find_sides(owners)
+    return {'bid':[digest(p) for p in b],'ask':[digest(p) for p in a]}
+
+def check_resume(lab,package,owners=None,reference=False):
+    """Prevent accidentally reporting an earlier run when the selected files changed."""
+    doc=lab/'job.json'
+    require(doc.is_file(),'BRAK_DZIENNIKA_PRZEBIEGU')
+    require(read(doc)['input']==input_proof(package,owners,reference),'ZMIENIONO_DANE_UZYJ_NOWEGO_KATALOGU')
+    for name in ('recipe.json','spy.csv','fx.csv'):
+        if (lab/name).exists():
+            require(digest(lab/name)==digest(package/name),'INNA_WERSJA_PAKIETU')
+    if (lab/'freeze.json').exists():verify(lab)
+    if (lab/'wynik/dashboard.html').exists():
+        require((lab/'test/receipt.json').is_file() and (lab/'wynik/audit.json').is_file(),'BRAK_RAPORTU')
+        note=read(lab/'wynik/audit.json')
+        require(read(lab/'test/receipt.json')['manifest']==digest(lab/'freeze.json') and
+                note['status']=='MATCH','NIEZGODNY_RAPORT')
+        require(all(digest(lab/'wynik'/k)==v for k,v in note['files'].items()),'ZMIENIONO_WYNIKI')
+    return True
+
 def copy_file(src,dest):
     require(src.is_file(),'NIEPELNY_PAKIET')
     if dest.exists():
@@ -34,11 +57,8 @@ def copy_file(src,dest):
 
 def initial(lab,pack,owners=None,reference=False):
     require(not (lab/'opened.json').exists() and not (lab/'freeze.json').exists(),'PROBA_JUZ_ZAMROZONA')
-    require(reference!=bool(owners),'WYBIERZ_ZRODLO')
-    if owners:
-        b,a=find_sides(owners)
-        inputs={'bid':[digest(p) for p in b],'ask':[digest(p) for p in a]}
-    else:inputs={'copy':digest(pack/'data/audit.json')}
+    inputs=input_proof(pack,owners,reference)
+    if owners:b,a=find_sides(owners)
     if lab.exists():
         require((lab/'job.json').is_file() and read(lab/'job.json')['input']==inputs,'INNY_KATALOG')
     else:
@@ -105,6 +125,10 @@ def run(args):
     lab=args.run.resolve()
     require(lab!=ROOT and lab!=args.package.resolve() and lab!=lab.parent,'WYBIERZ_KATALOG_ROBOCZY')
     require(1<=args.jobs<=6,'JOBS_1_6')
+    if args.phase=='check':
+        check_resume(lab,args.package.resolve(),args.input,args.reference)
+        print('Dane zgodne z zapisanym przebiegiem.',flush=True)
+        return
     if args.phase in ('prepare','all'):
         initial(lab,args.package.resolve(),args.input,args.reference)
         prepare(lab,args.jobs)
@@ -122,7 +146,7 @@ def main():
     p=argparse.ArgumentParser(description='US500. Wyłącznie lokalne badanie kierunku. Nie wysyła zleceń.')
     p.add_argument('--run',type=Path,required=True,help='Nowy katalog badania lub ten sam przy wznowieniu.')
     p.add_argument('--package',type=Path,default=ROOT/'pakiet')
-    p.add_argument('--phase',choices=['prepare','test','report','all'],default='all')
+    p.add_argument('--phase',choices=['prepare','test','report','all','check'],default='all')
     p.add_argument('--jobs',type=int,default=3)
     g=p.add_mutually_exclusive_group()
     g.add_argument('--input',type=Path,help='Folder z dwoma plikami BID i ASK w formacie ZIP, GZ lub CSV.')
