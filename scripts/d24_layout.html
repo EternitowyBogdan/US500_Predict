@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#122d35">
+<title>Alpha Foundry | US500 | Prognozy 2026</title>
+<style>
+:root{--ink:#142e37;--muted:#526970;--rule:#d8e2e1;--bg:#f1f5f4;--cool:#216b9b;--green:#006954;--lime:#a4efd5;--ok:#077661;--okbg:#e0f5eb;--red:#af372e;--redbg:#ffede9;--amber:#85500f;--yellow:#fff1d2;--paper:#fff;--focus:#147aa4;--round:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.53 "Segoe UI",Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid var(--rule);border-radius:8px;padding:8px 13px;font-weight:600;line-height:1.35;transition:background .12s}
+button:hover{background:#e8f4f1;border-color:#98bbaf}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #e29b41;outline-offset:3px}
+select,input{border-radius:8px;border:1px solid #c5d3d4;background:white;padding:9px 10px;min-height:40px;max-width:100%}
+label>.cap{display:block;margin:0 0 5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.4vw,36px);line-height:1.18;letter-spacing:-.86px;font-weight:660}
+h2{font-size:19px;line-height:1.25;letter-spacing:-.25px;font-weight:660}
+h3{font-size:15px;font-weight:650}p{color:var(--muted)}
+small,.sm{font-size:12px;color:var(--muted)}strong{font-weight:680}
+.page{width:min(1480px,94%);margin:auto}
+header{background:#122d35;color:white}
+.brand,.tabs,.bar,.title,.tools,.pager,.leg,.inline,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{height:64px;flex-wrap:nowrap}
+.mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:var(--lime)}
+.bname{letter-spacing:1.7px;font-size:15px;font-weight:760}
+.symbol{margin-left:7px;border-left:1px solid #4d656b;padding-left:18px;color:#c4d6db;font-size:13px}
+.right{margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:4px 9px;background:#e8efef;font-size:12px;color:#28434b;font-weight:600}
+.brand .pill{color:var(--lime);background:#25444b;white-space:nowrap;letter-spacing:.3px}
+.tabs{gap:24px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.tabs button{background:none;color:#b9cdd0;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 0 13px;font-size:14px;white-space:nowrap;font-weight:550}
+.tabs button[aria-pressed=true]{color:white;border-color:var(--lime)}
+.tabs button:hover{color:white}
+.tabs button:focus-visible{outline-offset:-3px}
+.title{margin:26px 0 19px;align-items:end;justify-content:space-between}
+.title p{margin-top:7px;max-width:960px}.cap{font-size:11px;letter-spacing:.8px;font-weight:680;color:var(--muted);text-transform:uppercase}
+.card,.control,.box{background:var(--paper);border:1px solid var(--rule);border-radius:var(--round);box-shadow:0 1px 2px #122d3505;min-width:0}
+.box{padding:21px;margin-bottom:16px}
+.control{display:grid;grid-template-columns:1.22fr 1.17fr 1fr;gap:14px;padding:16px 19px;margin-bottom:12px}
+.control select,.control input{width:100%;font-weight:610;font-size:14px}
+.control .at{grid-column:1/-1;color:var(--muted);font-size:13px}
+.tools{gap:9px}.tools label{flex:1;min-width:138px}.tools input,.tools select{width:100%}
+.note{padding:12px 15px;border-radius:10px;background:#e4efef;color:#304e54;font-size:13px;overflow-wrap:anywhere}
+.note.warn,.warn{background:var(--yellow);color:#754507;border-color:#ebd5a5}
+#warning{margin-bottom:13px}
+.charthead{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px}
+.charthead p{font-size:13px;margin-top:5px}
+.grid{display:grid;gap:15px;align-items:stretch}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0}
+.card{padding:17px 19px;display:flex;flex-direction:column;position:relative;overflow-wrap:anywhere}
+.card .num{font-size:clamp(23px,2.05vw,32px);font-weight:670;letter-spacing:-.8px;line-height:1.12;margin:9px 0}
+.card.primary{background:#163b41;color:white;border-color:#163b41}
+.primary .cap,.primary .sm{color:#d8eae9}
+.primary .num{color:#b4f7dc}
+.card button{padding:0;text-align:left;background:none;border:0;font:inherit;color:var(--green);font-weight:660;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.card .sm{margin-top:2px;font-size:13px}
+.meter{height:6px;background:#426168;border-radius:4px;position:relative;margin-top:13px}
+.meter span{position:absolute;background:var(--lime);inset:0 auto 0 0;border-radius:4px}
+.meter:after{content:"";position:absolute;top:-3px;bottom:-3px;left:75%;width:2px;background:#ffcd7c;border-radius:2px}
+.twocol{grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr)}
+.equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>.box{height:calc(100% - 16px)}
+.picks{display:flex;gap:5px;flex-wrap:wrap;padding:4px;background:#edf3f2;border-radius:10px;max-width:100%}
+.picks button{font-size:12px;background:transparent;border:1px solid transparent;padding:6px 11px;color:#405b62}
+.picks button[aria-pressed=true]{background:white;border:1px solid #d5e0dd;color:var(--green);box-shadow:0 1px 1px #19494211}
+.picks button:hover{color:#04604d}
+.good,.bad,.dim,.warnstate{font-size:12px;display:inline-block;font-weight:650;line-height:1.3;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.good{background:var(--okbg);color:var(--green)}.bad{background:var(--redbg);color:var(--red)}.dim{background:#e9eeee;color:#53686f}.warnstate{background:var(--yellow);color:var(--amber)}
+.positive{color:var(--green)}.negative{color:var(--red)}
+#calendar{display:grid;grid-template-columns:45px repeat(23,minmax(12px,1fr)) 54px;gap:4px;align-items:center;margin-top:12px}
+#calendar .month,#calendar .monthCount{font-size:12px;color:var(--muted)}
+#calendar .monthCount{text-align:right}
+.day{min-width:0;padding:0;border:none;background:#dceded;border-radius:4px;width:100%;height:25px;font-size:11px;font-weight:560}
+.day.y{background:#0b7964;color:white}
+.day.n{background:#f9d9d4;color:#7e302b}.day.nu{background:#ffe5af;color:#7a4916}.day.empty{background:#e4e9e9;color:#607279}
+.day:hover,.day.sel{box-shadow:0 0 0 2px white,0 0 0 4px #154c6a;z-index:2;position:relative}
+.leg{gap:15px;font-size:12px;color:var(--muted);margin:13px 0 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}
+.plot{position:relative;overflow:hidden;min-height:220px}
+.plot svg{display:block;width:100%;height:auto}.plot .hit{cursor:crosshair;touch-action:pan-y}
+.no-break{white-space:nowrap}
+.datepick{display:flex;align-items:center;gap:8px}
+.datepick button{padding:6px 12px;font-size:17px}
+.datepick select{flex:1;font-size:14px;font-weight:640}
+.detailtop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.detailtop .side{font-size:14px;font-weight:600}
+.info{font-size:13px}.info p{margin:7px 0}
+.line{border-top:1px solid var(--rule);margin:12px 0}
+.statline{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:12px;padding:4px 0}
+.statline strong{text-align:right}
+.scroller{overflow-x:auto;scrollbar-width:thin;max-width:100%}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.38;color:var(--ink)}
+th,td{text-align:right;padding:10px 11px;border-bottom:1px solid #e4ebea;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+th{font-size:12px;font-weight:660;color:#466167;background:#f1f5f4}
+th button,td button{border:0;background:none;color:inherit;padding:0;font-size:inherit;white-space:nowrap;text-align:inherit}
+td button{color:#075e74;text-decoration:underline;text-underline-offset:3px;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+th button:hover,td button:hover{color:#03493e;border:0;background:transparent}
+td.selected,tr.selected td{background:#e3f3ec}
+tr:hover td{background-color:#f0f7f6}
+th:first-child{border-top-left-radius:7px}th:last-child{border-top-right-radius:7px}
+td.left,th.left{text-align:left}
+.compact th,.compact td{padding:8px 7px}.compact th{font-size:12px}
+.compact tr:last-child>td{border-bottom:0}
+#detail table{margin-top:12px}#detail td{font-size:13px}
+.pin td:first-child,.pin th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 #e1e9e8;z-index:1}
+.pin th:first-child{background:#f1f5f4}
+.pin tr.selected td:first-child{background:#e3f3ec}
+.pager{justify-content:flex-end;margin-top:12px;font-size:13px;gap:7px}
+.pager>span{margin-right:auto;color:var(--muted)}
+.pager button{padding:6px 11px}
+.primaryButton{background:#086853;border-color:#086853;color:white}
+.primaryButton:hover{background:#065643}
+.wide{flex:2!important}
+#summaryModel{line-break:anywhere}.subid{font-weight:550;font-size:13px;color:var(--muted);margin:6px 0}
+#daysView{margin-top:12px}
+.card .cap{letter-spacing:.55px}
+table .em{font-weight:650}
+#compare .note{margin-top:12px}
+#readme p,#readme li{font-size:14px;line-height:1.65;color:#365159}
+#readme h2,#readme h3{margin-bottom:10px}
+#readme h3{margin-top:14px}
+#readme li+li{margin-top:9px}
+.code{background:#edf4f2;border-radius:7px;padding:10px 13px;margin:12px 0;font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:#144637}
+footer{padding:9px 0 30px;font-size:12px;color:var(--muted)}
+footer span{padding-right:16px}
+#loading{padding:25px 0;color:var(--muted)}
+#riskNotice{margin:0 0 12px}
+.subtle{font-weight:400;color:var(--muted)}
+#calScroll{overflow:auto;padding:2px 4px 5px}
+#dailyTime{margin-top:7px}
+.fullwidth{width:100%}
+#pricesCard p.summaryTop{max-width:75ch}
+#infoTail{margin-top:12px}
+.voteStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:6px 0 14px}
+.voteStats>div{min-width:0;padding:0 12px;border-left:3px solid var(--rule)}
+.voteStats>div:nth-child(3){border-color:var(--ok)}
+.voteStats strong{display:block;font-size:24px;letter-spacing:-.7px;margin:5px 0}
+.voteStats small{display:block;line-height:1.55}
+#votesFoot{line-height:1.5}
+@media(max-width:900px){.voteStats{grid-template-columns:1fr 1fr}}
+@media(max-width:510px){.voteStats{gap:18px 8px}.voteStats>div{padding:0 7px}.voteStats strong{font-size:20px}}
+@media(max-width:380px){.voteStats{grid-template-columns:1fr}}
+@media(min-width:1450px){#calendar{gap:5px}.day{height:27px;font-size:12px}}
+@media(max-width:1110px){.page{width:95%}.twocol{grid-template-columns:minmax(0,1.5fr) minmax(328px,1fr)}.box{padding:16px}.control{padding:13px 15px}.card{padding:15px}.grid{gap:12px}
+#calendar{gap:3px;grid-template-columns:32px repeat(23,minmax(11px,1fr)) 42px}.day{font-size:10px;height:23px}
+#calendar .month,#calendar .monthCount{font-size:11px}.leg{gap:10px}.tabs{gap:19px}}
+@media(max-width:960px){.twocol,.equal{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.control{grid-template-columns:1fr 1fr}
+.control label:last-of-type{grid-column:1/-1}.symbol{display:none}.grid>.box{margin-bottom:5px;height:auto}.grid{margin-bottom:12px}.day{height:26px;font-size:11px}.card .num{font-size:29px}#detail .info{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}}
+@media(max-width:620px){.page{width:calc(100% - 24px)}.brand{height:55px;gap:8px}.bname{letter-spacing:1.2px;font-size:13px}.mark{width:30px;height:30px}.brand .pill{font-size:11px;padding:4px 7px}.tabs{gap:17px}.tabs button{font-size:13px;padding:10px 0}.title{margin:18px 0 13px}.title p,.note{font-size:12px}
+.control,.split{grid-template-columns:1fr}.control{padding:13px;gap:10px}.control label>.cap{margin-bottom:3px}
+.control select,.control input{font-size:13px;padding:8px 7px;min-width:0}.control label{min-width:0}.metrics{margin:11px 0}
+.card{padding:12px}.card .num{font-size:23px}.card .sm{font-size:12px}.cap{font-size:10px}.card .cap{letter-spacing:.35px}
+.grid{gap:9px}.box{padding:13px;border-radius:11px}.charthead{gap:8px;margin-bottom:12px}.charthead h2{font-size:17px}
+#calendar{grid-template-columns:22px repeat(23,minmax(0,1fr)) 33px;gap:2px 1px}#calendar .month,#calendar .monthCount{font-size:10px}
+#calScroll{padding:1px 0 5px}.day{height:19px;border-radius:3px;font-size:0}.day.sel,.day:hover{box-shadow:inset 0 0 0 2px #142c42}
+.leg{font-size:11px}#detail .info{display:block}.info p,.statline{font-size:12px}td,th{padding:9px 8px}
+.pin td:first-child,.pin th:first-child{max-width:146px;overflow:hidden;text-overflow:ellipsis}.pin td button{max-width:128px}
+.pager{font-size:12px}.pager button{font-size:12px;padding:6px 8px}.tools label{min-width:124px}
+#daysView{font-size:13px}.sm{font-size:12px}.picks{gap:2px}.picks button{padding:6px 8px}
+#chartViews{justify-content:space-between}.compact th,.compact td{padding:8px 5px}
+#detail table{font-size:12px}#detail td{font-size:12px}table{font-size:12px}
+.pager>span{min-width:100%}.plot{min-height:160px}.tabs button small{display:none}}
+@media(max-width:350px){.metrics{grid-template-columns:1fr}.brand .pill{display:none}.tabs{gap:14px}.picks button{font-size:11px}}
+@media print{body{background:white}.page{width:99%}header{background:white;color:var(--ink)}.box,.card{break-inside:avoid;box-shadow:none}.tabs,.pager,.tools button,.primaryButton,.brand .pill{display:none}.day,.card,.box{print-color-adjust:exact;-webkit-print-color-adjust:exact}.card .num{font-size:23px}.twocol{display:block}.scroller{overflow:visible}.pin td:first-child,.pin th:first-child{position:static}.card.primary{color:#122d35;background:white}.card.primary .num,.primary .cap,.primary .sm{color:var(--ink)}}
+</style>
+</head>
+<body>
+<header>
+<div class="page">
+<div class="brand">
+<span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32"><g fill="none" stroke="#153941" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26L14 5h4l10 21M10 19h12M16 19l-3 7"/></g></svg></span>
+<div class="bname">ALPHA FOUNDRY</div><span class="symbol">US500 &nbsp; / &nbsp; Sesje 2026</span>
+<span class="right pill">Analiza offline</span>
+</div>
+<nav aria-label="Widoki" class="tabs" id="nav">
+<button data-tab="price" aria-pressed="true">Ceny <small style="color:inherit">3 882</small></button>
+<button data-tab="bridge" aria-pressed="false">Cena z prognoz zmienności</button>
+<button data-tab="rv" aria-pressed="false">Zmienność</button>
+<button data-tab="method" aria-pressed="false">Jak liczymy</button>
+</nav>
+</div>
+</header>
+<main class="page">
+<div id="loading" role="status">Odczytuję wyniki zapisane w tym pliku…</div>
+<div id="ready" hidden>
+<section id="pricesCard">
+<div class="title"><div><h1 id="pageTitle">Kierunek i poziom ceny</h1><p id="subtitle"></p></div>
+<button id="downloadDay" class="primaryButton">Pobierz dni modelu ↓</button></div>
+<div class="control">
+<label><span class="cap">Trening i aktualizacja</span><select id="stage"></select></label>
+<label><span class="cap">Moment prognozy</span><select id="clock"></select></label>
+<label><span class="cap">Obserwowane ceny</span><select id="instrument"></select></label>
+<div class="at" id="clockNote"></div></div>
+<div id="warning" class="note warn" hidden></div>
+<div class="bar" id="selector">
+<label style="flex:3;min-width:200px"><span class="cap">Wybrany model</span><select class="fullwidth" id="model"></select></label>
+<label style="flex:1;min-width:134px"><span class="cap">Warunek ceny</span><select class="fullwidth" id="tol"></select></label>
+<label style="flex:1.15;min-width:155px"><span class="cap">Zbiór sesji</span><select class="fullwidth" id="fresh"></select></label>
+</div>
+<div class="metrics grid" id="metrics"></div>
+<div class="grid twocol">
+<section class="box">
+<div class="charthead"><div><h2 id="summaryModel"></h2><p id="summaryLabel"></p></div>
+<div class="picks" id="chartViews"><button data-plot="calendar" aria-pressed="true">Dni OK</button><button data-plot="close">Close</button><button data-plot="open">Open</button><button data-plot="move">Ruch</button></div></div>
+<div id="calScroll"><div id="calendar" aria-label="Kalendarz sesji"></div></div>
+<div id="plot" class="plot" hidden></div>
+<div id="legend" class="leg"></div>
+<div class="line"></div>
+<p class="sm" id="calendarNote"></p>
+</section>
+<section class="box" id="detail">
+<div class="charthead"><h2>Dzień pod lupą</h2><div id="dayBadge"></div></div>
+<div class="datepick"><button id="prev" aria-label="Poprzednia sesja">‹</button><select id="day" aria-label="Dzień w 2026"></select><button id="next" aria-label="Kolejna sesja">›</button></div>
+<div id="dailyTime" class="sm"></div>
+<div id="detailData"></div>
+</section></div>
+<section class="box" id="votes">
+<div class="charthead"><div><h2 id="votesTitle">Zgodność w wybranym dniu</h2><p id="votesSub"></p></div><button id="saveVotes">Pobierz zgodność dzienną ↓</button></div>
+<div class="voteStats" id="votesData"></div>
+<p class="sm" id="votesFoot"></p>
+</section>
+<div class="grid equal">
+<section class="box"><div class="charthead"><div><h2>Rozkład błędów dziennych</h2><p id="errorsLabel"></p></div><button id="moreErrors">Pokaż błędy ze znakiem</button></div><div class="scroller" id="errTable"></div><p class="sm" id="errFoot"></p></section>
+<section class="box" id="compare"><div class="charthead"><div><h2>Ten sam model, różne treningi</h2><p id="compLabel"></p></div></div><div id="matrix" class="scroller"></div><div class="note" id="ciText"></div></section>
+</div>
+<section class="box" id="bench">
+<div class="charthead"><div><h2>Te same dni, te same kryteria</h2><p id="benchNote"></p></div></div>
+<div class="scroller" id="against"></div><p class="sm" id="sensitivity"></p>
+</section>
+<section class="box" id="exact24" hidden>
+<div class="charthead"><div><h2>Zmiana od ceny sprzed dokładnie 24 godzin</h2><p id="exactNote"></p></div><button id="saveExact">Pobierz porównanie ↓</button></div>
+<div class="scroller" id="exactView"></div>
+<p class="sm" id="cashNote"></p>
+<p class="note" id="bothNote"></p>
+<div class="charthead" style="margin-top:16px"><div><h3 id="exactDate"></h3></div><button id="saveExactDay">Pobierz dni zmiany 24 h ↓</button></div>
+<div class="scroller" id="exactDaily"></div>
+</section>
+<section class="box" id="leader">
+<div class="charthead"><div><h2>Porównanie modeli</h2><p id="rankNote"></p></div><button id="downloadModels">Pobierz tabelę ↓</button></div>
+<div class="tools">
+<label class="wide"><span class="cap">Szukaj modelu</span><input id="find" type="search" placeholder="Identyfikator lub opis"></label>
+<label><span class="cap">Rodzina</span><select id="family"></select></label>
+<label><span class="cap">Pokaż</span><select id="filter"><option value="all">Wszystkie</option><option value="refs">Wybrane wcześniej i kontrole</option><option value="a5">Lepsze od A5</option><option value="75">Co najmniej 75%</option></select></label>
+</div>
+<div class="scroller" id="ranking" style="margin-top:14px"></div>
+<div id="rankPage" class="pager"></div>
+<p class="sm" id="infoTail"></p>
+</section>
+<section class="box">
+<div class="charthead"><div><h2>Sesja po sesji</h2><p id="listTitle"></p></div><select id="dayFilter" aria-label="Filtr statusów"><option value="all">Wszystkie dni</option><option value="ok">Tylko OK</option><option value="miss">Poza OK</option><option value="size">Poprawny kierunek, zła wartość</option><option value="wrong">Błędny kierunek</option><option value="skip">Brak prognozy</option></select></div>
+<div id="daysView" class="scroller"></div><div id="dayPage" class="pager"></div>
+</section>
+</section>
+<section id="rv" hidden>
+<div class="title"><div><h1>Kierunek zmiany zmienności</h1><p>213 prognoz zmiany wariancji zrealizowanej. Własne horyzonty i inne kryterium trafienia niż dla ceny.</p></div><button class="primaryButton" id="rvCSV">Pobierz tabelę ↓</button></div>
+<div class="bar">
+<label style="flex:1;min-width:180px"><span class="cap">Trening</span><select class="fullwidth" id="rvStage"></select></label>
+<label style="flex:1;min-width:180px"><span class="cap">Horyzont</span><select class="fullwidth" id="rvHorizon"></select></label>
+<label style="flex:1;min-width:180px"><span class="cap">Model</span><select class="fullwidth" id="rvModel"></select></label>
+</div>
+<div class="metrics grid" id="rvCards"></div>
+<section id="common" class="box">
+<div class="charthead"><div><h2>XGB, R2_BASE i OPEN_RATIO</h2><p>10:30–11:30 w Nowym Jorku. Zmiana względem tego samego okna poprzedniej sesji.</p></div><button id="controlCSV">Pobierz wspólne dni ↓</button></div>
+<div class="scroller" id="rvCommon"></div><p id="rvCommonHint" class="note" style="margin-top:12px"></p>
+<h3>Niepewność na wspólnych datach</h3>
+<div class="scroller" id="rvIntervals"></div>
+<p class="sm">Przedziały 95% pochodzą z 20 000 losowań bloków pięciu kolejnych sesji. Granica dolna uwzględnia cztery sprawdzane warunki. Wszystkie cztery muszą przekroczyć wskazane progi. W próbie bez wspólnych okien pomijamy sesję po każdej zaliczonej obserwacji.</p>
+</section>
+<section class="box">
+<div class="charthead"><div><h2>Porównanie wszystkich 213 modeli</h2><p id="rvNote"></p></div>
+<button id="downloadRvDay">Pobierz dni modelu ↓</button></div>
+<div class="scroller" id="rvAll"></div><div class="pager" id="rvPages"></div>
+<p class="sm">Trafność zbalansowana to średnia trafności dla obu klas. Mniejszy Brier i QLIKE oznaczają mniejszy błąd. 16 wariantów podaje wyłącznie kierunek zmiany zmienności.</p>
+</section></section>
+<section id="readme" hidden>
+<div class="title"><h1>Jak liczymy zgodność</h1></div>
+<div class="grid equal">
+<section class="box">
+<h2>Jeden dzień daje najwyżej jedno OK</h2>
+<p>Porównujemy prognozę i realizację w tej samej sesji. Znak różnicy Close − Open określa wzrost, spadek lub remis. Obie rzeczywiste ceny muszą zmieścić się w granicach ±5% odpowiednich prognoz, łącznie z granicami.</p>
+<div class="code">Dni OK (%) = 100 × liczba dni z OK / liczba sesji w analizowanym zbiorze</div>
+<h3>Co mierzy zgodność w jednym dniu?</h3>
+<p>Każdy pojedynczy model może uzyskać 0 lub 1. Dla całego katalogu w danej sesji pokazujemy udział wszystkich modeli z poprawnym wynikiem oraz, osobno, odsetek wydanych prognoz zgodnych z kierunkiem wybranego modelu. Najnowsza sesja jest wybierana po otwarciu widoku. Klikając inny dzień, zobaczysz też udział dni OK od początku bieżącej próby do wskazanej daty.</p>
+<p style="margin-top:10px">Dawny panel 14 głosów uwzględniał A1–A7, A6_GB, F501, F502, F502P, PD19, E11 i S17. Rozbieżność to dwukrotna liczba głosów mniejszości podzielona przez 14. Dla 10 wzrostów i 4 spadków udział głosów za wzrostem to 71,43%, rozbieżność to 57,14%. W tej kontroli potrzebne są wszystkie głosy. Podobne modele mogą głosować identycznie i razem się mylić.</p>
+<p>Przy prognozie 7 000 pkt tolerancja wynosi ±350 pkt. Przy prognozie ruchu o 20 pkt tolerancja ±5% ruchu wynosi ±1 pkt. Te dwa testy odpowiadają na różne pytania. Każdy zachowuje warunek kierunku.</p>
+<h3>Braki i precyzja</h3>
+<p>Bez sygnału nie ma zielonego dnia. Sesja zostaje w mianowniku. Brak rzeczywistej ceny uniemożliwia ocenę i wyłącza sesję dla wszystkich modeli danego instrumentu. Błędy liczymy z dostępnych prognoz, łącznie z nietrafionymi. Zaokrąglamy dopiero przy wyświetlaniu. Odchylenie standardowe opisuje populację ocenionych dni.</p>
+<h3>Błąd pary</h3>
+<p>Błąd procentowy to 100 × |prognoza − realizacja| / |prognoza|. Błąd pary to większy z błędów procentowych Open i Close. Błąd ze znakiem jest dodatni, jeżeli prognoza zawyża rzeczywisty poziom.</p>
+</section>
+<section class="box">
+<h2>Co wie model</h2>
+<p>Chronologiczny test rozpoczyna się 2 stycznia i kończy 24 grudnia 2026 r. Historia wejściowa zaczyna się 1 stycznia 2020 r. Wykorzystujemy zakończone minuty i świece M5. W testach chronologicznych pozostawiamy jedną sesję karencji dla etykiet.</p>
+<h3>Trening i odcięcia</h3>
+<p>Trening dzienny uwzględnia wyłącznie wcześniejsze dostępne wyniki. Aktualizacja okresowa zachowuje harmonogram miesięczny i kwartalny z katalogu. Zamrożenie na koniec roku dotyczy parametrów, a każda prognoza korzysta z bieżących dostępnych cech. Wariant z odpowiedziami z 2026 r. służy wyłącznie do pomiaru dopasowania.</p>
+<h3>Prognozy czasu i ceny</h3>
+<p>Podstawowo oba poziomy wyznaczamy 24 godziny przed Close. Do Open pozostaje wówczas 17,5 godziny, a w krótkiej sesji 20,5 godziny. Można także wybrać dwa osobne terminy. Przy przerwie w notowaniach korzystamy z ostatniego rzeczywistego odczytu. Wiek ceny podajemy w szczegółach dnia.</p>
+<p style="margin-top:10px">Do prognozy otwarcia szacujemy lukę od ostatniego odczytu. Do zamknięcia stosujemy prognozowany znak i typową bezwzględną wielkość zmiany. Poprawkę zależną od modelu wyznaczamy z jego wcześniejszych prognoz. Rzeczywiste Open nie służy do obliczenia prognozy Close.</p>
+</section></div>
+<div class="grid equal">
+<section class="box">
+<h2>Materiały źródłowe</h2>
+<p>USA500IDXUSD jest kontraktem CFD. Dane pochodzą z archiwów BID i ASK użytkownika do 1 grudnia i zweryfikowanego rozszerzenia Dukascopy dla kolejnych 17 sesji. Ceną jest średnia obu stron na otwarciu pierwszej i na zamknięciu ostatniej minuty sesji XNYS. Nie ma przesuwania końców.</p>
+<h3>Porównanie z S&amp;P 500</h3>
+<p id="cashSource" hidden></p>
+<p>Osobne odniesienie to kasowy SPX z przesłanego archiwum społecznościowego M1 do 21 grudnia. To seria cenowa. Ostatni odczyt M1 może różnić się od oficjalnego zamknięcia. Sprawdzamy te same prognozy CFD względem poziomów SPX bez korygowania różnicy między instrumentami. Wariant ścisły pomija sesję z luką i sesje ze spornymi świecami obejmującymi początek lub koniec dnia.</p>
+<h3>Zmienność</h3>
+<p>Prognozy zmienności dotyczą wzrostu wariancji względem poprzedniego okna. Wykorzystują też wcześniejsze dostępne dane zewnętrzne, w tym informacje o VIX. W dodatkowym teście 213 klasyfikatorów ceny korzysta z wcześniejszych wyników D1 i I60. Pierwsza warstwa pozostaje zamrożona po 2024 r. Druga uczy się od 2023 r., od kiedy mamy prognozy historyczne bez trenowania na ocenianej sesji.</p>
+</section>
+<section class="box">
+<h2>Co można wywnioskować</h2>
+<p>Poprzedni raport o kierunku ceny podawał odsetek poprawnych znaków. Obecne kryterium łączy znak z dokładnością wyceny. <span id="flatControl"></span></p>
+<h3>Niepewność i wybór najlepszego wyniku</h3>
+<p>Przedziały 95% dla głównego testu korzystają z 10 000 losowań bloków pięciu kolejnych sesji. Oprócz przedziału dla konkretnej reguły sprawdzamy największą poprawę po uwzględnieniu wszystkich porównań z UP, HIST i A5. Wiele identyfikatorów daje identyczne wyniki.</p>
+<p style="margin-top:10px">Pierwsze miejsce w tabeli jest znane dopiero po badaniu. Dane 2026 były już oglądane w poprzednich analizach. Potrzeba nowych sesji do niezależnego potwierdzenia. Badanie cen nie podaje zwrotu finansowego. Nie symulujemy wykonania zleceń, opłat ani portfela. Oficjalny S&amp;P 500 Total Return nie jest celem prognozy cenowej.</p>
+</section></div></section>
+</div>
+</main>
+<footer class="page"><span>Alpha Foundry</span><span>USA500IDXUSD CFD</span><span>Tryb badawczy bez zleceń</span><span id="integrity"></span></footer>
+<script type="application/octet-stream" id="payload">@@PAYLOAD@@</script>
+<script>@@APPLICATION@@</script>
+</body></html>
