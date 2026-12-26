@@ -154,3 +154,25 @@ def test_windows_setup_has_all_packages_and_no_external_execution():
     assert 'scripts.vol_pipeline' in run and 'scripts.integrity' in run
     assert 'http' not in run and 'http' not in install
 
+
+def test_offline_windows_install_pins_plotting_dependencies_and_checks_metadata():
+    import re
+    root = Path(__file__).resolve().parents[1]
+    script = (root/'01_INSTALUJ.cmd').read_text(encoding='ascii')
+    command = next(line for line in script.splitlines() if ' -m pip install ' in line)
+    assert '--require-hashes' in command and '--only-binary=:all:' in command
+    assert script.index(command) < script.index(' -m pip check || goto error') < script.index(' -m pytest ')
+    locked = set()
+    for path in ('windows.lock', 'windows-research.lock', 'windows-rv.lock'):
+        assert '-r ' + path in command
+        for line in (root/path).read_text(encoding='ascii').splitlines():
+            if not line or line.startswith('#'):
+                continue
+            match = re.fullmatch(r'([\w.-]+)==[A-Za-z0-9._+-]+ --hash=sha256:[0-9a-f]{64}', line)
+            assert match, line
+            name = re.sub('[-_.]+', '-', match[1]).lower()
+            assert name not in locked
+            locked.add(name)
+    assert {'catboost', 'matplotlib', 'graphviz', 'plotly', 'contourpy', 'cycler', 'kiwisolver',
+            'narwhals', 'pillow', 'fonttools', 'pyparsing'} <= locked
+
