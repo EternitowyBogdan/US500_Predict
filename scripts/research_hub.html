@@ -47,6 +47,10 @@ label,.title,.cap{font-weight:650}
 .tabs button[aria-pressed=true]{color:white;background:var(--ink)}
 .cards,.desk,.resources{display:grid;gap:15px}
 .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.later{margin-top:14px;padding:12px 17px;border-radius:10px;border:1px solid #e8d5ae;background:#fff7e6;color:#633f12;font-size:14px}
+.later .link{color:#694000}
+.later .split{gap:4px 14px}
+.later #lateText{flex:1 1 540px}
 .desk{grid-template-columns:1.09fr 1fr;margin-top:16px}
 .resources{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:13px}
 .card,.panel{border:1px solid var(--line);border-radius:15px;background:white;min-width:0}
@@ -136,6 +140,9 @@ body.reader #body{display:none}
 <div class="annual"><div id="years" class="tabs" role="group" aria-label="Okres oceny">
 <button data-period="2025">2025</button><button data-period="2026">2026</button><button data-period="both">2025–2026</button></div><p id="ends" class="sub"></p></div></div>
 <div class="cards" id="cards"></div>
+<aside class="later" aria-label="Osobna próba historyczna"><div class="split">
+<div id="lateText"></div><button data-page="late" class="link">Otwórz dziennik grudniowy</button>
+</div></aside>
 <div class="desk">
 <section class="panel" aria-labelledby="bookTitle">
 <div class="split"><h2 id="bookTitle">Rachunek na tle S&amp;P 500</h2><span class="badge">Symulacja · PLN</span></div>
@@ -354,6 +361,10 @@ async function show(page){
   }
 }
 function init(){
+  const y=db.later;
+  const own=y.n?y.hits+'/'+y.n+' ('+pct(y.hits/y.n)+')':'N/A';
+  const paired=y.common?'W porównaniu na wspólnych terminach XGB miał '+y.primary+'/'+y.common+' trafień, a prosta reguła pierwszej godziny '+y.control+'/'+y.common+'.':'Brak wspólnych terminów dla reguły pierwszej godziny.';
+  $('lateText').innerHTML='<b>Osobno · 2–24 grudnia 2026</b> &nbsp; Zmienność 10.30–11.30 · XGB <b>'+own+'</b>. '+paired+' Krótka próba poza rankingiem.';
   const list=[
     ['rv','Zmienność',number(db.rv.both.D1.models)+' wariantów. Dwie serie, poziom i kierunek RV.'],
     ['mw','Cena i S&P 500',number(db.price.both.full.models)+' wariantów. Markow, falki i porównanie kapitału.'],

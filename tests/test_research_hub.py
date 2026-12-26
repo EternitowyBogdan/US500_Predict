@@ -48,6 +48,43 @@ def test_best_is_descriptive_and_never_used_for_selection():
     assert r['reference']['accuracy'] == 0 and r['reference']['balanced'] is None
 
 
+def test_summary_preserves_accuracy_scale_of_rv2_export(monkeypatch):
+    monkeypatch.setattr(hub, 'RV', ('D1',))
+    selection = {'D1': {'direction': 'old'}}
+    study = dict(locked=['seal'], primary=selection, extra={'D1': {'direction': 'new'}})
+    first = dict(frozen='seal', choices=selection)
+    ids = ['old', 'new', 'R2_BASE'] + [f'S{i}' for i in range(210)]
+    rows = [dict(horizon='D1', period=p, id=k, direction_original=str(k == 'old'),
+                 direction_extended=str(k == 'new'), n='10', scheduled='12', hits='8',
+                 accuracy='0,8', balanced='0,77', error_infer='True',
+                 error_lo='0,61', error_hi='0,92') for p in hub.PERIODS for k in ids]
+    r = hub.summarize_rv(rows, study, first)
+    assert r['both']['D1']['chosen']['interval'] == [.61, .92]
+    assert 'interval' not in r['2025']['D1']['chosen']
+    rows[0]['error_infer'] = 'False'
+    assert 'interval' not in hub.summarize_rv(rows, study, first)['both']['D1']['chosen']
+    rows[0].update(error_infer='True', error_hi='0,35')
+    with pytest.raises(ValueError, match='ACCURACY_INTERVAL'):
+        hub.summarize_rv(rows, study, first)
+
+
+def test_extra_hour_uses_matched_control_dates_not_the_original_sample_size():
+    summary = [dict(horizon='I60', id='XGB', n=7, hits=5, selected=True)]
+    pair = dict(id='OPEN_RATIO', n=5, xgb_hits=3, other_hits=4)
+    test = hub.later_control(summary, [pair], 'XGB')
+    assert (test['n'], test['hits'], test['common'], test['primary'], test['control']) == (7, 5, 5, 3, 4)
+    with pytest.raises(ValueError, match='LATE_PAIR'):
+        hub.later_control(summary, [dict(pair, xgb_hits=2)], 'XGB')
+    with pytest.raises(ValueError, match='LATE_SELECTION'):
+        hub.later_control(summary, [pair], 'DIFFERENT')
+
+
+def test_extra_hour_accepts_unavailable_without_division_by_zero():
+    summary = [dict(horizon='I60', id='XGB', n=0, hits=0, selected=True)]
+    pair = [dict(id='OPEN_RATIO', n=0, xgb_hits=0, other_hits=0)]
+    assert hub.later_control(summary, pair, 'XGB')['n'] == 0
+
+
 @pytest.mark.parametrize('col,value', [
     ('n', 3), ('plan', 7), ('hits', '0,5'), ('accuracy', '0,25'), ('balanced', 'NaN'),
     ('id', '=sum(A1)'), ('id', 'C'), ('id', '<script>')])

@@ -103,8 +103,10 @@ def summarize_rv(ranking, study, older):
             out.setdefault(period, {})[h] = classify(
                 items, first['id'], second['id'], 'R2_BASE', ('n', 'scheduled', 'hits', 'accuracy', 'balanced'))
             if period == 'both' and first['error_infer'] == 'True':
-                lo, hi = 1.-number(first['error_hi']), 1.-number(first['error_lo'])
-                require(0 <= lo <= hi <= 1, 'ERROR_INTERVAL')
+                # rv2_view.ranking already converts the bootstrap error bounds
+                # to accuracy. Only the raw hypotheses table is on the loss scale.
+                lo, hi = number(first['error_lo']), number(first['error_hi'])
+                require(0 <= lo <= hi <= 1, 'ACCURACY_INTERVAL')
                 out[period][h]['chosen']['interval'] = [lo, hi]
     return out
 
@@ -177,6 +179,18 @@ def match_locks(seals, base, price, rv):
             price['lock'] == base['lock'], 'DIFFERENT_RUNS')
 
 
+def later_control(summary, comparisons, selected):
+    """Keep the original horizon and the separate matched denominator visible together."""
+    own = single(r for r in summary if r['horizon'] == 'I60' and r['selected'])
+    pair = single(r for r in comparisons if r['id'] == 'OPEN_RATIO')
+    require(own['id'] == selected == 'XGB', 'LATE_SELECTION')
+    hits, n = integer(own['hits']), integer(own['n'])
+    common, a, b = [integer(pair[k]) for k in ('n', 'xgb_hits', 'other_hits')]
+    require(0 <= hits <= n and 0 <= common <= n and 0 <= a <= common and 0 <= b <= common
+            and 0 <= hits-a <= n-common, 'LATE_PAIR')
+    return dict(id=selected, n=n, hits=hits, common=common, primary=a, control=b)
+
+
 def combine(template, data, pages):
     require(set(pages) == set(PAGES) and template.count('__HUB_DATA__') == 1 and
             "connect-src 'none'" in template and 'sandbox="allow-scripts allow-downloads"' in template,
@@ -233,7 +247,9 @@ def deliver(base, mw, first, second, late, study, output):
         sizes = {row['chosen']['plan'] for table in (rv, price) for row in table[per].values()}
         period = account['periods'][per]
         require(sizes == {period['end']-period['start']}, 'CALENDAR_CONFLICT')
-    data = dict(rv=rv, price=price, account=account, trials=d['info']['trials'], states=status,
+    later = later_control(frames['directions'].to_dict('records'), frames['paired'].to_dict('records'),
+                          rv['both']['I60']['chosen']['id'])
+    data = dict(rv=rv, price=price, account=account, trials=d['info']['trials'], states=status, later=later,
                 new_days=int(frames['inventory'].available.sum()), late_plan=len(frames['inventory']))
     template = Path(__file__).with_name('research_hub.html')
     html = combine(template.read_text(encoding='utf-8'), data, pages)
